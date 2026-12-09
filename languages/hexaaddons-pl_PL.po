@@ -1,0 +1,270 @@
+# Polish translation of HexaAddOns.
+msgid ""
+msgstr ""
+"Project-Id-Version: HexaAddOns 0.1.0\n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "- choose -"
+msgstr "- wybierz -"
+
+msgid "Active"
+msgstr "Włączony"
+
+msgid "Active - read-only without a licence"
+msgstr "Włączony - bez licencji tylko do odczytu"
+
+msgid "Add at least one field."
+msgstr "Dodaj co najmniej jedno pole."
+
+msgid "After sending go to (optional)"
+msgstr "Po wysłaniu przejdź do (opcjonalnie)"
+
+msgid "Button text"
+msgstr "Tekst przycisku"
+
+msgid "Checkbox"
+msgstr "Pole wyboru"
+
+msgid "Choose one of the options."
+msgstr "Wybierz jedną z opcji."
+
+msgid "Consent checkbox (with a link to the privacy policy)"
+msgstr "Zgoda (z linkiem do polityki prywatności)"
+
+msgid "Consent text"
+msgstr "Treść zgody"
+
+msgid "Contact form"
+msgstr "Formularz kontaktowy"
+
+msgid "Contact form widget: your own fields, e-mail to you, spam protection without outside services, messages saved in the admin."
+msgstr "Widget formularza kontaktowego: własne pola, e-mail do Ciebie, ochrona przed spamem bez zewnętrznych usług, wiadomości zapisane w panelu."
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Drop-down list"
+msgstr "Lista rozwijana"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "E-mail sent"
+msgstr "E-mail wysłany"
+
+msgid "E-mail subject"
+msgstr "Temat e-maila"
+
+msgid "Edition"
+msgstr "Wersja"
+
+msgid "Enter a valid e-mail address."
+msgstr "Wpisz poprawny adres e-mail."
+
+msgid "Enter a valid phone number."
+msgstr "Wpisz poprawny numer telefonu."
+
+msgid "Export all to CSV"
+msgstr "Eksportuj wszystkie do CSV"
+
+msgid "Field %d"
+msgstr "Pole %d"
+
+msgid "Fields"
+msgstr "Pola"
+
+msgid "Form"
+msgstr "Formularz"
+
+msgid "Form message"
+msgstr "Wiadomość z formularza"
+
+msgid "Form messages"
+msgstr "Wiadomości z formularzy"
+
+msgid "Form name (shown in the list of messages)"
+msgstr "Nazwa formularza (widoczna na liście wiadomości)"
+
+msgid "Forms"
+msgstr "Formularze"
+
+msgid "Free"
+msgstr "Free"
+
+msgid "Full"
+msgstr "Pełna"
+
+msgid "Half"
+msgstr "Połowa"
+
+msgid "HexaAddOns"
+msgstr "HexaAddOns"
+
+msgid "HexaAddOns Free and HexaAddOns PRO cannot run together. The Free version is switched off while PRO is active - reload this page."
+msgstr "HexaAddOns Free i HexaAddOns PRO nie mogą działać razem. Wersja Free jest wyłączana, gdy działa PRO - odśwież stronę."
+
+msgid "HexaAddOns form messages"
+msgstr "Wiadomości z formularzy HexaAddOns"
+
+msgid "HexaAddOns needs HexaBuilder %s or newer. Please update HexaBuilder."
+msgstr "HexaAddOns wymaga HexaBuildera %s lub nowszego. Zaktualizuj HexaBuildera."
+
+msgid "HexaAddOns needs the HexaBuilder plugin (Free or PRO). Install and activate it first."
+msgstr "HexaAddOns wymaga wtyczki HexaBuilder (Free lub PRO). Najpierw ją zainstaluj i włącz."
+
+msgid "HexaAddOns: %s"
+msgstr "HexaAddOns: %s"
+
+msgid "I agree to the processing of my data to answer my message."
+msgstr "Zgadzam się na przetwarzanie moich danych w celu odpowiedzi na wiadomość."
+
+msgid "Label"
+msgstr "Etykieta"
+
+msgid "Leave this field empty"
+msgstr "Zostaw to pole puste"
+
+msgid "Long text"
+msgstr "Długi tekst"
+
+msgid "Message"
+msgstr "Wiadomość"
+
+msgid "Message after sending"
+msgstr "Komunikat po wysłaniu"
+
+msgid "Messages are kept until you delete them."
+msgstr "Wiadomości są przechowywane, dopóki ich nie usuniesz."
+
+msgid "Module"
+msgstr "Moduł"
+
+msgid "Modules saved."
+msgstr "Moduły zapisane."
+
+msgid "Move to Trash"
+msgstr "Przenieś do kosza"
+
+msgid "Name"
+msgstr "Imię i nazwisko"
+
+msgid "New message from the website"
+msgstr "Nowa wiadomość ze strony"
+
+msgid "No"
+msgstr "Nie"
+
+msgid "No - check the e-mail settings of the site"
+msgstr "Nie - sprawdź ustawienia poczty na stronie"
+
+msgid "No active HexaAddOns licence: PRO widgets stay on your pages but cannot be added or changed in the editor."
+msgstr "Brak aktywnej licencji HexaAddOns: widgety PRO zostają na stronach, ale nie można ich dodawać ani zmieniać w edytorze."
+
+msgid "No messages yet."
+msgstr "Brak wiadomości."
+
+msgid "On"
+msgstr "Wł."
+
+msgid "Options of a drop-down list (one per line)"
+msgstr "Opcje listy rozwijanej (jedna w wierszu)"
+
+msgid "Page"
+msgstr "Strona"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Placeholder"
+msgstr "Podpowiedź w polu"
+
+msgid "Please accept the consent to send the form."
+msgstr "Zaznacz zgodę, aby wysłać formularz."
+
+msgid "Please check the marked fields."
+msgstr "Sprawdź zaznaczone pola."
+
+msgid "Please enable JavaScript to send this form."
+msgstr "Włącz JavaScript, aby wysłać formularz."
+
+msgid "Privacy policy"
+msgstr "Polityka prywatności"
+
+msgid "Read"
+msgstr "Czytaj"
+
+msgid "Reply by e-mail"
+msgstr "Odpowiedz e-mailem"
+
+msgid "Required"
+msgstr "Wymagane"
+
+msgid "Save messages in the admin"
+msgstr "Zapisuj wiadomości w panelu"
+
+msgid "Save modules"
+msgstr "Zapisz moduły"
+
+msgid "Search messages"
+msgstr "Szukaj wiadomości"
+
+msgid "Send message"
+msgstr "Wyślij wiadomość"
+
+msgid "Send to e-mail (empty: site admin e-mail)"
+msgstr "Wysyłaj na e-mail (puste: e-mail administratora strony)"
+
+msgid "Status"
+msgstr "Stan"
+
+msgid "Switch on only the modules you use. A switched-off module loads nothing; pages that already use its widgets keep their saved content."
+msgstr "Włącz tylko moduły, których używasz. Wyłączony moduł niczego nie ładuje; strony, które już mają jego widgety, zachowują zapisaną treść."
+
+msgid "Switched off"
+msgstr "Wyłączony"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Thank you! Your message has been sent."
+msgstr "Dziękujemy! Wiadomość została wysłana."
+
+msgid "The message could not be sent. Please try again later."
+msgstr "Nie udało się wysłać wiadomości. Spróbuj ponownie później."
+
+msgid "The message could not be sent. Please try again."
+msgstr "Nie udało się wysłać wiadomości. Spróbuj ponownie."
+
+msgid "This field is required."
+msgstr "To pole jest wymagane."
+
+msgid "This form is out of date. Reload the page and try again."
+msgstr "Ten formularz jest nieaktualny. Odśwież stronę i spróbuj ponownie."
+
+msgid "Too many messages in a short time. Please try again in a few minutes."
+msgstr "Za dużo wiadomości w krótkim czasie. Spróbuj ponownie za kilka minut."
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "When you send a message through a contact form on this site, the data you enter is e-mailed to us and may be saved on this site so we can answer you. It is deleted automatically after a set time. IP addresses are not saved."
+msgstr "Gdy wysyłasz wiadomość przez formularz kontaktowy na tej stronie, wpisane dane są przesyłane do nas e-mailem i mogą zostać zapisane na stronie, abyśmy mogli odpowiedzieć. Są automatycznie usuwane po określonym czasie. Adresy IP nie są zapisywane."
+
+msgid "Width"
+msgstr "Szerokość"
+
+msgid "Yes"
+msgstr "Tak"
+
+msgid "You are not allowed to do this."
+msgstr "Nie masz uprawnień do tej operacji."
+
+msgid "Messages are deleted automatically after %d day."
+msgid_plural "Messages are deleted automatically after %d days."
+msgstr[0] "Wiadomości są automatycznie usuwane po %d dniu."
+msgstr[1] "Wiadomości są automatycznie usuwane po %d dniach."
+msgstr[2] "Wiadomości są automatycznie usuwane po %d dniach."

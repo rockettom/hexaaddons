@@ -1,0 +1,26 @@
+/* HexaAddOns - contact form. Colours follow HexaBuilder tokens when present. */
+.hxa-form{--hxa-gap:var(--hxb-gap-m,16px);--hxa-radius:6px;--hxa-border:#d0d5dd;--hxa-accent:var(--hxb-color-primary,#2563eb);--hxa-error:#b42318;--hxa-ok:#067647}
+.hxa-form__grid{display:flex;flex-wrap:wrap;gap:var(--hxa-gap)}
+.hxa-form__field{display:flex;flex-direction:column;gap:6px;flex:1 1 100%;min-width:0}
+.hxa-form__field--half{flex:1 1 calc(50% - var(--hxa-gap) / 2)}
+@media (max-width:640px){.hxa-form__field--half{flex-basis:100%}}
+.hxa-form__field label{font-weight:600}
+.hxa-form__field--checkbox label{font-weight:400;display:flex;gap:8px;align-items:flex-start}
+.hxa-form__field--checkbox input{margin-top:.25em;flex:none}
+.hxa-form__field input:not([type=checkbox]),.hxa-form__field select,.hxa-form__field textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--hxa-border);border-radius:var(--hxa-radius);font:inherit;color:inherit;background:var(--hxb-color-bg,#fff)}
+.hxa-form__field input:focus-visible,.hxa-form__field select:focus-visible,.hxa-form__field textarea:focus-visible{outline:2px solid var(--hxa-accent);outline-offset:1px}
+.hxa-form__field[data-invalid] input,.hxa-form__field[data-invalid] select,.hxa-form__field[data-invalid] textarea{border-color:var(--hxa-error)}
+.hxa-form__error{color:var(--hxa-error);font-size:.875em}
+.hxa-form__req{color:var(--hxa-error)}
+.hxa-form__actions{margin-top:var(--hxa-gap)}
+.hxa-form__submit{cursor:pointer;padding:12px 24px;border:0;border-radius:var(--hxa-radius);background:var(--hxa-accent);color:#fff;font:inherit;font-weight:600}
+.hxa-form__submit[disabled]{opacity:.6;cursor:wait}
+.hxa-form__status:not(:empty){margin-top:12px;padding:10px 14px;border-radius:var(--hxa-radius)}
+.hxa-form__status[data-state=ok]{background:#ecfdf3;color:var(--hxa-ok)}
+.hxa-form__status[data-state=error]{background:#fef3f2;color:var(--hxa-error)}
+.hxa-form__hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.hxa-form__result{display:none;margin:12px 0 0;padding:10px 14px;border-radius:var(--hxa-radius)}
+.hxa-form__result:target{display:block}
+.hxa-form__result--ok{background:#ecfdf3;color:var(--hxa-ok)}
+.hxa-form__result--error{background:#fef3f2;color:var(--hxa-error)}
+.hxa-form--sent .hxa-form__grid,.hxa-form--sent .hxa-form__actions{display:none}

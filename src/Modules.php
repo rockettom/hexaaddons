@@ -1,0 +1,84 @@
+<?php
+namespace HexaAddOns;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Known modules and which of them are switched on (option hexa_addons_modules).
+ */
+final class Modules {
+
+	public const OPTION = 'hexa_addons_modules';
+
+	/** Module classes. PRO module classes exist only in the PRO build. */
+	private const CLASSES = array(
+		'forms'  => Modules\Forms\Module::class,
+		'header' => 'HexaAddOns\\Pro\\Header\\Module',
+		'woo'    => 'HexaAddOns\\Pro\\Woo\\Module',
+	);
+
+	/** @var array<string,Module>|null */
+	private static ?array $all = null;
+
+	/** @return array<string,Module> Modules present in this build. */
+	public static function all(): array {
+		if ( null === self::$all ) {
+			self::$all = array();
+			foreach ( self::CLASSES as $slug => $class ) {
+				if ( class_exists( $class ) ) {
+					$module = new $class();
+					if ( $module instanceof Module && $slug === $module->slug() ) {
+						self::$all[ $slug ] = $module;
+					}
+				}
+			}
+		}
+		return self::$all;
+	}
+
+	public static function get( string $slug ): ?Module {
+		return self::all()[ $slug ] ?? null;
+	}
+
+	/** Switched on by the user (free modules are on until switched off). */
+	public static function switched_on( string $slug ): bool {
+		$stored = get_option( self::OPTION, array() );
+		$stored = is_array( $stored ) ? $stored : array();
+		return array_key_exists( $slug, $stored ) ? (bool) $stored[ $slug ] : true;
+	}
+
+	/** Switched on and able to run here (requirements met). Licences do not matter: content must keep rendering. */
+	public static function enabled( string $slug ): bool {
+		$module = self::get( $slug );
+		return null !== $module && self::switched_on( $slug ) && '' === $module->problem();
+	}
+
+	/** @return array<string,Module> */
+	public static function enabled_modules(): array {
+		return array_filter( self::all(), static fn( Module $m ): bool => self::enabled( $m->slug() ) );
+	}
+
+	/** Module that owns a pack ("hxa-forms" -> forms), or null for packs of other plugins. */
+	public static function by_pack( string $pack ): ?Module {
+		foreach ( self::all() as $module ) {
+			if ( $module->pack() === $pack ) {
+				return $module;
+			}
+		}
+		return null;
+	}
+
+	/** @param array<string,bool> $states */
+	public static function save( array $states ): void {
+		$clean = array();
+		foreach ( self::all() as $slug => $module ) {
+			$clean[ $slug ] = ! empty( $states[ $slug ] );
+		}
+		update_option( self::OPTION, $clean, true );
+	}
+
+	/** For tests. */
+	public static function reset(): void {
+		self::$all = null;
+	}
+}

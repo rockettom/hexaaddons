@@ -1,0 +1,39 @@
+<?php
+namespace HexaAddOns\Modules\Forms;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Forms (Free): contact form widget, spam protection without outside services, list of messages.
+ */
+final class Module extends \HexaAddOns\Module {
+
+	public function slug(): string {
+		return 'forms';
+	}
+
+	public function title(): string {
+		return __( 'Forms', 'hexaaddons' );
+	}
+
+	public function description(): string {
+		return __( 'Contact form widget: your own fields, e-mail to you, spam protection without outside services, messages saved in the admin.', 'hexaaddons' );
+	}
+
+	public function widgets(): array {
+		return array( new Contact_Form() );
+	}
+
+	public function init(): void {
+		Submit::init();
+		Entries::init();
+	}
+
+	public function activate(): void {
+		Entries::schedule();
+	}
+
+	public function deactivate(): void {
+		Entries::unschedule();
+	}
+}
