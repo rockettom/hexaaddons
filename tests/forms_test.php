@@ -26,7 +26,7 @@ $ok( 'widget registered', null !== $w );
 $ok( 'pack hxa-forms editable (free module)', Feature_Gate::can_edit_pack( 'hxa-forms' ) );
 $ok( 'unknown add-on pack locked', ! Feature_Gate::can_edit_pack( 'hxa-woo' ) );
 $ok( 'pack label', 'HexaAddOns: Forms' === \HexaBuilder\Admin\Widgets_Screen::pack_label( 'hxa-forms' ) );
-$ok( 'asset url points to HexaAddOns', str_contains( $w->asset_url( 'form.js' ), '/hexaaddons/assets/forms/form.js' ) );
+$ok( 'asset url points to HexaAddOns', 1 === preg_match( '~/hexaaddons(-pro)?/assets/forms/form\.js$~', $w->asset_url( 'form.js' ) ) );
 
 // A page with the form.
 $data = array(
