@@ -95,11 +95,15 @@ $er = Entries::erase( 'jan@example.com' );
 $ok( 'privacy erase removes messages', $er['items_removed'] && 0 === count( Entries::export( 'jan@example.com' )['data'] ) );
 
 // Module switched off: widget disappears from the editor, the page keeps its HTML.
-\HexaAddOns\Modules::save( array( 'forms' => false ) );
+$states = array();
+foreach ( array_keys( \HexaAddOns\Modules::all() ) as $slug ) {
+	$states[ $slug ] = \HexaAddOns\Modules::switched_on( $slug );
+}
+\HexaAddOns\Modules::save( array_merge( $states, array( 'forms' => false ) ) );
 Registry::reset();
 $ok( 'switched-off module adds no widget', null === Registry::get( 'hxa/contact-form' ) );
 $ok( 'page keeps its form HTML', str_contains( (string) get_post_field( 'post_content', $page ), 'data-hxa-form' ) );
-\HexaAddOns\Modules::save( array( 'forms' => true ) );
+\HexaAddOns\Modules::save( array_merge( $states, array( 'forms' => true ) ) );
 
 wp_delete_post( $page, true );
 echo $fail ? "FAILED: $fail\n" : "ok: forms\n";
