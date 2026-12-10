@@ -10,6 +10,10 @@ defined( 'ABSPATH' ) || exit;
 final class License {
 
 	public static function active(): bool {
+		// Test sites only (wp-config.php), like HEXA_TEST_LICENSE in HexaBuilder; ignored on production sites.
+		if ( defined( 'HEXAADDONS_TEST_LICENSE' ) && HEXAADDONS_TEST_LICENSE && 'production' !== wp_get_environment_type() ) {
+			return true;
+		}
 		if ( ! function_exists( 'hexaaddons_fs' ) ) {
 			return false;
 		}
