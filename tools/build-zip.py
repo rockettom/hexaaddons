@@ -5,6 +5,7 @@ Usage: python3 tools/build-zip.py [output-folder]
 
 - PRO build (a freemius/ folder exists): hexaaddons-pro-<version>.zip, top folder "hexaaddons-pro".
 - Free build (no freemius/ folder):       hexaaddons-<version>.zip, top folder "hexaaddons".
+- The PRO build leaves out uninstall.php (Freemius requires the after_uninstall hook instead).
 - The Free build leaves out languages/ (WordPress.org delivers translations) and every PRO file
   (freemius/, src/Licensing/, src/Pro/, assets/pro/).
 The finished ZIP is opened again and checked: a Free ZIP with any PRO file is deleted and the script fails.
@@ -44,6 +45,9 @@ with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as z:
         for f in sorted(files):
             if rel == '.' and (f in SKIP_FILES or f.startswith('.git')):
                 continue
+            # Freemius refuses a PRO package with uninstall.php: there the after_uninstall hook does the cleanup.
+            if rel == '.' and pro and f == 'uninstall.php':
+                continue
             if f.endswith('.zip'):
                 continue
             p = os.path.join(d, f)
@@ -58,6 +62,8 @@ else:
     for need in ('freemius/', 'src/Licensing/'):
         if not any(n.startswith(f'{top}/{need}') for n in names):
             problems.append(f'{need} missing')
+    if f'{top}/uninstall.php' in names:
+        problems.append('uninstall.php in a PRO package (Freemius: use after_uninstall)')
 problems += [n for n in names if re.search(r'(^|/)(tests|tools|node_modules)/', n)]
 if not any(n == f'{top}/hexaaddons.php' for n in names):
     problems.append('hexaaddons.php missing')
