@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       HexaAddOns
- * Plugin URI:        https://hexaapp.org/hexaaddons/
+ * Plugin URI:        https://hexaapp.org/
  * Description:       Add-on modules for the HexaBuilder page builder: a contact form with spam protection and a list of messages, more modules in the PRO version. Switch on only the modules you need.
  * Version:           0.1.0
  * Requires at least: 7.0
