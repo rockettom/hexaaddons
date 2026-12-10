@@ -87,3 +87,14 @@ register_deactivation_hook( __FILE__, array( \HexaAddOns\Plugin::class, 'deactiv
 
 // HexaBuilder boots on plugins_loaded (priority 10); wait until it has, so its classes and constants exist.
 add_action( 'plugins_loaded', array( \HexaAddOns\Plugin::class, 'boot' ), 20 );
+
+// WooCommerce: HexaAddOns does not read or write orders, and works with the block cart and checkout.
+add_action(
+	'before_woocommerce_init',
+	static function (): void {
+		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', HEXAADDONS_FILE, true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', HEXAADDONS_FILE, true );
+		}
+	}
+);
