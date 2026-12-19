@@ -1,14 +1,14 @@
 === HexaAddOns ===
-Contributors: tmzaappl
+Contributors: hexaapp
 Tags: page builder, contact form, hexabuilder, widgets, form
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add-on modules for the HexaBuilder page builder. Starts with a contact form: your own fields, spam protection without outside services, messages saved in the admin.
+Add-on modules for HexaBuilder. Starts with a contact form: your own fields, spam protection without outside services, messages saved in the admin.
 
 == Description ==
 
@@ -38,6 +38,9 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.1.1 =
+* Ready for WordPress.org: translations come from WordPress.org (no own languages folder in the Free version), shorter summary.
 
 = 0.1.0 =
 * First version: module system and the Forms module (contact form widget, spam protection, saved messages, CSV export, privacy tools).

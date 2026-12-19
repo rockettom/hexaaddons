@@ -3,7 +3,7 @@
  * Plugin Name:       HexaAddOns
  * Plugin URI:        https://hexaapp.org/
  * Description:       Add-on modules for the HexaBuilder page builder: a contact form with spam protection and a list of messages, more modules in the PRO version. Switch on only the modules you need.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 7.0
  * Requires PHP:      8.3
  * Author:            HexaApp
@@ -11,7 +11,6 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       hexaaddons
- * Domain Path:       /languages
  *
  * @package HexaAddOns
  */
@@ -46,7 +45,7 @@ if ( defined( 'HEXAADDONS_VERSION' ) ) {
 	return;
 }
 
-define( 'HEXAADDONS_VERSION', '0.1.0' );
+define( 'HEXAADDONS_VERSION', '0.1.1' );
 define( 'HEXAADDONS_FILE', __FILE__ );
 define( 'HEXAADDONS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'HEXAADDONS_URL', plugin_dir_url( __FILE__ ) );
