@@ -15,7 +15,6 @@ final class Plugin {
 			return;
 		}
 		self::$booted = true;
-		load_plugin_textdomain( 'hexaaddons', false, dirname( plugin_basename( HEXAADDONS_FILE ) ) . '/languages' );
 
 		if ( is_admin() ) {
 			add_action( 'admin_notices', array( self::class, 'dependency_notice' ) );
