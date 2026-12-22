@@ -68,11 +68,38 @@ final class Submit {
 		}
 
 		$raw    = is_array( $post['hxa_f'] ?? null ) ? $post['hxa_f'] : array();
+		/**
+		 * Fields to leave out of the check and of the message (e.g. hidden by a condition).
+		 *
+		 * @param string[]            $skip   Field names ("f1", "f2", ...).
+		 * @param array<string,mixed> $config Form settings.
+		 * @param array<string,mixed> $raw    Submitted values (not cleaned).
+		 */
+		$skip = (array) apply_filters( 'hexa_addons_form_skip_fields', array(), $config, $raw );
 		$values = array();
 		$errors = array();
 		$email  = '';
 		$name   = '';
 		foreach ( (array) $config['fields'] as $f ) {
+			if ( in_array( $f['name'], $skip, true ) ) {
+				continue;
+			}
+			/**
+			 * Check a field type added by an extension.
+			 *
+			 * @param array{value:string,error:string}|null $checked Cleaned value and error message, null for the built-in types.
+			 * @param array<string,mixed>                   $f       Field.
+			 * @param mixed                                 $value   Submitted value (not cleaned).
+			 * @param array<string,mixed>                   $config  Form settings.
+			 */
+			$checked = apply_filters( 'hexa_addons_form_check_field', null, $f, $raw[ $f['name'] ] ?? '', $config );
+			if ( is_array( $checked ) ) {
+				if ( '' !== (string) ( $checked['error'] ?? '' ) ) {
+					$errors[ $f['name'] ] = (string) $checked['error'];
+				}
+				$values[] = array( 'label' => (string) $f['label'], 'value' => (string) ( $checked['value'] ?? '' ) );
+				continue;
+			}
 			$value = $raw[ $f['name'] ] ?? '';
 			$value = is_scalar( $value ) ? (string) $value : '';
 			$value = 'textarea' === $f['type'] ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
@@ -94,7 +121,8 @@ final class Submit {
 			if ( 'email' === $f['type'] && '' === $email && is_email( $value ) ) {
 				$email = $value;
 			}
-			if ( 'text' === $f['type'] && '' === $name ) {
+			// The sender's name: the first text field, unless the form says which one it is.
+			if ( 'text' === $f['type'] && '' === $name && ( $config['sender'] ?? $f['name'] ) === $f['name'] ) {
 				$name = $value;
 			}
 			$values[] = array( 'label' => (string) $f['label'], 'value' => $value );
@@ -108,10 +136,33 @@ final class Submit {
 		set_transient( $rate_key, $count + 1, self::RATE_SPAN );
 
 		$page = esc_url_raw( (string) ( wp_get_referer() ?: '' ) );
-		$sent = self::mail( $config, $values, $email, $name, $page );
-		if ( ! empty( $config['save'] ) ) {
-			Entries::add( $config, $values, $email, $page, $sent );
-		} elseif ( ! $sent ) {
+		/**
+		 * Deliver the message in another way than by e-mail (e.g. add the address to a newsletter).
+		 *
+		 * @param bool|null                                    $delivered True or false: done here, no e-mail and no saved message. Null: go on.
+		 * @param array<string,mixed>                          $config    Form settings.
+		 * @param array<int,array{label:string,value:string}>  $values    Fields.
+		 * @param string                                       $email     Address of the sender.
+		 * @param string                                       $name      Name of the sender.
+		 */
+		$delivered = apply_filters( 'hexa_addons_form_deliver', null, $config, $values, $email, $name );
+		$entry     = 0;
+		if ( null === $delivered ) {
+			/**
+			 * Files sent with the e-mail (full paths).
+			 *
+			 * @param string[]            $files  Paths.
+			 * @param array<string,mixed> $config Form settings.
+			 */
+			$files = (array) apply_filters( 'hexa_addons_form_attachments', array(), $config );
+			$sent  = self::mail( $config, $values, $email, $name, $page, array_map( 'strval', $files ) );
+			if ( ! empty( $config['save'] ) ) {
+				$entry = Entries::add( $config, $values, $email, $page, $sent );
+			} elseif ( ! $sent ) {
+				$delivered = false;
+			}
+		}
+		if ( false === $delivered ) {
 			return $fail( 'mail', __( 'The message could not be sent. Please try again later.', 'hexaaddons' ) );
 		}
 
@@ -122,8 +173,11 @@ final class Submit {
 		 *
 		 * @param array<int,array{label:string,value:string}> $values Fields.
 		 * @param array<string,mixed>                          $config Form settings.
+		 * @param int                                          $entry  Saved message (0: not saved).
+		 * @param string                                       $email  Address of the sender ('' when the form has none).
+		 * @param string                                       $name   Name of the sender.
 		 */
-		do_action( 'hexa_addons_form_submitted', $values, $config );
+		do_action( 'hexa_addons_form_submitted', $values, $config, $entry, $email, $name );
 		$success = trim( (string) ( $config['success'] ?? '' ) );
 		return array(
 			'ok'       => true,
@@ -134,8 +188,11 @@ final class Submit {
 		);
 	}
 
-	/** @param array<int,array{label:string,value:string}> $values */
-	private static function mail( array $config, array $values, string $email, string $name, string $page ): bool {
+	/**
+	 * @param array<int,array{label:string,value:string}> $values
+	 * @param string[]                                    $files Attachments (paths).
+	 */
+	private static function mail( array $config, array $values, string $email, string $name, string $page, array $files ): bool {
 		$to      = '' !== (string) $config['recipient'] ? (string) $config['recipient'] : (string) get_option( 'admin_email' );
 		$site    = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
 		$subject = '' !== (string) $config['subject'] ? (string) $config['subject'] : __( 'New message from the website', 'hexaaddons' );
@@ -150,6 +207,6 @@ final class Submit {
 			$from_name = trim( str_replace( array( "\r", "\n", '"', '<', '>' ), '', $name ) );
 			$headers[] = 'Reply-To: ' . ( '' !== $from_name ? '"' . $from_name . '" ' : '' ) . '<' . $email . '>';
 		}
-		return (bool) wp_mail( $to, $subject, $body, $headers );
+		return (bool) wp_mail( $to, $subject, $body, $headers, $files );
 	}
 }

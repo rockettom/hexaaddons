@@ -6,7 +6,7 @@
 	function init(form) {
 		var elapsed = form.querySelector('input[name="hxa_e"]');
 		var status = form.querySelector('.hxa-form__status');
-		var button = form.querySelector('.hxa-form__submit');
+		var button = form.querySelector('[type=submit]');
 		form.addEventListener('submit', function (ev) {
 			ev.preventDefault();
 			if (elapsed) { elapsed.value = String(Date.now() - start); }
@@ -27,15 +27,18 @@
 						status.textContent = res.message;
 						form.reset();
 						form.parentNode.classList.add('hxa-form--sent');
+						form.dispatchEvent(new CustomEvent('hxa:form-sent'));
 						return;
 					}
 					status.setAttribute('data-state', 'error');
 					status.textContent = (res && res.message) || '';
 					var first = null;
 					Object.keys((res && res.errors) || {}).forEach(function (name) {
-						var input = name === 'consent' ? form.querySelector('[name="hxa_consent"]') : form.querySelector('[name="hxa_f[' + name + ']"]');
+						// Pages saved by older versions have no data-hxa-field.
+						var wrap = form.querySelector('[data-hxa-field="' + name + '"]');
+						var input = name === 'consent' ? form.querySelector('[name="hxa_consent"]') : wrap ? wrap.querySelector('input,select,textarea') : form.querySelector('[name="hxa_f[' + name + ']"]');
 						if (!input) { return; }
-						var wrap = input.closest('.hxa-form__field');
+						wrap = wrap || input.closest('.hxa-form__field');
 						var msg = document.createElement('span');
 						msg.className = 'hxa-form__error';
 						msg.id = input.id + '-error';
@@ -46,7 +49,10 @@
 						input.setAttribute('aria-describedby', msg.id);
 						first = first || input;
 					});
-					if (first) { first.focus(); }
+					if (first) {
+						form.dispatchEvent(new CustomEvent('hxa:form-invalid', { detail: first }));
+						first.focus();
+					}
 				})
 				.catch(function () {
 					button.disabled = false;

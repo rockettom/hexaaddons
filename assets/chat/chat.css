@@ -1,0 +1,23 @@
+/* HexaAddOns - contact button */
+.hxa-chat{position:fixed;z-index:9990;bottom:calc(var(--hxa-chat-bottom,20px) + env(safe-area-inset-bottom,0px));right:20px;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-size:16px;line-height:1.4}
+.hxa-chat[hidden],.hxa-chat [hidden]{display:none!important}
+.hxa-chat--left{right:auto;left:20px;align-items:flex-start}
+.hxa-chat__btn{box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;min-width:56px;min-height:56px;padding:13px;border:0;border-radius:28px;background:var(--hxa-chat)!important;color:#fff!important;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.28);transition:transform .15s}
+.hxa-chat__btn:hover,.hxa-chat__btn:focus{color:#fff;transform:translateY(-2px)}
+.hxa-chat__btn:focus-visible,.hxa-chat__item:focus-visible{outline:3px solid #111;outline-offset:2px}
+.hxa-chat__btn svg{width:30px;height:30px;flex:none}
+.hxa-chat__label{padding-right:8px}
+.hxa-chat__panel{box-sizing:border-box;width:min(280px,calc(100vw - 40px));padding:16px;border-radius:14px;background:#fff;color:#1f2937;box-shadow:0 8px 40px rgba(0,0,0,.25)}
+.hxa-chat__title{margin:0 0 10px;font-weight:700}
+.hxa-chat__panel ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.hxa-chat__item{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 8px;border-radius:8px;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.hxa-chat__item:hover{background:#f3f4f6;color:inherit}
+.hxa-chat__item svg{width:26px;height:26px;flex:none;color:#374151}
+.hxa-chat__item--whatsapp svg{color:#25d366}
+.hxa-chat__item--messenger svg{color:#0866ff}
+.hxa-chat__item--telegram svg{color:#26a5e4}
+.hxa-chat__sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (min-width:768px){.hxa-chat--only-mobile{display:none}}
+@media (max-width:767.98px){.hxa-chat--only-desktop{display:none}}
+@media (prefers-reduced-motion:reduce){.hxa-chat__btn{transition:none}.hxa-chat__btn:hover{transform:none}}
+@media print{.hxa-chat{display:none!important}}

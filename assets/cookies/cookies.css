@@ -1,0 +1,25 @@
+/* HexaAddOns - cookie banner */
+.hxa-ck[hidden],.hxa-ck [hidden],.hxa-ck-reopen[hidden]{display:none!important}
+.hxa-ck{position:fixed;z-index:99990;inset:auto auto 16px 16px;width:min(420px,calc(100vw - 32px));font-size:15px;line-height:1.5}
+.hxa-ck--right{inset:auto 16px 16px auto}
+.hxa-ck--bar{inset:auto 0 0 0;width:auto}
+.hxa-ck--center{inset:0;width:auto;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55)}
+.hxa-ck__box{box-sizing:border-box;max-height:calc(100vh - 32px);overflow:auto;padding:20px;border-radius:12px;background:var(--hxa-ck-bg);color:var(--hxa-ck-text);box-shadow:0 8px 40px rgba(0,0,0,.25)}
+.hxa-ck__box:focus{outline:none}
+.hxa-ck--center .hxa-ck__box{max-width:560px}
+.hxa-ck--bar .hxa-ck__box{border-radius:0;padding:16px max(20px,calc((100vw - 1200px) / 2))}
+.hxa-ck__title{font-size:1.15em;font-weight:700;margin:0 0 6px}
+.hxa-ck__text{margin:0 0 14px}
+.hxa-ck__text a{color:inherit;text-decoration:underline}
+.hxa-ck__cats{display:grid;gap:10px;margin:0 0 14px}
+.hxa-ck__cat{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.93em}
+.hxa-ck__cat input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--hxa-ck-btn)}
+.hxa-ck__cat strong{display:block}
+.hxa-ck__btns{display:flex;flex-wrap:wrap;gap:8px}
+.hxa-ck__btn{flex:1 1 140px;box-sizing:border-box;min-height:44px;padding:9px 16px;border:2px solid var(--hxa-ck-btn)!important;border-radius:8px;background:var(--hxa-ck-btn)!important;color:var(--hxa-ck-btntext)!important;font:inherit;font-weight:600;line-height:1.3;cursor:pointer}
+.hxa-ck__btn.hxa-ck__btn--plain{background:transparent!important;color:var(--hxa-ck-text)!important;border-color:currentColor!important;flex-basis:100%}
+.hxa-ck--bar .hxa-ck__btn{flex:0 1 auto}
+.hxa-ck__btn:focus-visible,.hxa-ck-reopen:focus-visible,.hxa-ck__cat input:focus-visible{outline:3px solid var(--hxa-ck-text);outline-offset:2px}
+.hxa-ck-reopen{position:fixed;z-index:99980;bottom:16px;left:16px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--hxa-ck-bg)!important;color:var(--hxa-ck-text)!important;box-shadow:0 2px 12px rgba(0,0,0,.25);cursor:pointer}
+.hxa-ck-reopen--right{left:auto;right:16px}
+@media print{.hxa-ck,.hxa-ck-reopen{display:none!important}}

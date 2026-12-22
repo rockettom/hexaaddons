@@ -12,7 +12,17 @@ Moduły-dodatki do HexaBuildera (wymaga HexaBuilder 1.8.0+ / PRO 2.2.0+, API roz
 - Widgety modułu: klasy `HexaBuilder\Widgets\Widget_Base`, ID `hxa/<nazwa>`, klasy CSS `hxa-*`, `pack()` = `hxa-<slug modułu>`, `asset_base()` wskazuje folder zasobów modułu, `preview_mode()` = server.
 - Licencja: HexaBuilder pyta filtrem `hexa_can_edit_pack`; moduły Free zawsze tak, PRO tylko z aktywną licencją HexaAddOns. Strony z widgetami zawsze się renderują.
 
+## Ustawienia modułu
+`Module::options()` opisuje pola (typy w `Admin\Options`), ekran ustawień buduje się sam. Odczyt: `Options::get( slug )` na stronie, `Options::stored( slug )` w `init()` (przed akcją `init` nie wolno wczytywać tłumaczeń). Własne opcje i pliki modułu sprząta `Module::uninstall()`.
+
+## Formularze: punkty rozszerzeń
+`hexa_addons_form_skip_fields`, `hexa_addons_form_check_field`, `hexa_addons_form_deliver`, `hexa_addons_form_attachments`, `hexa_addons_form_submitted` (opis w `Modules/Forms/Submit.php`); w przeglądarce zdarzenia `hxa:form-sent` i `hxa:form-invalid`.
+
+## Zgody cookies
+Cookie `hxa_consent=1.<wersja>.<preferencje><statystyka><marketing>.<czas>`, `window.hxaConsent.has( 'a' )`, zdarzenie `hxa:consent`. Skrypty z atrybutem `data-hxa-keep` nie są blokowane.
+
 ## Narzędzia
 - `python3 tools/build-zip.py <folder>` – paczka ZIP ze sprawdzeniem zawartości (Free bez plików PRO i bez languages/).
 - `python3 tools/make-mo.py` – kompiluje `languages/*.po` do `.mo`.
 - `wp eval-file tests/forms_test.php` – test integracyjny modułu Formularze (WordPress z HexaBuilderem 1.8.0+).
+- `wp eval-file tests/modules_test.php` – test pozostałych modułów Free.

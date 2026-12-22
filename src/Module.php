@@ -40,11 +40,36 @@ abstract class Module {
 		return array();
 	}
 
+	/**
+	 * Settings of the module, shown under HexaBuilder > HexaAddOns > Settings (see Admin\Options for the field types).
+	 *
+	 * @return array<string,array<string,mixed>>
+	 */
+	public function options(): array {
+		return array();
+	}
+
+	/** Short help shown above the settings (plain text). */
+	public function options_help(): string {
+		return '';
+	}
+
+	/**
+	 * After the settings were saved.
+	 *
+	 * @param array<string,mixed> $old Previous settings.
+	 * @param array<string,mixed> $new Saved settings.
+	 */
+	public function options_saved( array $old, array $new ): void {}
+
 	/** Hooks of an enabled module (front end and admin). Runs on plugins_loaded. */
 	public function init(): void {}
 
 	/** Activation of HexaAddOns (create tables/options, schedule events). Runs for every module. */
 	public function activate(): void {}
+
+	/** HexaAddOns is being deleted: remove what the module stored. Runs for every module. */
+	public function uninstall(): void {}
 
 	/** Deactivation of HexaAddOns (unschedule events). Runs for every module. */
 	public function deactivate(): void {}

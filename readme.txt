@@ -1,20 +1,20 @@
 === HexaAddOns ===
 Contributors: hexaapp
-Tags: page builder, contact form, hexabuilder, widgets, form
+Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.1.1
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add-on modules for HexaBuilder. Starts with a contact form: your own fields, spam protection without outside services, messages saved in the admin.
+Add-on modules for HexaBuilder: contact form, cookie banner, contact button, maintenance mode, copying sections between sites.
 
 == Description ==
 
-HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Every module can be switched on and off under HexaBuilder > HexaAddOns; a switched-off module loads nothing.
+HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Every module can be switched on and off under HexaBuilder > HexaAddOns; a switched-off module loads nothing. Modules with settings have a "Settings" link there.
 
-= Forms (free) =
+= Forms =
 
 * Contact form widget with your own fields: text, e-mail, phone, long text, drop-down list, checkbox. Full or half width.
 * Consent checkbox with a link to your privacy policy page.
@@ -22,6 +22,35 @@ HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Ev
 * The recipient address and the fields are kept on the server: the page only carries a key, so nobody can send mail to another address by changing the page.
 * E-mail to you with Reply-To set to the sender. Messages saved under HexaBuilder > Form messages, CSV export, automatic deletion after 180 days, export and erasure of personal data in Tools > Privacy. IP addresses are not saved.
 * Light: the form's CSS and JavaScript load only on pages that use it.
+
+= Cookie banner =
+
+* Consent by category: necessary, preferences, statistics, marketing. "Accept" and "Only necessary" are equally easy to choose, and the choice can be changed at any time.
+* Google Consent Mode v2: Google tags are told what the visitor agreed to. Optionally adds your Google tag (Analytics, Ads or Tag Manager), by default only after consent.
+* Works with page caches, supports the WP Consent API, own texts and colours, four positions. The choice is kept only in the visitor's browser.
+* The banner is a tool. Whether a site meets the law also depends on its privacy policy and on the scripts it uses.
+
+= WhatsApp and Messenger button =
+
+* A floating button with WhatsApp, Messenger, Telegram, phone and e-mail. One contact gives a direct link, more contacts a short list.
+* Opening hours, phones or computers only, pages to leave out. Ordinary links: nothing is loaded from other companies.
+
+= Coming soon and maintenance mode =
+
+* Visitors see one page - your own, built with HexaBuilder, or a simple ready-made one - while you work on the site.
+* Maintenance answers with the code 503, so search engines come back later. Opens by itself at a chosen time, preview link for people without an account.
+
+= Copy sections between pages and sites =
+
+* "Copy to another site" in the HexaBuilder editor: copy a section, paste it on another page or another WordPress site. Pictures are added to the media library of the other site.
+
+== External services ==
+
+The plugin works without outside services. These are used only when you set them up:
+
+* Google tag (googletagmanager.com, Google LLC): loaded in the browsers of your visitors only if you enter a Google tag ID in the settings of the cookie banner, and by default only after a visitor agrees to statistics or marketing. Google then receives the address of the visited page, the IP address and data about the browser. [Terms](https://marketingplatform.google.com/about/analytics/terms/us/), [Privacy policy](https://policies.google.com/privacy).
+* WhatsApp (wa.me), Messenger (m.me), Telegram (t.me): ordinary links in the contact button. Nothing is sent until a visitor clicks one of them. [WhatsApp terms](https://www.whatsapp.com/legal/terms-of-service), [WhatsApp privacy](https://www.whatsapp.com/legal/privacy-policy), [Meta terms](https://www.facebook.com/legal/terms), [Meta privacy](https://www.facebook.com/privacy/policy/), [Telegram terms](https://telegram.org/tos), [Telegram privacy](https://telegram.org/privacy).
+* Copying a section with pictures between two sites: the site where you paste downloads the pictures from the site where you copied.
 
 == Frequently Asked Questions ==
 
@@ -38,6 +67,14 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.2.0 =
+* New module "Cookie banner": consent by category, Google Consent Mode v2, optional Google tag loaded after consent.
+* New module "WhatsApp and Messenger button": floating contact button, also Telegram, phone and e-mail.
+* New module "Coming soon and maintenance mode": your own page or a ready-made one, opening time, preview link.
+* New module "Copy sections between pages and sites": copy an element in the editor and paste it on another page or site, with pictures.
+* Settings pages for modules (HexaBuilder > HexaAddOns > Settings).
+* Fix: deleting the plugin removes its settings again.
 
 = 0.1.1 =
 * Ready for WordPress.org: translations come from WordPress.org (no own languages folder in the Free version), shorter summary.

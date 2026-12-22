@@ -152,43 +152,56 @@ final class Contact_Form extends Widget_Base {
 		$uid = 'hxa-' . substr( $key, 0, 6 ) . '-' . sanitize_html_class( str_replace( 'hxb-', '', $class ) );
 
 		$out  = '<div class="' . esc_attr( $this->classes( 'hxa-form', $class ) ) . '">';
-		$out .= '<form class="hxa-form__form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-hxa-form data-hxa-error="' . esc_attr__( 'The message could not be sent. Please try again.', 'hexaaddons' ) . '">';
-		$out .= '<input type="hidden" name="action" value="hexa_addons_form">';
-		$out .= '<input type="hidden" name="hxa_key" value="' . esc_attr( $key ) . '">';
-		$out .= '<input type="hidden" name="hxa_e" value="">';
-		// Honeypot: hidden from people (and screen readers), filled in by many bots.
-		$out .= '<div class="hxa-form__hp" aria-hidden="true"><label>' . esc_html__( 'Leave this field empty', 'hexaaddons' ) . ' <input type="text" name="hxa_website" value="" tabindex="-1" autocomplete="off"></label></div>';
+		$out .= self::open_html( $key );
 		$out .= '<div class="hxa-form__grid">';
 		foreach ( $config['fields'] as $f ) {
 			$out .= self::field_html( $f, $uid );
 		}
 		if ( $config['consent'] ) {
-			$text    = trim( (string) ( $data['consent_text'] ?? '' ) );
-			$privacy = function_exists( 'get_privacy_policy_url' ) ? get_privacy_policy_url() : '';
-			$out    .= '<div class="hxa-form__field hxa-form__field--full hxa-form__field--checkbox"><label for="' . esc_attr( $uid . '-consent' ) . '">';
-			$out    .= '<input type="checkbox" id="' . esc_attr( $uid . '-consent' ) . '" name="hxa_consent" value="1" required> ';
-			$out    .= '<span>' . esc_html( '' !== $text ? $text : __( 'I agree to the processing of my data to answer my message.', 'hexaaddons' ) ) . '</span>';
-			if ( '' !== $privacy ) {
-				$out .= ' <a href="' . esc_url( $privacy ) . '" target="_blank" rel="noopener">' . esc_html__( 'Privacy policy', 'hexaaddons' ) . '</a>';
-			}
-			$out .= ' <span class="hxa-form__req" aria-hidden="true">*</span></label></div>';
+			$out .= self::consent_html( trim( (string) ( $data['consent_text'] ?? '' ) ), $uid );
 		}
 		$out .= '</div>';
 		$label = trim( (string) ( $data['submit_label'] ?? '' ) );
 		$out  .= '<div class="hxa-form__actions"><button type="submit" class="hxa-form__submit">' . esc_html( '' !== $label ? $label : __( 'Send message', 'hexaaddons' ) ) . '</button></div>';
-		$out  .= '<div class="hxa-form__status" role="status" aria-live="polite"></div>';
-		$out  .= '<noscript><p class="hxa-form__noscript">' . esc_html__( 'Please enable JavaScript to send this form.', 'hexaaddons' ) . '</p></noscript>';
-		$out  .= '</form>';
+		$out  .= self::close_html( $key, (string) $config['success'] );
+		return $out . '</div>';
+	}
+
+	/** Consent checkbox with a link to the privacy policy. */
+	public static function consent_html( string $text, string $uid ): string {
+		$privacy = get_privacy_policy_url();
+		$out     = '<div class="hxa-form__field hxa-form__field--full hxa-form__field--checkbox"><label for="' . esc_attr( $uid . '-consent' ) . '">';
+		$out    .= '<input type="checkbox" id="' . esc_attr( $uid . '-consent' ) . '" name="hxa_consent" value="1" required> ';
+		$out    .= '<span>' . esc_html( '' !== $text ? $text : __( 'I agree to the processing of my data to answer my message.', 'hexaaddons' ) ) . '</span>';
+		if ( '' !== $privacy ) {
+			$out .= ' <a href="' . esc_url( $privacy ) . '" target="_blank" rel="noopener">' . esc_html__( 'Privacy policy', 'hexaaddons' ) . '</a>';
+		}
+		return $out . ' <span class="hxa-form__req" aria-hidden="true">*</span></label></div>';
+	}
+
+	/** Start of a form: opening tag, hidden fields and the honeypot. $attrs is escaped HTML. */
+	public static function open_html( string $key, string $attrs = '' ): string {
+		$out  = '<form class="hxa-form__form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-hxa-form data-hxa-error="' . esc_attr__( 'The message could not be sent. Please try again.', 'hexaaddons' ) . '"' . $attrs . '>';
+		$out .= '<input type="hidden" name="action" value="hexa_addons_form">';
+		$out .= '<input type="hidden" name="hxa_key" value="' . esc_attr( $key ) . '">';
+		$out .= '<input type="hidden" name="hxa_e" value="">';
+		// Honeypot: hidden from people (and screen readers), filled in by many bots.
+		return $out . '<div class="hxa-form__hp" aria-hidden="true"><label>' . esc_html__( 'Leave this field empty', 'hexaaddons' ) . ' <input type="text" name="hxa_website" value="" tabindex="-1" autocomplete="off"></label></div>';
+	}
+
+	/** End of a form: status line, note for browsers without JavaScript, results shown after a submission without it. */
+	public static function close_html( string $key, string $success ): string {
+		$success = trim( $success );
+		$out     = '<div class="hxa-form__status" role="status" aria-live="polite"></div>';
+		$out    .= '<noscript><p class="hxa-form__noscript">' . esc_html__( 'Please enable JavaScript to send this form.', 'hexaaddons' ) . '</p></noscript>';
+		$out    .= '</form>';
 		// Result after a submission without JavaScript (the page comes back with #hxa-sent-<key> / #hxa-error-<key>).
-		$success = trim( (string) $config['success'] );
-		$out    .= '<p class="hxa-form__result hxa-form__result--ok" id="hxa-sent-' . esc_attr( $key ) . '">' . esc_html( '' !== $success ? $success : __( 'Thank you! Your message has been sent.', 'hexaaddons' ) ) . '</p>';
-		$out    .= '<p class="hxa-form__result hxa-form__result--error" id="hxa-error-' . esc_attr( $key ) . '">' . esc_html__( 'The message could not be sent. Please try again.', 'hexaaddons' ) . '</p>';
-		$out    .= '</div>';
-		return $out;
+		$out .= '<p class="hxa-form__result hxa-form__result--ok" id="hxa-sent-' . esc_attr( $key ) . '">' . esc_html( '' !== $success ? $success : __( 'Thank you! Your message has been sent.', 'hexaaddons' ) ) . '</p>';
+		return $out . '<p class="hxa-form__result hxa-form__result--error" id="hxa-error-' . esc_attr( $key ) . '">' . esc_html__( 'The message could not be sent. Please try again.', 'hexaaddons' ) . '</p>';
 	}
 
 	/** @param array<string,mixed> $f Field from config(). */
-	private static function field_html( array $f, string $uid ): string {
+	public static function field_html( array $f, string $uid ): string {
 		$id   = $uid . '-' . $f['name'];
 		$name = 'hxa_f[' . $f['name'] . ']';
 		$req  = $f['required'] ? ' required' : '';
@@ -197,9 +210,9 @@ final class Contact_Form extends Widget_Base {
 		$cls  = 'hxa-form__field hxa-form__field--' . $f['width'] . ' hxa-form__field--' . $f['type'];
 
 		if ( 'checkbox' === $f['type'] ) {
-			return '<div class="' . esc_attr( $cls ) . '"><label for="' . esc_attr( $id ) . '"><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1"' . $req . '> <span>' . esc_html( $f['label'] ) . '</span>' . $star . '</label></div>';
+			return '<div class="' . esc_attr( $cls ) . '" data-hxa-field="' . esc_attr( $f['name'] ) . '"><label for="' . esc_attr( $id ) . '"><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1"' . $req . '> <span>' . esc_html( $f['label'] ) . '</span>' . $star . '</label></div>';
 		}
-		$html = '<div class="' . esc_attr( $cls ) . '"><label for="' . esc_attr( $id ) . '">' . esc_html( $f['label'] ) . $star . '</label>';
+		$html = '<div class="' . esc_attr( $cls ) . '" data-hxa-field="' . esc_attr( $f['name'] ) . '"><label for="' . esc_attr( $id ) . '">' . esc_html( $f['label'] ) . $star . '</label>';
 		if ( 'textarea' === $f['type'] ) {
 			$html .= '<textarea id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" rows="5" maxlength="5000"' . $req . $ph . '></textarea>';
 		} elseif ( 'select' === $f['type'] ) {
