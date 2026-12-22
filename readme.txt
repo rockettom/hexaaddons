@@ -4,11 +4,11 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add-on modules for HexaBuilder: contact form, cookie banner, contact button, price list, animated headline, share buttons, maintenance mode.
+Add-on modules for HexaBuilder: contact form, cookie banner, contact button, price list, announcement bar, PDF, audio, share buttons, maintenance.
 
 == Description ==
 
@@ -56,6 +56,26 @@ HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Ev
 
 * Facebook, X, LinkedIn, WhatsApp, Telegram, Pinterest, Reddit, Bluesky, Threads, Wykop, e-mail, copying the link, printing and the share menu of the phone. Ordinary links: nothing is loaded from other companies.
 
+= Moving strip of logos and texts =
+
+* Logos of clients, pictures or short texts moving without end. Stops under the pointer, has a pause button and stands still for visitors who prefer reduced motion.
+
+= Announcement bar =
+
+* A strip at the top or bottom of the site: up to six messages, a button, a countdown, start and end date, chosen pages and devices. Closed bars stay closed for as long as you choose; this is kept only in the visitor's browser.
+
+= Back to top and reading progress =
+
+* A button that takes the visitor back to the top, with a ring that shows the progress, and a thin progress bar for posts.
+
+= PDF on the page =
+
+* Shows a catalogue, menu or price list on the page: scrolled in a box, page by page or as a button that opens it full screen. Works on phones. The file is shown by PDF.js, which is part of the plugin.
+
+= Audio and podcast player =
+
+* One recording, a list, or the latest episodes of a podcast from its RSS address. Speed, skipping, download, and it remembers where the listener stopped.
+
 == External services ==
 
 The plugin works without outside services. These are used only when you set them up:
@@ -63,7 +83,12 @@ The plugin works without outside services. These are used only when you set them
 * Google tag (googletagmanager.com, Google LLC): loaded in the browsers of your visitors only if you enter a Google tag ID in the settings of the cookie banner, and by default only after a visitor agrees to statistics or marketing. Google then receives the address of the visited page, the IP address and data about the browser. [Terms](https://marketingplatform.google.com/about/analytics/terms/us/), [Privacy policy](https://policies.google.com/privacy).
 * WhatsApp (wa.me), Messenger (m.me), Telegram (t.me): ordinary links in the contact button. Nothing is sent until a visitor clicks one of them. [WhatsApp terms](https://www.whatsapp.com/legal/terms-of-service), [WhatsApp privacy](https://www.whatsapp.com/legal/privacy-policy), [Meta terms](https://www.facebook.com/legal/terms), [Meta privacy](https://www.facebook.com/privacy/policy/), [Telegram terms](https://telegram.org/tos), [Telegram privacy](https://telegram.org/privacy).
 * Share buttons: ordinary links to the services you choose. The address and title of the page are sent only when a visitor clicks one of them. [Facebook](https://www.facebook.com/privacy/policy/), [X](https://x.com/en/privacy), [LinkedIn](https://www.linkedin.com/legal/privacy-policy), [WhatsApp](https://www.whatsapp.com/legal/privacy-policy), [Telegram](https://telegram.org/privacy), [Pinterest](https://policy.pinterest.com/privacy-policy), [Reddit](https://www.reddit.com/policies/privacy-policy), [Bluesky](https://bsky.social/about/support/privacy-policy), [Threads](https://help.instagram.com/515230437301944), [Wykop](https://wykop.pl/polityka-prywatnosci).
+* Podcasts: if you enter the RSS address of a podcast, your server reads it once in a while, and the recordings are loaded from the server of the podcast when a visitor presses play. Pictures of the podcast are loaded from there only if you switch them on.
 * Copying a section with pictures between two sites: the site where you paste downloads the pictures from the site where you copied.
+
+== Libraries and their source ==
+
+* PDF.js 6.5.438 by Mozilla (Apache 2.0), used by the module "PDF on the page": [source](https://github.com/mozilla/pdf.js/tree/v6.5.438).
 
 == Frequently Asked Questions ==
 
@@ -80,6 +105,13 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.4.0 =
+* New module "Moving strip of logos and texts": logos, pictures and short texts in endless motion, with a pause button.
+* New module "Announcement bar": messages at the top or bottom of the site, with a button, a countdown, start and end date.
+* New module "Back to top and reading progress".
+* New module "PDF on the page": pages, zoom and full screen, also on phones, without outside services.
+* New module "Audio and podcast player": a recording, a list or a podcast from its RSS address.
 
 = 0.3.0 =
 * New module "Animated headline": words that change (typing, fading, sliding, flipping) or a marked word (underline, circle, highlighter and more).

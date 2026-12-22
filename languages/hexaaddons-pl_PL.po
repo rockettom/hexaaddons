@@ -1076,3 +1076,559 @@ msgstr "Udostępnij"
 #: src/Modules/Share/Share_Buttons.php
 msgid "Link copied"
 msgstr "Link skopiowany"
+
+#: src/Admin/Media_Field.php
+msgid "Choose from the library"
+msgstr "Wybierz z biblioteki"
+
+#: src/Admin/Media_Field.php
+msgid "Use this file"
+msgstr "Użyj tego pliku"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Audio player"
+msgstr "Odtwarzacz audio"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "What to play"
+msgstr "Co odtwarzać"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "One recording"
+msgstr "Jedno nagranie"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "List of recordings"
+msgstr "Lista nagrań"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Podcast (RSS)"
+msgstr "Podcast (RSS)"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Audio file"
+msgstr "Plik audio"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Title (empty: from the file)"
+msgstr "Tytuł (puste: z pliku)"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Recordings"
+msgstr "Nagrania"
+
+msgid "File"
+msgstr "Plik"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Second line, e.g. the author (optional)"
+msgstr "Drugi wiersz, np. autor (opcjonalnie)"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "RSS address of the podcast"
+msgstr "Adres RSS podcastu"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Number of episodes"
+msgstr "Liczba odcinków"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Author or name of the podcast (optional)"
+msgstr "Autor lub nazwa podcastu (opcjonalnie)"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Cover (optional)"
+msgstr "Okładka (opcjonalnie)"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Show covers from the podcast (loaded from its server)"
+msgstr "Pokaż okładki z podcastu (wczytywane z jego serwera)"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Light card"
+msgstr "Jasna karta"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Dark card"
+msgstr "Ciemna karta"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Download button"
+msgstr "Przycisk pobierania"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Continue where the listener stopped"
+msgstr "Kontynuuj w miejscu, w którym słuchacz przerwał"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "No recordings found at this address. It should be the RSS address of a podcast."
+msgstr "Pod tym adresem nie ma nagrań. Powinien to być adres RSS podcastu."
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Choose what to play."
+msgstr "Wybierz, co odtwarzać."
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Play"
+msgstr "Odtwórz"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Pause"
+msgstr "Pauza"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Back 15 seconds"
+msgstr "Cofnij o 15 sekund"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Forward 30 seconds"
+msgstr "Do przodu o 30 sekund"
+
+msgid "Speed"
+msgstr "Tempo"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Sound on / off"
+msgstr "Włącz / wyłącz dźwięk"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "Download"
+msgstr "Pobierz"
+
+#: src/Modules/Audio/Audio_Widget.php
+msgid "This recording could not be played."
+msgstr "Nie udało się odtworzyć tego nagrania."
+
+#: src/Modules/Audio/Module.php
+msgid "Audio and podcast player"
+msgstr "Odtwarzacz audio i podcastów"
+
+#: src/Modules/Audio/Module.php
+msgid "Plays a recording, a list of tracks or the episodes of a podcast (RSS address). Speed, skipping by 15 and 30 seconds, download, and it remembers where the listener stopped."
+msgstr "Odtwarza nagranie, listę utworów lub odcinki podcastu (adres RSS). Prędkość, przewijanie o 15 i 30 sekund, pobieranie, pamięta też miejsce, w którym słuchacz przerwał."
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Moving strip"
+msgstr "Przewijany pasek"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Logo or picture (optional)"
+msgstr "Logo lub zdjęcie (opcjonalnie)"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Text (optional)"
+msgstr "Tekst (opcjonalnie)"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Free delivery"
+msgstr "Darmowa dostawa"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "New collection"
+msgstr "Nowa kolekcja"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Handmade in Poland"
+msgstr "Wykonane ręcznie w Polsce"
+
+msgid "Very slow"
+msgstr "Bardzo wolne"
+
+msgid "Slow"
+msgstr "Wolne"
+
+msgid "Fast"
+msgstr "Szybkie"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Very fast"
+msgstr "Bardzo szybko"
+
+msgid "Direction"
+msgstr "Kierunek"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "To the left"
+msgstr "W lewo"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "To the right"
+msgstr "W prawo"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Stop under the pointer"
+msgstr "Zatrzymaj pod kursorem"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Height of pictures"
+msgstr "Wysokość obrazków"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Grey logos, in colour under the pointer"
+msgstr "Szare logo, kolorowe pod kursorem"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Size of texts"
+msgstr "Wielkość tekstów"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Very large"
+msgstr "Bardzo duże"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Texts as an outline only"
+msgstr "Teksty tylko jako obrys"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Between the items"
+msgstr "Między elementami"
+
+#: src/Pro/Gallery/Gallery_Widget.php
+msgid "Nothing"
+msgstr "Nic"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Dot"
+msgstr "Kropka"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Star"
+msgstr "Gwiazdka"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Slash"
+msgstr "Ukośnik"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Line"
+msgstr "Linia"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Space between items"
+msgstr "Odstęp między elementami"
+
+msgid "Fade out at the edges"
+msgstr "Wygaszanie przy krawędziach"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Add the first logo or text."
+msgstr "Dodaj pierwsze logo lub tekst."
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Stop the motion"
+msgstr "Zatrzymaj ruch"
+
+#: src/Modules/Marquee/Marquee_Widget.php
+msgid "Start the motion"
+msgstr "Wznów ruch"
+
+#: src/Modules/Marquee/Module.php
+msgid "Moving strip of logos and texts"
+msgstr "Przewijany pasek logo i tekstów"
+
+#: src/Modules/Marquee/Module.php
+msgid "Logos, pictures and short texts moving without end across the page. Stops under the pointer, has a pause button and stands still for visitors who do not want motion."
+msgstr "Logo, obrazki i krótkie teksty przesuwające się bez końca przez stronę. Zatrzymuje się pod kursorem, ma przycisk pauzy i stoi w miejscu u osób, które nie chcą ruchu na ekranie."
+
+#: src/Modules/Notice/Bar.php
+msgid "d"
+msgstr "d"
+
+#: src/Modules/Notice/Bar.php
+msgid "h"
+msgstr "godz."
+
+#: src/Modules/Notice/Bar.php
+msgid "min"
+msgstr "min"
+
+#: src/Modules/Notice/Bar.php
+msgid "s"
+msgstr "s"
+
+#: src/Modules/Notice/Bar.php
+msgid "Announcement"
+msgstr "Ogłoszenie"
+
+#: src/Modules/Notice/Module.php
+msgid "Announcement bar"
+msgstr "Pasek ogłoszeń"
+
+#: src/Modules/Notice/Module.php
+msgid "A strip at the top or bottom of the whole site with a sale, a delivery notice or other news: several messages, a button, a countdown, start and end date."
+msgstr "Pasek na górze lub dole całej witryny z promocją, informacją o dostawie lub inną nowością: kilka komunikatów, przycisk, odliczanie, data rozpoczęcia i zakończenia."
+
+msgid "Bar"
+msgstr "Pasek"
+
+#: src/Modules/Notice/Module.php
+msgid "Show the bar on the site"
+msgstr "Pokaż pasek na stronie"
+
+#: src/Modules/Notice/Module.php
+msgid "Messages (one per line, up to 6)"
+msgstr "Komunikaty (po jednym w wierszu, najwyżej 6)"
+
+#: src/Modules/Notice/Module.php
+msgid "Two or more messages change every few seconds."
+msgstr "Dwa lub więcej komunikatów zmienia się co kilka sekund."
+
+#: src/Modules/Notice/Module.php
+msgid "Empty: the whole message is a link, if a link is given."
+msgstr "Puste: cały komunikat jest linkiem, jeśli podano link."
+
+msgid "Link"
+msgstr "Link"
+
+#: src/Modules/Notice/Module.php
+msgid "In the time zone of the site (Settings > General). Works also when pages are cached."
+msgstr "W strefie czasowej witryny (Ustawienia > Ogólne). Działa także, gdy strony są w pamięci podręcznej."
+
+#: src/Modules/Notice/Module.php
+msgid "Show from"
+msgstr "Pokazuj od"
+
+#: src/Modules/Notice/Module.php
+msgid "Show until"
+msgstr "Pokazuj do"
+
+#: src/Modules/Notice/Module.php
+msgid "Countdown"
+msgstr "Odliczanie"
+
+#: src/Modules/Notice/Module.php
+msgid "Count down to the end date"
+msgstr "Odliczaj do daty zakończenia"
+
+#: src/Modules/Notice/Module.php
+msgid "Closing"
+msgstr "Zamykanie"
+
+#: src/Modules/Notice/Module.php
+msgid "Close button"
+msgstr "Przycisk zamknięcia"
+
+#: src/Modules/Notice/Module.php
+msgid "Visitors can close the bar"
+msgstr "Odwiedzający mogą zamknąć pasek"
+
+#: src/Modules/Notice/Module.php
+msgid "Closed bar comes back after (days)"
+msgstr "Zamknięty pasek wraca po (dniach)"
+
+#: src/Modules/Notice/Module.php
+msgid "0 = on the next visit. A bar with a new text is shown again at once."
+msgstr "0 = przy następnej wizycie. Pasek z nowym tekstem pokazuje się od razu."
+
+#: src/Modules/Notice/Module.php
+msgid "At the top of the page"
+msgstr "Na górze strony"
+
+#: src/Modules/Notice/Module.php
+msgid "At the top, stays while scrolling"
+msgstr "Na górze, zostaje podczas przewijania"
+
+#: src/Modules/Notice/Module.php
+msgid "Always at the bottom of the screen"
+msgstr "Zawsze na dole ekranu"
+
+#: src/Modules/Notice/Module.php
+msgid "Button text colour"
+msgstr "Kolor tekstu przycisku"
+
+#: src/Modules/Notice/Module.php
+msgid "Where"
+msgstr "Gdzie"
+
+msgid "Pages"
+msgstr "Strony"
+
+#: src/Modules/Notice/Module.php
+msgid "Whole site"
+msgstr "Cała witryna"
+
+#: src/Modules/Notice/Module.php
+msgid "Home page only"
+msgstr "Tylko strona główna"
+
+#: src/Modules/Notice/Module.php
+msgid "Only the pages below"
+msgstr "Tylko strony poniżej"
+
+#: src/Modules/Notice/Module.php
+msgid "All except the pages below"
+msgstr "Wszystkie oprócz stron poniżej"
+
+#: src/Modules/Notice/Module.php
+msgid "Pages (IDs)"
+msgstr "Strony (ID)"
+
+#: src/Modules/Pdf/Module.php
+msgid "PDF on the page"
+msgstr "PDF na stronie"
+
+#: src/Modules/Pdf/Module.php
+msgid "Shows a PDF file (catalogue, menu, price list) on the page, also on phones: pages, zoom, full screen, download. Uses no outside service."
+msgstr "Pokazuje plik PDF (katalog, menu, cennik) na stronie, także na telefonach: strony, powiększanie, pełny ekran, pobieranie. Nie korzysta z żadnej zewnętrznej usługi."
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "PDF file"
+msgstr "Plik PDF"
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "All pages, scrolled in a box"
+msgstr "Wszystkie strony, przewijane w ramce"
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "One page at a time"
+msgstr "Po jednej stronie"
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "All pages one below another"
+msgstr "Wszystkie strony jedna pod drugą"
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "Only a button that opens the file full screen"
+msgstr "Tylko przycisk, który otwiera plik na pełnym ekranie"
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "Height of the box"
+msgstr "Wysokość ramki"
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "Height of the screen"
+msgstr "Wysokość ekranu"
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "First page to show"
+msgstr "Od której strony zacząć"
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "Load the file"
+msgstr "Wczytaj plik"
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "When the visitor gets to it"
+msgstr "Gdy odwiedzający do niego dojdzie"
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "After a click (saves data)"
+msgstr "Po kliknięciu (oszczędza transfer)"
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "Choose a PDF file."
+msgstr "Wybierz plik PDF."
+
+msgid "Previous page"
+msgstr "Poprzednia strona"
+
+msgid "Next page"
+msgstr "Następna strona"
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "of %s"
+msgstr "z %s"
+
+#: src/Pro/Map/Map_Widget.php
+msgid "Zoom in"
+msgstr "Przybliż"
+
+#: src/Pro/Map/Map_Widget.php
+msgid "Zoom out"
+msgstr "Oddal"
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "Full screen"
+msgstr "Pełny ekran"
+
+#: src/Pro/Shoplists/Buttons.php
+msgid "Loading..."
+msgstr "Wczytywanie..."
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "The file could not be shown here. Open it with the link."
+msgstr "Nie udało się pokazać pliku w tym miejscu. Otwórz go linkiem."
+
+#: src/Modules/Pdf/Pdf_Widget.php
+msgid "This file is protected with a password. Open it with the link."
+msgstr "Ten plik jest chroniony hasłem. Otwórz go linkiem."
+
+#: src/Modules/Scroll/Module.php
+msgid "Back to top and reading progress"
+msgstr "„Do góry” i postęp czytania"
+
+#: src/Modules/Scroll/Module.php
+msgid "A button that takes the visitor back to the top of the page, and a thin bar that shows how much of a post has been read."
+msgstr "Przycisk, który przenosi na początek strony, i cienki pasek pokazujący, ile wpisu już przeczytano."
+
+#: src/Modules/Scroll/Module.php
+msgid "Back to top"
+msgstr "Do góry"
+
+#: src/Modules/Scroll/Module.php
+msgid "Ring"
+msgstr "Pierścień"
+
+#: src/Modules/Scroll/Module.php
+msgid "Show the reading progress around the button"
+msgstr "Pokaż postęp czytania wokół przycisku"
+
+#: src/Modules/Scroll/Module.php
+msgid "Appears after scrolling (px)"
+msgstr "Pojawia się po przewinięciu (px)"
+
+#: src/Modules/Scroll/Module.php
+msgid "Bottom centre"
+msgstr "Na dole pośrodku"
+
+#: src/Modules/Scroll/Module.php
+msgid "Rounded corners (without the ring)"
+msgstr "Zaokrąglone rogi (bez pierścienia)"
+
+#: src/Modules/Scroll/Module.php
+msgid "Arrow colour"
+msgstr "Kolor strzałki"
+
+#: src/Modules/Scroll/Module.php
+msgid "Reading progress"
+msgstr "Postęp czytania"
+
+#: src/Modules/Scroll/Module.php
+msgid "Progress bar"
+msgstr "Pasek postępu"
+
+#: src/Modules/Scroll/Module.php
+msgid "Do not show"
+msgstr "Nie pokazuj"
+
+#: src/Modules/Scroll/Module.php
+msgid "On posts"
+msgstr "We wpisach"
+
+#: src/Modules/Scroll/Module.php
+msgid "On posts, pages and other single content"
+msgstr "We wpisach, na stronach i w innych pojedynczych treściach"
+
+#: src/Modules/Scroll/Module.php
+msgid "Everywhere"
+msgstr "Wszędzie"
+
+#: src/Modules/Scroll/Module.php
+msgid "Place of the bar"
+msgstr "Miejsce paska"
+
+#: src/Modules/Scroll/Module.php
+msgid "Top edge of the screen"
+msgstr "Górna krawędź ekranu"
+
+#: src/Modules/Scroll/Module.php
+msgid "Bottom edge of the screen"
+msgstr "Dolna krawędź ekranu"
+
+#: src/Modules/Scroll/Module.php
+msgid "Thickness (px)"
+msgstr "Grubość (px)"
+
+#: src/Modules/Scroll/Module.php
+msgid "Bar colour"
+msgstr "Kolor paska"

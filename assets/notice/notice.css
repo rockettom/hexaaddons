@@ -1,0 +1,24 @@
+/* HexaAddOns - announcement bar */
+.hxa-bar{position:relative;z-index:1000;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;max-width:none!important;margin:0!important;padding:8px 12px;background:var(--hxa-bar-bg);color:var(--hxa-bar-c);font-size:15px;line-height:1.4}
+.hxa-bar[hidden]{display:none!important}
+.hxa-bar--sticky{position:sticky;top:var(--wp-admin--admin-bar--height,0px)}
+.hxa-bar--bottom{position:fixed;left:0;right:0;bottom:0;z-index:9960;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 16px rgba(0,0,0,.18)}
+.hxa-bar__in{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;text-align:center}
+.hxa-bar__msgs{display:grid;align-items:center}
+.hxa-bar .hxa-bar__msg{grid-area:1/1;margin:0;color:inherit;font-size:inherit;visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.hxa-bar .hxa-bar__msg.is-on{visibility:visible;opacity:1;transform:none;transition:opacity .35s,transform .35s}
+.hxa-bar .hxa-bar__msg a{color:inherit!important;text-decoration:underline;text-underline-offset:3px}
+.hxa-bar__count{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.hxa-bar .hxa-bar__btn{display:inline-flex;align-items:center;min-height:32px;padding:2px 16px;border-radius:99px;background:var(--hxa-bar-bb);color:var(--hxa-bar-bc)!important;font-weight:600;text-decoration:none!important}
+.hxa-bar .hxa-bar__btn:hover{filter:brightness(.92)}
+.hxa-bar .hxa-bar__x{flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:36px;height:36px;min-width:0;min-height:0;margin:0;padding:0;border:0!important;border-radius:8px;background:transparent!important;color:inherit!important;cursor:pointer}
+.hxa-bar .hxa-bar__x:hover{background:color-mix(in srgb,currentColor 16%,transparent)!important}
+.hxa-bar__x svg{width:18px;height:18px;display:block}
+.hxa-bar a:focus-visible,.hxa-bar button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+/* The sticky site header of HexaAddOns stops under the bar. */
+body:has(>.hxa-bar--sticky:not([hidden])) .hxa-site-header--sticky{top:calc(var(--wp-admin--admin-bar--height,0px) + var(--hxa-bar-size,0px))}
+@media (min-width:768px){.hxa-bar--only-mobile{display:none}}
+@media (max-width:767.98px){.hxa-bar--only-desktop{display:none}}
+@media (max-width:600px){.hxa-bar--sticky{top:0}body:has(>.hxa-bar--sticky:not([hidden])) .hxa-site-header--sticky{top:var(--hxa-bar-size,0px)}}
+@media (prefers-reduced-motion:reduce){.hxa-bar .hxa-bar__msg,.hxa-bar .hxa-bar__msg.is-on{transition:none;transform:none}}
+@media print{.hxa-bar{display:none!important}}
