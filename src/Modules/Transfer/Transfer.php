@@ -108,14 +108,23 @@ final class Transfer {
 					$data[ $key ][ $i ] = is_array( $item ) ? self::pack_ids( (array) ( $field['item_fields'] ?? array() ), $item, $media ) : $item;
 				}
 			} elseif ( 'image' === ( $field['type'] ?? '' ) && is_scalar( $data[ $key ] ) ) {
-				$id  = absint( $data[ $key ] );
-				$url = $id && ( 'inherit' === get_post_status( $id ) || current_user_can( 'read_post', $id ) ) ? (string) wp_get_attachment_url( $id ) : '';
-				$n   = '' !== $url ? self::add( $url, $id, $media ) : null;
-
-				$data[ $key ] = null !== $n ? 'hxa-media:' . $n : '';
+				$data[ $key ] = self::pack_id( absint( $data[ $key ] ), $media );
+			} elseif ( 'gallery' === ( $field['type'] ?? '' ) && is_scalar( $data[ $key ] ) ) {
+				// "12,34" -> "hxa-media:0,hxa-media:1".
+				$ids          = array_filter( array_map( 'absint', explode( ',', (string) $data[ $key ] ) ) );
+				$data[ $key ] = implode( ',', array_filter( array_map( static function ( int $id ) use ( &$media ): string {
+					return self::pack_id( $id, $media );
+				}, $ids ), 'strlen' ) );
 			}
 		}
 		return $data;
+	}
+
+	/** Token of one attachment; empty when there is no such picture. */
+	private static function pack_id( int $id, array &$media ): string {
+		$url = $id && ( 'inherit' === get_post_status( $id ) || current_user_can( 'read_post', $id ) ) ? (string) wp_get_attachment_url( $id ) : '';
+		$n   = '' !== $url ? self::add( $url, $id, $media ) : null;
+		return null !== $n ? 'hxa-media:' . $n : '';
 	}
 
 	/** Addresses of pictures from this site's uploads inside a text (background images, pictures in rich text). */

@@ -65,6 +65,9 @@ $ask = static function ( string $path, array $body ): WP_REST_Response {
 };
 $r = $ask( 'export', array( 'node' => array( 'id' => 'a', 'type' => 'container', 'props' => array( 'bg_image' => 'https://example.com/a.jpg' ), 'children' => array( array( 'id' => 'b', 'type' => 'widget', 'widget' => 'hxb/heading', 'data' => array( 'text' => 'Test' ) ) ) ) ) );
 $ok( 'element is packed', 200 === $r->get_status() && 'Test' === $r->get_data()['node']['children'][0]['data']['text'] );
+$pic = get_posts( array( 'post_type' => 'attachment', 'post_mime_type' => 'image', 'post_status' => 'inherit', 'numberposts' => 1, 'fields' => 'ids' ) );
+$r   = $pic && Modules::get( 'pricelist' ) ? $ask( 'export', array( 'node' => array( 'id' => 'a', 'type' => 'widget', 'widget' => 'hxa/price-list', 'data' => array( 'items' => array( array( 'name' => 'x', 'image' => (string) $pic[0] ) ) ) ) ) ) : null;
+$ok( 'pictures inside lists are packed', ! $r || str_contains( (string) wp_json_encode( $r->get_data() ), 'hxa-media:0' ) );
 $ok( 'not an element', 400 === $ask( 'export', array( 'node' => 'x' ) )->get_status() );
 foreach ( array( 'file:///etc/passwd', 'https://example.com/a.php', 'javascript:alert(1)' ) as $url ) {
 	$ok( "refused: $url", $ask( 'media', array( 'url' => $url ) )->get_status() >= 400 );
