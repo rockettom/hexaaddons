@@ -15,6 +15,8 @@ Moduły-dodatki do HexaBuildera (wymaga HexaBuilder 1.8.0+ / PRO 2.2.0+, API roz
 ## Ustawienia modułu
 `Module::options()` opisuje pola (typy w `Admin\Options`), ekran ustawień buduje się sam. Odczyt: `Options::get( slug )` na stronie, `Options::stored( slug )` w `init()` (przed akcją `init` nie wolno wczytywać tłumaczeń). Własne opcje i pliki modułu sprząta `Module::uninstall()`.
 
+Pole `url` widgetu z kluczem `'media' => array( 'audio' )` (typy MIME) dostaje w edytorze przycisk wyboru z biblioteki mediów (`Admin\Media_Field`). Przyciski w rogu ekranu mają w CSS dodawać `var(--hxa-lift, 0px)`, czyli wysokość paska ogłoszeń na dole.
+
 ## Formularze: punkty rozszerzeń
 `hexa_addons_form_skip_fields`, `hexa_addons_form_check_field`, `hexa_addons_form_deliver`, `hexa_addons_form_attachments`, `hexa_addons_form_submitted` (opis w `Modules/Forms/Submit.php`); w przeglądarce zdarzenia `hxa:form-sent` i `hxa:form-invalid`.
 
@@ -26,3 +28,4 @@ Cookie `hxa_consent=1.<wersja>.<preferencje><statystyka><marketing>.<czas>`, `wi
 - `python3 tools/make-mo.py` – kompiluje `languages/*.po` do `.mo`.
 - `wp eval-file tests/forms_test.php` – test integracyjny modułu Formularze (WordPress z HexaBuilderem 1.8.0+).
 - `wp eval-file tests/modules_test.php` – test pozostałych modułów Free.
+- `wp eval-file tests/media_test.php` – test modułów Free z wersji 0.4.0.

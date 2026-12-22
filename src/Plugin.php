@@ -34,6 +34,7 @@ final class Plugin {
 		}
 		if ( is_admin() ) {
 			Admin\Screen::init();
+			Admin\Media_Field::init();
 		}
 	}
 

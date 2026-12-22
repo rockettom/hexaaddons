@@ -2,6 +2,13 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.4.0
+* New module "Moving strip of logos and texts": logos, pictures and short texts in endless motion, with a pause button.
+* New module "Announcement bar": messages at the top or bottom of the site, with a button, a countdown, start and end date.
+* New module "Back to top and reading progress".
+* New module "PDF on the page": pages, zoom and full screen, also on phones, without outside services.
+* New module "Audio and podcast player": a recording, a list or a podcast from its RSS address.
+
 ## 0.3.0
 * New module "Animated headline": words that change (typing, fading, sliding, flipping) or a marked word (underline, circle, highlighter and more).
 * New module "Price list and menu": items with prices, sections, labels, pictures, in one to three columns.

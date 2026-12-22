@@ -1,0 +1,38 @@
+/* HexaAddOns - PDF file */
+.hxa-pdf{--hxa-pdf-c:#1f2937;width:100%;min-width:0}
+.hxa-pdf .hxa-pdf__open{margin:0}
+.hxa-pdf .hxa-pdf__open a{display:inline-flex;align-items:center;gap:10px;min-height:48px;box-sizing:border-box;padding:8px 18px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:10px;color:inherit;font-weight:600;text-decoration:none}
+.hxa-pdf .hxa-pdf__open a:hover{border-color:currentColor}
+.hxa-pdf__open svg{flex:none;width:24px;height:24px}
+.hxa-pdf__size{font-weight:400;opacity:.7;white-space:nowrap}
+.hxa-pdf__box{container-type:inline-size;position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:100%;border:1px solid #d1d5db;border-radius:10px;overflow:hidden;background:#e5e7eb;color:var(--hxa-pdf-c);font-size:15px;line-height:1.4}
+.hxa-pdf__bar{flex:none;display:flex;align-items:center;gap:4px;padding:6px 8px;background:#fff;border-bottom:1px solid #d1d5db}
+.hxa-pdf__name{flex:1;min-width:0;padding:0 8px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hxa-pdf .hxa-pdf__btn{flex:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:38px;height:38px;min-width:0;min-height:0;margin:0;padding:0;border:0!important;border-radius:8px;background:transparent!important;color:inherit!important;box-shadow:none;cursor:pointer}
+.hxa-pdf .hxa-pdf__btn:hover:not(:disabled){background:#e5e7eb!important}
+.hxa-pdf .hxa-pdf__btn:disabled{opacity:.35;cursor:default}
+.hxa-pdf__btn svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hxa-pdf :is(button,input,a,.hxa-pdf__view):focus-visible{outline:3px solid var(--hxb-color-primary,#2563eb);outline-offset:1px}
+.hxa-pdf__nr{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.hxa-pdf .hxa-pdf__nr input{box-sizing:border-box;width:46px;height:34px;min-height:0;margin:0;padding:0 4px;border:1px solid #9ca3af;border-radius:6px;background:#fff;color:inherit;font:inherit;text-align:center;-moz-appearance:textfield;appearance:textfield}
+.hxa-pdf__nr input::-webkit-inner-spin-button{display:none}
+.hxa-pdf__view{position:relative;flex:1;min-height:0;overflow:auto;padding:12px;overscroll-behavior:auto}
+.hxa-pdf--scroll .hxa-pdf__view{height:var(--hxa-pdf-h);max-height:90vh}
+.hxa-pdf__page{position:relative;margin:0 auto 12px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.25);overflow:hidden}
+.hxa-pdf__page:last-child{margin-bottom:0}
+.hxa-pdf__page canvas{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;display:block}
+.hxa-pdf__page a.hxa-pdf__a{position:absolute;z-index:3;display:block}
+.hxa-pdf__page a.hxa-pdf__a:hover{background:rgba(37,99,235,.15)}
+.hxa-pdf__txt{position:absolute;inset:0;z-index:2;overflow:clip;line-height:1;text-align:initial;opacity:1;text-size-adjust:none;-webkit-text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0}
+.hxa-pdf__txt :is(span,br){position:absolute;color:transparent;white-space:pre;cursor:text;transform-origin:0 0}
+.hxa-pdf__txt{--min-font-size:1;--text-scale-factor:calc(var(--total-scale-factor)*var(--min-font-size));--min-font-size-inv:calc(1/var(--min-font-size))}
+.hxa-pdf__txt>:not(.markedContent),.hxa-pdf__txt .markedContent span:not(.markedContent){z-index:1;--font-height:0;font-size:calc(var(--text-scale-factor)*var(--font-height));--scale-x:1;--rotate:0deg;transform:rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv))}
+.hxa-pdf__txt .markedContent{display:contents}
+.hxa-pdf__txt ::selection{background:rgba(37,99,235,.3)}
+.hxa-pdf__msg{margin:0;padding:24px;text-align:center}
+.hxa-pdf__box.is-full{position:fixed;inset:0;z-index:9999999;width:auto;border:0;border-radius:0}
+.hxa-pdf__box.is-full .hxa-pdf__view{height:auto;max-height:none}
+.hxa-pdf__box~.hxa-pdf__open{margin-top:8px;font-size:.9em}
+@media (max-width:600px){.hxa-pdf__name{display:none}.hxa-pdf__bar{justify-content:space-between;gap:0}.hxa-pdf__view{padding:6px}}
+@container (max-width:350px){.hxa-pdf .hxa-pdf__btn--in,.hxa-pdf .hxa-pdf__btn--out{display:none}}
+@media print{.hxa-pdf__box{display:none}}

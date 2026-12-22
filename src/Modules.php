@@ -20,6 +20,11 @@ final class Modules {
 		'headline'    => Modules\Headline\Module::class,
 		'pricelist'   => Modules\Pricelist\Module::class,
 		'share'       => Modules\Share\Module::class,
+		'marquee'     => Modules\Marquee\Module::class,
+		'notice'      => Modules\Notice\Module::class,
+		'scroll'      => Modules\Scroll\Module::class,
+		'pdf'         => Modules\Pdf\Module::class,
+		'audio'       => Modules\Audio\Module::class,
 		'formspro'    => 'HexaAddOns\\Pro\\Formspro\\Module',
 		'newsletter'  => 'HexaAddOns\\Pro\\Newsletter\\Module',
 		'blocker'     => 'HexaAddOns\\Pro\\Blocker\\Module',
@@ -37,6 +42,11 @@ final class Modules {
 		'fields'      => 'HexaAddOns\\Pro\\Fields\\Module',
 		'shoplists'   => 'HexaAddOns\\Pro\\Shoplists\\Module',
 		'sidecart'    => 'HexaAddOns\\Pro\\Sidecart\\Module',
+		'flip'        => 'HexaAddOns\\Pro\\Flip\\Module',
+		'lottie'      => 'HexaAddOns\\Pro\\Lottie\\Module',
+		'events'      => 'HexaAddOns\\Pro\\Events\\Module',
+		'payments'    => 'HexaAddOns\\Pro\\Payments\\Module',
+		'darkmode'    => 'HexaAddOns\\Pro\\Darkmode\\Module',
 	);
 
 	/** @var array<string,Module>|null */
