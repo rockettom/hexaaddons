@@ -5,6 +5,7 @@ defined( 'ABSPATH' ) || exit;
 
 use HexaAddOns\Bridge;
 use HexaAddOns\License;
+use HexaAddOns\Module;
 use HexaAddOns\Modules;
 
 /**
@@ -18,6 +19,7 @@ final class Screen {
 	public static function init(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 20 );
 		add_action( 'admin_post_hexa_addons_modules', array( self::class, 'save' ) );
+		add_action( 'admin_post_hexa_addons_options', array( self::class, 'save_options' ) );
 	}
 
 	public static function menu(): void {
@@ -43,8 +45,76 @@ final class Screen {
 		exit;
 	}
 
+	/** PRO modules can be set up only with an active licence; what is already set keeps working. */
+	private static function can_edit( Module $module ): bool {
+		return 'free' === $module->tier() || License::active();
+	}
+
+	public static function save_options(): void {
+		if ( ! current_user_can( self::CAP ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'hexaaddons' ), 403 );
+		}
+		$slug = sanitize_key( wp_unslash( $_POST['module'] ?? '' ) );
+		check_admin_referer( 'hexa_addons_options_' . $slug );
+		$module = Modules::get( $slug );
+		if ( null === $module || ! $module->options() ) {
+			wp_die( esc_html__( 'Unknown module.', 'hexaaddons' ), 404 );
+		}
+		if ( ! self::can_edit( $module ) ) {
+			wp_die( esc_html__( 'An active HexaAddOns licence is needed to change these settings.', 'hexaaddons' ), 403 );
+		}
+		$input = isset( $_POST['hxa'] ) && is_array( $_POST['hxa'] ) ? wp_unslash( $_POST['hxa'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized field by field in Options::sanitize().
+		Options::save( $module, $input );
+		wp_safe_redirect( self::url( array( 'module' => $slug, 'hexa_saved' => 1 ) ) );
+		exit;
+	}
+
+	private static function render_options( Module $module ): void {
+		$locked = ! self::can_edit( $module );
+		?>
+		<div class="wrap">
+			<h1><?php echo esc_html( $module->title() ); ?></h1>
+			<p><a href="<?php echo esc_url( self::url() ); ?>">&larr; <?php esc_html_e( 'All modules', 'hexaaddons' ); ?></a></p>
+			<?php if ( isset( $_GET['hexa_saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'hexaaddons' ); ?></p></div>
+			<?php endif; ?>
+			<?php if ( ! Modules::enabled( $module->slug() ) ) : ?>
+				<div class="notice notice-warning inline"><p><?php esc_html_e( 'This module is switched off, so these settings do nothing now.', 'hexaaddons' ); ?></p></div>
+			<?php endif; ?>
+			<?php if ( $locked ) : ?>
+				<div class="notice notice-warning inline"><p><?php esc_html_e( 'An active HexaAddOns licence is needed to change these settings. What is already set keeps working.', 'hexaaddons' ); ?></p></div>
+			<?php endif; ?>
+			<?php if ( '' !== $module->options_help() ) : ?>
+				<p style="max-width:820px"><?php echo esc_html( $module->options_help() ); ?></p>
+			<?php endif; ?>
+			<?php
+			/**
+			 * Above the settings form of a module (e.g. a connection status).
+			 *
+			 * @param string $slug Module.
+			 */
+			do_action( 'hexa_addons_options_top', $module->slug() );
+			?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="max-width:980px">
+				<input type="hidden" name="action" value="hexa_addons_options">
+				<input type="hidden" name="module" value="<?php echo esc_attr( $module->slug() ); ?>">
+				<?php wp_nonce_field( 'hexa_addons_options_' . $module->slug() ); ?>
+				<fieldset<?php echo $locked ? ' disabled' : ''; ?>>
+					<?php Options::render( $module ); ?>
+					<?php submit_button(); ?>
+				</fieldset>
+			</form>
+		</div>
+		<?php
+	}
+
 	public static function render(): void {
 		if ( ! current_user_can( self::CAP ) ) {
+			return;
+		}
+		$chosen = Modules::get( sanitize_key( wp_unslash( $_GET['module'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which settings to show.
+		if ( null !== $chosen && $chosen->options() ) {
+			self::render_options( $chosen );
 			return;
 		}
 		$pro_build = License::is_pro_build();
@@ -74,7 +144,11 @@ final class Screen {
 						<?php $problem = $module->problem(); ?>
 						<tr>
 							<td><input type="checkbox" id="hxa-m-<?php echo esc_attr( $slug ); ?>" name="modules[<?php echo esc_attr( $slug ); ?>]" value="1" <?php checked( Modules::switched_on( $slug ) ); ?>></td>
-							<td><label for="hxa-m-<?php echo esc_attr( $slug ); ?>"><strong><?php echo esc_html( $module->title() ); ?></strong></label><br><span class="description"><?php echo esc_html( $module->description() ); ?></span></td>
+							<td><label for="hxa-m-<?php echo esc_attr( $slug ); ?>"><strong><?php echo esc_html( $module->title() ); ?></strong></label><br><span class="description"><?php echo esc_html( $module->description() ); ?></span>
+							<?php if ( $module->options() ) : ?>
+								<br><a href="<?php echo esc_url( self::url( array( 'module' => $slug ) ) ); ?>"><?php esc_html_e( 'Settings', 'hexaaddons' ); ?></a>
+							<?php endif; ?>
+							</td>
 							<td><?php echo 'pro' === $module->tier() ? 'PRO' : esc_html__( 'Free', 'hexaaddons' ); ?></td>
 							<td>
 							<?php

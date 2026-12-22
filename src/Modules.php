@@ -12,9 +12,21 @@ final class Modules {
 
 	/** Module classes. PRO module classes exist only in the PRO build. */
 	private const CLASSES = array(
-		'forms'  => Modules\Forms\Module::class,
-		'header' => 'HexaAddOns\\Pro\\Header\\Module',
-		'woo'    => 'HexaAddOns\\Pro\\Woo\\Module',
+		'forms'       => Modules\Forms\Module::class,
+		'cookies'     => Modules\Cookies\Module::class,
+		'transfer'    => Modules\Transfer\Module::class,
+		'chat'        => Modules\Chat\Module::class,
+		'maintenance' => Modules\Maintenance\Module::class,
+		'formspro'    => 'HexaAddOns\\Pro\\Formspro\\Module',
+		'newsletter'  => 'HexaAddOns\\Pro\\Newsletter\\Module',
+		'blocker'     => 'HexaAddOns\\Pro\\Blocker\\Module',
+		'loop'        => 'HexaAddOns\\Pro\\Loop\\Module',
+		'filters'     => 'HexaAddOns\\Pro\\Filters\\Module',
+		'search'      => 'HexaAddOns\\Pro\\Search\\Module',
+		'templates'   => 'HexaAddOns\\Pro\\Templates\\Module',
+		'header'      => 'HexaAddOns\\Pro\\Header\\Module',
+		'woo'         => 'HexaAddOns\\Pro\\Woo\\Module',
+		'backgrounds' => 'HexaAddOns\\Pro\\Backgrounds\\Module',
 	);
 
 	/** @var array<string,Module>|null */

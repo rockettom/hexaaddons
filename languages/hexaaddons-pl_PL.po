@@ -268,3 +268,444 @@ msgid_plural "Messages are deleted automatically after %d days."
 msgstr[0] "Wiadomości są automatycznie usuwane po %d dniu."
 msgstr[1] "Wiadomości są automatycznie usuwane po %d dniach."
 msgstr[2] "Wiadomości są automatycznie usuwane po %d dniach."
+
+msgid "- none -"
+msgstr "- brak -"
+
+msgid "Saved - type a new one to change it"
+msgstr "Zapisany - wpisz nowy, aby go zmienić"
+
+msgid "Remove"
+msgstr "Usuń"
+
+msgid "Unknown module."
+msgstr "Nieznany moduł."
+
+msgid "An active HexaAddOns licence is needed to change these settings."
+msgstr "Do zmiany tych ustawień potrzebna jest aktywna licencja HexaAddOns."
+
+msgid "All modules"
+msgstr "Wszystkie moduły"
+
+msgid "Settings saved."
+msgstr "Ustawienia zapisane."
+
+msgid "This module is switched off, so these settings do nothing now."
+msgstr "Ten moduł jest wyłączony, więc te ustawienia nic teraz nie robią."
+
+msgid "An active HexaAddOns licence is needed to change these settings. What is already set keeps working."
+msgstr "Do zmiany tych ustawień potrzebna jest aktywna licencja HexaAddOns. To, co już ustawiono, działa dalej."
+
+msgid "Settings"
+msgstr "Ustawienia"
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "WhatsApp and Messenger button"
+msgstr "Przycisk WhatsApp i Messenger"
+
+msgid "A floating contact button on the whole site: WhatsApp, Messenger, Telegram, phone, e-mail. Loads nothing from other companies."
+msgstr "Pływający przycisk kontaktu na całej stronie: WhatsApp, Messenger, Telegram, telefon, e-mail. Niczego nie wczytuje od innych firm."
+
+msgid "Fill in the contacts you use. One contact gives a direct button; two or more open a short list."
+msgstr "Wypełnij kontakty, których używasz. Jeden kontakt daje zwykły przycisk, dwa lub więcej otwierają krótką listę."
+
+msgid "Always"
+msgstr "Zawsze"
+
+msgid "Monday to Friday, in the hours below"
+msgstr "Od poniedziałku do piątku, w godzinach poniżej"
+
+msgid "Monday to Saturday, in the hours below"
+msgstr "Od poniedziałku do soboty, w godzinach poniżej"
+
+msgid "Every day, in the hours below"
+msgstr "Codziennie, w godzinach poniżej"
+
+msgid "Button"
+msgstr "Przycisk"
+
+msgid "Show the button on the site"
+msgstr "Pokaż przycisk na stronie"
+
+msgid "Contacts"
+msgstr "Kontakty"
+
+msgid "WhatsApp number"
+msgstr "Numer WhatsApp"
+
+msgid "With the country code."
+msgstr "Z numerem kierunkowym kraju."
+
+msgid "First WhatsApp message"
+msgstr "Pierwsza wiadomość na WhatsApp"
+
+msgid "Typed in for the visitor. {page} is replaced with the title of the page and {url} with its address."
+msgstr "Wpisana za odwiedzającego. {page} zamienia się w tytuł strony, a {url} w jej adres."
+
+msgid "Messenger"
+msgstr "Messenger"
+
+msgid "Name of your Facebook page from its address (facebook.com/NAME) or its number."
+msgstr "Nazwa Twojej strony na Facebooku z jej adresu (facebook.com/NAZWA) albo jej numer."
+
+msgid "Telegram user name"
+msgstr "Nazwa użytkownika Telegrama"
+
+msgid "Phone number"
+msgstr "Numer telefonu"
+
+msgid "Appearance"
+msgstr "Wygląd"
+
+msgid "Text next to the button"
+msgstr "Tekst obok przycisku"
+
+msgid "Empty: icon only."
+msgstr "Puste: sama ikona."
+
+msgid "Title of the list"
+msgstr "Tytuł listy"
+
+msgid "How can we help?"
+msgstr "Jak możemy pomóc?"
+
+msgid "Position"
+msgstr "Położenie"
+
+msgid "Bottom right"
+msgstr "Na dole po prawej"
+
+msgid "Bottom left"
+msgstr "Na dole po lewej"
+
+msgid "Distance from the bottom (px)"
+msgstr "Odległość od dołu (px)"
+
+msgid "Button colour"
+msgstr "Kolor przycisku"
+
+msgid "Where and when"
+msgstr "Gdzie i kiedy"
+
+msgid "Devices"
+msgstr "Urządzenia"
+
+msgid "All"
+msgstr "Wszystkie"
+
+msgid "Phones only"
+msgstr "Tylko telefony"
+
+msgid "Computers and tablets only"
+msgstr "Tylko komputery i tablety"
+
+msgid "Do not show on pages (IDs)"
+msgstr "Nie pokazuj na stronach (ID)"
+
+msgid "When"
+msgstr "Kiedy"
+
+msgid "In the time zone of the site (Settings > General)."
+msgstr "W strefie czasowej witryny (Ustawienia > Ogólne)."
+
+msgid "From (hour)"
+msgstr "Od (godzina)"
+
+msgid "To (hour)"
+msgstr "Do (godzina)"
+
+msgid "Preferences"
+msgstr "Preferencje"
+
+msgid "Remember your choices, such as language or region."
+msgstr "Zapamiętują Twoje wybory, na przykład język lub region."
+
+msgid "Statistics"
+msgstr "Statystyka"
+
+msgid "Help us understand how the site is used."
+msgstr "Pomagają nam zrozumieć, jak używana jest strona."
+
+msgid "Marketing"
+msgstr "Marketing"
+
+msgid "Used to show content and ads that match your interests, also by other companies."
+msgstr "Służą do pokazywania treści i reklam dopasowanych do zainteresowań, także przez inne firmy."
+
+msgid "Necessary"
+msgstr "Niezbędne"
+
+msgid "The site does not work without them, so they are always on."
+msgstr "Bez nich strona nie działa, dlatego są zawsze włączone."
+
+msgid "Cookie settings"
+msgstr "Ustawienia cookies"
+
+msgid "Cookie banner"
+msgstr "Baner cookies"
+
+msgid "Asks visitors for consent by category (preferences, statistics, marketing), tells Google about it with Consent Mode v2 and lets visitors change their mind later."
+msgstr "Pyta odwiedzających o zgodę według kategorii (preferencje, statystyka, marketing), przekazuje ją Google przez Consent Mode v2 i pozwala później zmienić zdanie."
+
+msgid "Visitors can open the settings again with the small button or with any link to #hexa-cookies (e.g. in the footer). The banner is a tool: whether your site meets the law also depends on your privacy policy and on the scripts you use."
+msgstr "Odwiedzający mogą ponownie otworzyć ustawienia małym przyciskiem albo dowolnym linkiem do #hexa-cookies (np. w stopce). Baner to narzędzie: zgodność strony z prawem zależy też od polityki prywatności i od skryptów, których używasz."
+
+msgid "Banner"
+msgstr "Baner"
+
+msgid "Show the cookie banner on the site"
+msgstr "Pokaż baner cookies na stronie"
+
+msgid "Texts"
+msgstr "Teksty"
+
+msgid "Leave a field empty to use the text shown in grey."
+msgstr "Zostaw pole puste, aby użyć tekstu pokazanego na szaro."
+
+msgid "Title"
+msgstr "Tytuł"
+
+msgid "We respect your privacy"
+msgstr "Szanujemy Twoją prywatność"
+
+msgid "We use cookies that the site needs to work and, with your consent, cookies for statistics and marketing. You can change your choice at any time."
+msgstr "Używamy plików cookies niezbędnych do działania strony, a za Twoją zgodą także do statystyki i marketingu. Swój wybór możesz zmienić w każdej chwili."
+
+msgid "\"Accept all\" button"
+msgstr "Przycisk „Akceptuję wszystkie”"
+
+msgid "Accept all"
+msgstr "Akceptuję wszystkie"
+
+msgid "\"Reject\" button"
+msgstr "Przycisk odmowy"
+
+msgid "Only necessary"
+msgstr "Tylko niezbędne"
+
+msgid "\"Settings\" button"
+msgstr "Przycisk „Ustawienia”"
+
+msgid "\"Save my choice\" button"
+msgstr "Przycisk „Zapisz mój wybór”"
+
+msgid "Save my choice"
+msgstr "Zapisz mój wybór"
+
+msgid "Privacy policy page"
+msgstr "Strona polityki prywatności"
+
+msgid "- the one from Settings > Privacy -"
+msgstr "- ta z Ustawienia > Prywatność -"
+
+msgid "Categories"
+msgstr "Kategorie"
+
+msgid "Offer only the categories your site really uses."
+msgstr "Pokazuj tylko te kategorie, których Twoja strona naprawdę używa."
+
+msgid "Remember choices such as language or region"
+msgstr "Zapamiętywanie wyborów, na przykład języka lub regionu"
+
+msgid "Google Analytics, Clarity, Hotjar..."
+msgstr "Google Analytics, Clarity, Hotjar..."
+
+msgid "Google Ads, Meta Pixel, embedded videos..."
+msgstr "Google Ads, Piksel Meta, osadzone filmy..."
+
+msgid "Google"
+msgstr "Google"
+
+msgid "Consent Mode v2"
+msgstr "Consent Mode v2"
+
+msgid "Tell Google tags what the visitor agreed to (everything is denied until they choose)"
+msgstr "Przekazuj tagom Google, na co zgodził się odwiedzający (do czasu wyboru wszystko jest odmówione)"
+
+msgid "Google tag ID (optional)"
+msgstr "Identyfikator tagu Google (opcjonalnie)"
+
+msgid "Fill it in only if no other plugin adds this tag to your site."
+msgstr "Wypełnij tylko wtedy, gdy żadna inna wtyczka nie dodaje tego tagu do strony."
+
+msgid "Load the Google tag"
+msgstr "Wczytuj tag Google"
+
+msgid "Only after consent to statistics or marketing (recommended)"
+msgstr "Dopiero po zgodzie na statystykę lub marketing (zalecane)"
+
+msgid "Always; without consent it works without cookies (advanced Consent Mode)"
+msgstr "Zawsze; bez zgody działa bez cookies (zaawansowany Consent Mode)"
+
+msgid "Box at the bottom left"
+msgstr "Okienko na dole po lewej"
+
+msgid "Box at the bottom right"
+msgstr "Okienko na dole po prawej"
+
+msgid "Bar at the bottom"
+msgstr "Pasek na dole"
+
+msgid "Window in the middle, page dimmed"
+msgstr "Okno na środku, przyciemniona strona"
+
+msgid "Background"
+msgstr "Tło"
+
+msgid "Text colour"
+msgstr "Kolor tekstu"
+
+msgid "Buttons"
+msgstr "Przyciski"
+
+msgid "Button to change the choice"
+msgstr "Przycisk do zmiany wyboru"
+
+msgid "Small button at the bottom left"
+msgstr "Mały przycisk na dole po lewej"
+
+msgid "Small button at the bottom right"
+msgstr "Mały przycisk na dole po prawej"
+
+msgid "None (I add a link to #hexa-cookies myself)"
+msgstr "Brak (link do #hexa-cookies dodam we własnym zakresie)"
+
+msgid "Validity"
+msgstr "Ważność"
+
+msgid "Ask again after (days)"
+msgstr "Zapytaj ponownie po (dniach)"
+
+msgid "Version of the consent"
+msgstr "Wersja zgody"
+
+msgid "Raise it by 1 to ask everybody again, e.g. after you add a new tool."
+msgstr "Zwiększ o 1, aby zapytać wszystkich ponownie, np. po dodaniu nowego narzędzia."
+
+msgid "The site is closed for now."
+msgstr "Strona jest na razie zamknięta."
+
+msgid "Coming soon mode"
+msgstr "Tryb „wkrótce”"
+
+msgid "Maintenance mode"
+msgstr "Tryb konserwacji"
+
+msgid "Coming soon and maintenance mode"
+msgstr "Tryb „wkrótce” i konserwacji"
+
+msgid "Visitors see one page - your own, built with HexaBuilder, or a simple ready-made one - while you work on the site."
+msgstr "Odwiedzający widzą jedną stronę - własną, zbudowaną w HexaBuilderze, albo prostą gotową - a Ty w tym czasie pracujesz nad witryną."
+
+msgid "People who can edit the site see it as usual after logging in. Everybody else sees the chosen page at every address."
+msgstr "Osoby, które mogą edytować witrynę, po zalogowaniu widzą ją normalnie. Pozostali widzą wybraną stronę pod każdym adresem."
+
+msgid "Mode"
+msgstr "Tryb"
+
+msgid "Off - the site is open"
+msgstr "Wyłączony - witryna jest otwarta"
+
+msgid "Coming soon - the site is not ready yet"
+msgstr "Wkrótce - witryna nie jest jeszcze gotowa"
+
+msgid "Maintenance - a short break (search engines are told to come back later)"
+msgstr "Konserwacja - krótka przerwa (wyszukiwarki dostają informację, by wrócić później)"
+
+msgid "Open the site automatically on"
+msgstr "Otwórz witrynę automatycznie"
+
+msgid "Optional, in the time zone of the site. The ready-made page shows this date."
+msgstr "Opcjonalnie, w strefie czasowej witryny. Gotowa strona pokazuje tę datę."
+
+msgid "Page to show"
+msgstr "Wyświetlana strona"
+
+msgid "- ready-made page with the texts below -"
+msgstr "- gotowa strona z tekstami poniżej -"
+
+msgid "A published page. The \"Canvas\" template of HexaBuilder hides the header and footer of the theme."
+msgstr "Opublikowana strona. Szablon „Canvas” w HexaBuilderze ukrywa nagłówek i stopkę motywu."
+
+msgid "We will be right back"
+msgstr "Zaraz wracamy"
+
+msgid "We are working on the site. Please come back soon."
+msgstr "Pracujemy nad stroną. Zajrzyj do nas niebawem."
+
+msgid "Preview link password"
+msgstr "Hasło linku podglądu"
+
+msgid "Send this link to people who should see the site without logging in: %s"
+msgstr "Wyślij ten link osobom, które mają widzieć witrynę bez logowania: %s"
+
+msgid "Optional: at least 8 letters or digits. After saving you get a link that shows the site without logging in."
+msgstr "Opcjonalnie: co najmniej 8 liter lub cyfr. Po zapisaniu dostaniesz link, który pokazuje witrynę bez logowania."
+
+msgid "Copy sections between pages and sites"
+msgstr "Kopiowanie sekcji między stronami i witrynami"
+
+msgid "A \"Copy to another site\" button in the editor: copy a section or any other element, paste it on another page or another WordPress site. Images are copied too."
+msgstr "Przycisk „Kopiuj do innej witryny” w edytorze: skopiuj sekcję lub dowolny inny element i wklej na innej stronie albo w innej witrynie WordPress. Obrazy też się kopiują."
+
+msgid "Select an element first."
+msgstr "Najpierw zaznacz element."
+
+msgid "This file is not a picture."
+msgstr "Ten plik nie jest obrazem."
+
+msgid "The picture could not be downloaded from the other site."
+msgstr "Nie udało się pobrać obrazu z drugiej witryny."
+
+msgid "Copy to another site"
+msgstr "Kopiuj do innej witryny"
+
+msgid "Copy sections between sites"
+msgstr "Kopiowanie sekcji między witrynami"
+
+msgid "Close"
+msgstr "Zamknij"
+
+msgid "1. Copy"
+msgstr "1. Kopiuj"
+
+msgid "Select a section or another element, then copy it."
+msgstr "Zaznacz sekcję lub inny element, a potem go skopiuj."
+
+msgid "Copy the selected element"
+msgstr "Kopiuj zaznaczony element"
+
+msgid "Copied. Open the editor on the other site, choose \"Copy to another site\" there and paste."
+msgstr "Skopiowano. Otwórz edytor w drugiej witrynie, wybierz tam „Kopiuj do innej witryny” i wklej."
+
+msgid "The browser did not allow copying. Copy the text from the field below yourself."
+msgstr "Przeglądarka nie pozwoliła na kopiowanie. Skopiuj tekst z pola poniżej ręcznie."
+
+msgid "2. Paste"
+msgstr "2. Wklej"
+
+msgid "Paste the copied text here (Ctrl+V). The element goes into the selected container, or at the end of the page."
+msgstr "Wklej tutaj skopiowany tekst (Ctrl+V). Element trafi do zaznaczonego kontenera albo na koniec strony."
+
+msgid "Insert"
+msgstr "Wstaw"
+
+msgid "This is not an element copied from HexaBuilder."
+msgstr "To nie jest element skopiowany z HexaBuildera."
+
+msgid "Copying pictures: %1$s of %2$s"
+msgstr "Kopiowanie obrazów: %1$s z %2$s"
+
+msgid "Inserted. Remember to save the page."
+msgstr "Wstawiono. Pamiętaj, aby zapisać stronę."
+
+msgid "Inserted, but %s pictures could not be copied. Choose them again in the element settings."
+msgstr "Wstawiono, ale nie udało się skopiować obrazów: %s. Wybierz je ponownie w ustawieniach elementu."
+
+msgid "These widgets are not available on this site and were left out: %s"
+msgstr "Te widgety nie są dostępne w tej witrynie i zostały pominięte: %s"
+
+msgid "Something went wrong. Please try again."
+msgstr "Coś poszło nie tak. Spróbuj ponownie."
