@@ -4,11 +4,11 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add-on modules for HexaBuilder: contact form, cookie banner, contact button, maintenance mode, copying sections between sites.
+Add-on modules for HexaBuilder: contact form, cookie banner, contact button, price list, animated headline, share buttons, maintenance mode.
 
 == Description ==
 
@@ -44,12 +44,25 @@ HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Ev
 
 * "Copy to another site" in the HexaBuilder editor: copy a section, paste it on another page or another WordPress site. Pictures are added to the media library of the other site.
 
+= Animated headline =
+
+* A headline with words that change - typed letter by letter, faded, slid or flipped - or with one marked word: underline, circle, highlighter and more. Still for visitors who prefer reduced motion.
+
+= Price list and menu =
+
+* A menu of a restaurant or a price list of services: sections, items with prices and old prices, labels, pictures, one to three columns.
+
+= Share buttons =
+
+* Facebook, X, LinkedIn, WhatsApp, Telegram, Pinterest, Reddit, Bluesky, Threads, Wykop, e-mail, copying the link, printing and the share menu of the phone. Ordinary links: nothing is loaded from other companies.
+
 == External services ==
 
 The plugin works without outside services. These are used only when you set them up:
 
 * Google tag (googletagmanager.com, Google LLC): loaded in the browsers of your visitors only if you enter a Google tag ID in the settings of the cookie banner, and by default only after a visitor agrees to statistics or marketing. Google then receives the address of the visited page, the IP address and data about the browser. [Terms](https://marketingplatform.google.com/about/analytics/terms/us/), [Privacy policy](https://policies.google.com/privacy).
 * WhatsApp (wa.me), Messenger (m.me), Telegram (t.me): ordinary links in the contact button. Nothing is sent until a visitor clicks one of them. [WhatsApp terms](https://www.whatsapp.com/legal/terms-of-service), [WhatsApp privacy](https://www.whatsapp.com/legal/privacy-policy), [Meta terms](https://www.facebook.com/legal/terms), [Meta privacy](https://www.facebook.com/privacy/policy/), [Telegram terms](https://telegram.org/tos), [Telegram privacy](https://telegram.org/privacy).
+* Share buttons: ordinary links to the services you choose. The address and title of the page are sent only when a visitor clicks one of them. [Facebook](https://www.facebook.com/privacy/policy/), [X](https://x.com/en/privacy), [LinkedIn](https://www.linkedin.com/legal/privacy-policy), [WhatsApp](https://www.whatsapp.com/legal/privacy-policy), [Telegram](https://telegram.org/privacy), [Pinterest](https://policy.pinterest.com/privacy-policy), [Reddit](https://www.reddit.com/policies/privacy-policy), [Bluesky](https://bsky.social/about/support/privacy-policy), [Threads](https://help.instagram.com/515230437301944), [Wykop](https://wykop.pl/polityka-prywatnosci).
 * Copying a section with pictures between two sites: the site where you paste downloads the pictures from the site where you copied.
 
 == Frequently Asked Questions ==
@@ -67,6 +80,12 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.3.0 =
+* New module "Animated headline": words that change (typing, fading, sliding, flipping) or a marked word (underline, circle, highlighter and more).
+* New module "Price list and menu": items with prices, sections, labels, pictures, in one to three columns.
+* New module "Share buttons": 14 ways to share a page, as ordinary links, without scripts of other companies.
+* Fix, copying sections: pictures of galleries are copied to the other site too.
 
 = 0.2.0 =
 * New module "Cookie banner": consent by category, Google Consent Mode v2, optional Google tag loaded after consent.

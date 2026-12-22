@@ -104,8 +104,10 @@
 		});
 		chain.then(function () {
 			var node = strings(data.node, function (s) {
-				var id = s.match(/^hxa-media:(\d+)$/);
-				if (id) { return map[id[1]] ? String(map[id[1]].id) : ''; }
+				// One picture, or the comma-separated pictures of a gallery.
+				if (/^hxa-media:\d+(,hxa-media:\d+)*$/.test(s)) {
+					return s.split(',').map(function (m) { var got = map[m.slice(10)]; return got ? String(got.id) : ''; }).filter(Boolean).join(',');
+				}
 				return s.replace(/hxa-media-url:(\d+):/g, function (all, n) { return map[n] ? map[n].url : ''; });
 			});
 			var lost = data.site === T.site ? [] : Object.keys(unknown(node, {}));

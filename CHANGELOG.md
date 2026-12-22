@@ -2,6 +2,12 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.3.0
+* New module "Animated headline": words that change (typing, fading, sliding, flipping) or a marked word (underline, circle, highlighter and more).
+* New module "Price list and menu": items with prices, sections, labels, pictures, in one to three columns.
+* New module "Share buttons": 14 ways to share a page, as ordinary links, without scripts of other companies.
+* Fix, copying sections: pictures of galleries are copied to the other site too.
+
 ## 0.2.0
 * New module "Cookie banner": consent by category, Google Consent Mode v2, optional Google tag loaded after consent.
 * New module "WhatsApp and Messenger button": floating contact button, also Telegram, phone and e-mail.

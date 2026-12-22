@@ -1,0 +1,34 @@
+/* HexaAddOns - price list and restaurant menu */
+.hxa-prices{--hxa-price-c:var(--hxb-color-primary,#2563eb);--hxa-line:color-mix(in srgb,currentColor 18%,transparent);container-type:inline-size;width:100%}
+.hxa-prices--c-secondary{--hxa-price-c:var(--hxb-color-secondary,#0f172a)}
+.hxa-prices--c-text{--hxa-price-c:currentColor}
+.hxa-prices__section{margin:32px 0 12px}
+.hxa-prices>:first-child{margin-top:0}
+.hxa-prices__intro{margin:-4px 0 16px;opacity:.8}
+.hxa-prices__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--hxa-cols,1),minmax(0,1fr));gap:20px 48px}
+.hxa-prices__item{display:flex;gap:16px;align-items:flex-start;margin:0;padding:0;min-width:0}
+.hxa-prices__item::before,.hxa-prices__item::marker{content:none}
+.hxa-prices__img{flex:none;width:72px;height:72px!important;object-fit:cover;margin:0;border-radius:10px}
+.hxa-prices--circle .hxa-prices__img{border-radius:50%}
+.hxa-prices--square .hxa-prices__img{border-radius:0}
+.hxa-prices__body{flex:1;min-width:0}
+.hxa-prices__line{display:flex;align-items:baseline;gap:10px}
+.hxa-prices__name{font-weight:600;font-size:1.05em;min-width:0;overflow-wrap:break-word}
+.hxa-prices__name a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.hxa-prices__dots{flex:1 1 20px;min-width:20px;height:0}
+.hxa-prices--dots .hxa-prices__dots{border-bottom:2px dotted color-mix(in srgb,currentColor 40%,transparent)}
+.hxa-prices__price{flex:none;max-width:50%;font-weight:700;color:var(--hxa-price-c);text-align:right}
+.hxa-prices__price del{font-weight:400;opacity:.65;margin-right:4px;color:var(--hxb-color-text,#1f2937)}
+.hxa-prices__text{margin:4px 0 0;font-size:.93em;opacity:.8}
+.hxa-prices__label{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:20px;background:color-mix(in srgb,currentColor 11%,transparent);font-size:.72em;font-weight:600;line-height:1.7;vertical-align:.12em;white-space:nowrap}
+.hxa-prices__note{margin:24px 0 0;font-size:.85em;opacity:.75}
+.hxa-prices__sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hxa-prices--rows .hxa-prices__list{row-gap:0}
+.hxa-prices--rows .hxa-prices__item{padding:14px 0;border-bottom:1px solid var(--hxa-line)}
+.hxa-prices--cards .hxa-prices__list{gap:24px}
+.hxa-prices--cards .hxa-prices__item{flex-direction:column;gap:0;border:1px solid var(--hxa-line);border-radius:14px;overflow:hidden}
+.hxa-prices--cards.hxa-prices--square .hxa-prices__item{border-radius:0}
+.hxa-prices--cards .hxa-prices__img{width:100%;height:auto!important;aspect-ratio:4/3;border-radius:0}
+.hxa-prices--cards .hxa-prices__body{width:100%;box-sizing:border-box;padding:16px 18px 18px}
+@container (max-width:900px){.hxa-prices__list{grid-template-columns:repeat(min(var(--hxa-cols,1),2),minmax(0,1fr))}}
+@container (max-width:600px){.hxa-prices__list{grid-template-columns:minmax(0,1fr)}.hxa-prices__img{width:56px;height:56px!important}}

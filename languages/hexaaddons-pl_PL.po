@@ -709,3 +709,370 @@ msgstr "Te widgety nie są dostępne w tej witrynie i zostały pominięte: %s"
 
 msgid "Something went wrong. Please try again."
 msgstr "Coś poszło nie tak. Spróbuj ponownie."
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Animated headline"
+msgstr "Animowany nagłówek"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Kind"
+msgstr "Rodzaj"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Changing words"
+msgstr "Zmieniające się słowa"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Highlighted word"
+msgstr "Wyróżnione słowo"
+
+msgid "Text before"
+msgstr "Tekst przed"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "We create"
+msgstr "Tworzymy"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Changing words (one per line, up to 12)"
+msgstr "Zmieniające się słowa (po jednym w wierszu, do 12)"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Highlighted text"
+msgstr "Wyróżniony tekst"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "better websites"
+msgstr "lepsze strony"
+
+msgid "Text after"
+msgstr "Tekst po"
+
+msgid "Effect"
+msgstr "Efekt"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Typing"
+msgstr "Pisanie na maszynie"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Sliding up"
+msgstr "Wsuwanie od dołu"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Fading"
+msgstr "Przenikanie"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Flipping"
+msgstr "Obracanie"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Zooming"
+msgstr "Powiększanie"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Blurring"
+msgstr "Rozmycie"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Each word stays for"
+msgstr "Każde słowo widać przez"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Repeat"
+msgstr "Powtarzanie"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Without end"
+msgstr "Bez końca"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Once, then keep the last word"
+msgstr "Raz, potem zostaje ostatnie słowo"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Highlight"
+msgstr "Wyróżnienie"
+
+msgid "Underline"
+msgstr "Podkreślenie"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Double underline"
+msgstr "Podwójne podkreślenie"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Wavy line"
+msgstr "Falista linia"
+
+msgid "Circle"
+msgstr "Koło"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Frame"
+msgstr "Ramka"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Marker"
+msgstr "Zakreślacz"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Strikethrough"
+msgstr "Przekreślenie"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Crossed out"
+msgstr "Skreślenie na krzyż"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Colour of the animated part"
+msgstr "Kolor animowanej części"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Primary colour"
+msgstr "Kolor główny"
+
+#: src/Modules/Headline/Headline_Widget.php
+msgid "Secondary colour"
+msgstr "Kolor dodatkowy"
+
+msgid "HTML tag"
+msgstr "Znacznik HTML"
+
+msgid "Paragraph"
+msgstr "Akapit"
+
+msgid "Alignment"
+msgstr "Wyrównanie"
+
+msgid "Left"
+msgstr "Lewo"
+
+msgid "Center"
+msgstr "Środek"
+
+msgid "Right"
+msgstr "Prawo"
+
+#: src/Modules/Headline/Module.php
+msgid "A headline with changing words (typing, sliding, flipping and more) or with a word underlined, circled or marked by a drawn line."
+msgstr "Nagłówek ze zmieniającymi się słowami (pisanie, wsuwanie, obracanie i inne) albo ze słowem podkreślonym, zakreślonym lub otoczonym narysowaną linią."
+
+#: src/Modules/Pricelist/Module.php
+msgid "Price list and restaurant menu"
+msgstr "Lista cen i menu restauracji"
+
+#: src/Modules/Pricelist/Module.php
+msgid "Services or dishes with prices, descriptions, pictures and labels such as \"vegan\" or \"new\", in sections and columns."
+msgstr "Usługi lub dania z cenami, opisami, zdjęciami i etykietami, np. „wege” albo „nowość”, w sekcjach i kolumnach."
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Price list / menu"
+msgstr "Lista cen / menu"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Items"
+msgstr "Pozycje"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Item with a price"
+msgstr "Pozycja z ceną"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Section heading (name and description only)"
+msgstr "Nagłówek sekcji (tylko nazwa i opis)"
+
+msgid "Price"
+msgstr "Cena"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Previous price (crossed out)"
+msgstr "Poprzednia cena (przekreślona)"
+
+msgid "Description"
+msgstr "Opis"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Labels, separated by commas (e.g. vegan, spicy)"
+msgstr "Etykiety oddzielone przecinkami (np. wege, ostre)"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Picture"
+msgstr "Zdjęcie"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Link (optional)"
+msgstr "Link (opcjonalnie)"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Starters"
+msgstr "Przystawki"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Tomato soup"
+msgstr "Zupa pomidorowa"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "$6"
+msgstr "18 zł"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "With basil and croutons"
+msgstr "Z bazylią i grzankami"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "vegan"
+msgstr "wege"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Beef tartare"
+msgstr "Tatar wołowy"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "$14"
+msgstr "42 zł"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "With pickles and rye bread"
+msgstr "Z piklami i żytnim chlebem"
+
+msgid "Layout"
+msgstr "Układ"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Lines with dots to the price"
+msgstr "Kropki prowadzące do ceny"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Rows with a separating line"
+msgstr "Wiersze z linią oddzielającą"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Cards with a picture on top"
+msgstr "Karty ze zdjęciem na górze"
+
+msgid "Columns"
+msgstr "Kolumny"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Tag of section headings"
+msgstr "Znacznik nagłówków sekcji"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Pictures"
+msgstr "Zdjęcia"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Rounded corners"
+msgstr "Zaokrąglone rogi"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Circle (not in cards)"
+msgstr "Koło (nie w kartach)"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Square corners"
+msgstr "Proste rogi"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Colour of prices"
+msgstr "Kolor cen"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Note below the list (e.g. about allergens)"
+msgstr "Uwaga pod listą (np. o alergenach)"
+
+#: src/Modules/Pricelist/Price_List.php
+msgid "Previous price:"
+msgstr "Poprzednia cena:"
+
+#: src/Modules/Share/Module.php
+msgid "Share buttons"
+msgstr "Przyciski udostępniania"
+
+#: src/Modules/Share/Module.php
+msgid "Buttons to share the page on Facebook, X, LinkedIn, WhatsApp and others, by e-mail or by copying the link. Plain links: nothing is loaded from other companies."
+msgstr "Przyciski do udostępniania strony na Facebooku, X, LinkedIn, WhatsAppie i innych, e-mailem albo przez skopiowanie linku. Zwykłe linki: nic nie jest wczytywane z serwerów innych firm."
+
+#: src/Modules/Share/Share_Buttons.php
+msgid "Copy link"
+msgstr "Kopiuj link"
+
+#: src/Modules/Share/Share_Buttons.php
+msgid "Print"
+msgstr "Drukuj"
+
+#: src/Modules/Share/Share_Buttons.php
+msgid "More (menu of the phone or browser)"
+msgstr "Więcej (menu telefonu lub przeglądarki)"
+
+msgid "Service"
+msgstr "Serwis"
+
+#: src/Modules/Share/Share_Buttons.php
+msgid "Text before the buttons"
+msgstr "Tekst przed przyciskami"
+
+msgid "Show"
+msgstr "Pokaż"
+
+msgid "Icon"
+msgstr "Ikona"
+
+#: src/Modules/Share/Share_Buttons.php
+msgid "Icon and name"
+msgstr "Ikona i nazwa"
+
+msgid "Style"
+msgstr "Styl"
+
+#: src/Modules/Share/Share_Buttons.php
+msgid "Colours of the services"
+msgstr "Kolory serwisów"
+
+msgid "Outline"
+msgstr "Obrys"
+
+#: src/Modules/Share/Share_Buttons.php
+msgid "Without background"
+msgstr "Bez tła"
+
+msgid "Shape"
+msgstr "Figura"
+
+#: src/Modules/Share/Share_Buttons.php
+msgid "Circle / pill"
+msgstr "Koło / pigułka"
+
+msgid "Size"
+msgstr "Rozmiar"
+
+msgid "Small"
+msgstr "Mały"
+
+msgid "Medium"
+msgstr "Średni"
+
+msgid "Large"
+msgstr "Duży"
+
+#: src/Modules/Share/Share_Buttons.php
+msgid "In this place"
+msgstr "W tym miejscu"
+
+#: src/Modules/Share/Share_Buttons.php
+msgid "Fixed at the left edge (on phones: here)"
+msgstr "Przyklejone do lewej krawędzi (na telefonie: tutaj)"
+
+#: src/Modules/Share/Share_Buttons.php
+msgid "Fixed at the right edge (on phones: here)"
+msgstr "Przyklejone do prawej krawędzi (na telefonie: tutaj)"
+
+#: src/Modules/Share/Share_Buttons.php
+msgid "Share"
+msgstr "Udostępnij"
+
+#: src/Modules/Share/Share_Buttons.php
+msgid "Link copied"
+msgstr "Link skopiowany"
