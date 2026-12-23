@@ -41,7 +41,7 @@ abstract class Module {
 	}
 
 	/**
-	 * Settings of the module, shown under HexaBuilder > HexaAddOns > Settings (see Admin\Options for the field types).
+	 * Settings of the module, shown under HexaAddOns > Modules > Settings (see Admin\Options for the field types).
 	 *
 	 * @return array<string,array<string,mixed>>
 	 */

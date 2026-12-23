@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.4.1
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Add-on modules for HexaBuilder: contact form, cookie banner, contact button, pri
 
 == Description ==
 
-HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Every module can be switched on and off under HexaBuilder > HexaAddOns; a switched-off module loads nothing. Modules with settings have a "Settings" link there.
+HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Every module can be switched on and off under HexaAddOns > Modules; a switched-off module loads nothing. Modules with settings have a "Settings" link there.
 
 = Forms =
 
@@ -20,7 +20,7 @@ HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Ev
 * Consent checkbox with a link to your privacy policy page.
 * Spam protection without outside services and without cookies: a hidden honeypot field, a minimum time to fill in the form and a limit of messages per visitor.
 * The recipient address and the fields are kept on the server: the page only carries a key, so nobody can send mail to another address by changing the page.
-* E-mail to you with Reply-To set to the sender. Messages saved under HexaBuilder > Form messages, CSV export, automatic deletion after 180 days, export and erasure of personal data in Tools > Privacy. IP addresses are not saved.
+* E-mail to you with Reply-To set to the sender. Messages saved under HexaAddOns > Messages, CSV export, automatic deletion after 180 days, export and erasure of personal data in Tools > Privacy. IP addresses are not saved.
 * Light: the form's CSS and JavaScript load only on pages that use it.
 
 = Cookie banner =
@@ -105,6 +105,12 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.5.0 =
+* New: HexaAddOns has its own menu in WordPress: Modules and Messages (before, they were in the HexaBuilder menu).
+* New: the Modules screen is sorted into groups, with icons, search and filters.
+* With HexaBuilder 1.11.0 or newer: our widgets have their own icons in the editor.
+* New logo and banners.
 
 = 0.4.1 =
 * With HexaBuilder 1.10.0 or newer: our widgets are sorted into the groups of the Add panel, and "Copy to another site" is in the "More" menu of the editor, so it no longer covers the widgets.

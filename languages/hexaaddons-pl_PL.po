@@ -1632,3 +1632,64 @@ msgstr "Grubość (px)"
 #: src/Modules/Scroll/Module.php
 msgid "Bar colour"
 msgstr "Kolor paska"
+
+#: src/Modules/Forms/Entries.php
+msgid "Messages"
+msgstr "Wiadomości"
+
+#: src/Admin/Catalog.php
+msgid "Forms and contact"
+msgstr "Formularze i kontakt"
+
+#: src/Admin/Catalog.php
+msgid "Look and effects"
+msgstr "Wygląd i efekty"
+
+#: src/Admin/Catalog.php
+msgid "Content and media"
+msgstr "Treści i multimedia"
+
+#: src/Admin/Catalog.php
+msgid "Building the site"
+msgstr "Budowa witryny"
+
+#: src/Admin/Catalog.php
+msgid "Shop"
+msgstr "Sklep"
+
+#: src/Admin/Catalog.php
+msgid "Consent and tools"
+msgstr "Zgody i narzędzia"
+
+#: src/Admin/Screen.php
+msgid "HexaAddOns modules"
+msgstr "Moduły HexaAddOns"
+
+#: src/Admin/Screen.php
+msgid "Modules"
+msgstr "Moduły"
+
+#: src/Admin/Screen.php
+msgid "More"
+msgstr "Więcej"
+
+#: src/Admin/Screen.php
+msgid "Read-only without a licence"
+msgstr "Tylko do odczytu bez licencji"
+
+#: src/Admin/Screen.php
+#, php-format
+msgid "Settings: %s"
+msgstr "Ustawienia: %s"
+
+#: src/Admin/Screen.php
+msgid "Switched on"
+msgstr "Włączone"
+
+#: src/Admin/Screen.php
+msgid "Search modules"
+msgstr "Szukaj modułu"
+
+#: src/Admin/Screen.php
+msgid "No modules found."
+msgstr "Nie znaleziono modułów."
