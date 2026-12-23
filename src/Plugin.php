@@ -26,6 +26,7 @@ final class Plugin {
 		add_filter( 'hexa_register_widgets', array( self::class, 'register_widgets' ) );
 		add_filter( 'hexa_can_edit_pack', array( self::class, 'can_edit_pack' ), 10, 2 );
 		add_filter( 'hexa_pack_label', array( self::class, 'pack_label' ), 10, 2 );
+		add_filter( 'hexa_widget_group', array( self::class, 'widget_group' ), 10, 2 );
 		// A page's stylesheet includes the CSS of our widgets: rebuild it when HexaAddOns is updated.
 		add_filter( 'hexa_css_stamp', array( self::class, 'css_stamp' ) );
 
@@ -68,6 +69,39 @@ final class Plugin {
 		$module = Modules::by_pack( (string) $pack );
 		/* translators: %s: module name, e.g. Forms */
 		return null === $module ? (string) $label : sprintf( __( 'HexaAddOns: %s', 'hexaaddons' ), $module->title() );
+	}
+
+	/** Groups of the Add panel of HexaBuilder (1.10.0+): modules not listed here are "content". */
+	private const GROUPS = array(
+		'forms'      => 'forms',
+		'formspro'   => 'forms',
+		'newsletter' => 'forms',
+		'audio'      => 'media',
+		'pdf'        => 'media',
+		'gallery'    => 'media',
+		'map'        => 'media',
+		'lottie'     => 'media',
+		'loop'       => 'site',
+		'filters'    => 'site',
+		'search'     => 'site',
+		'templates'  => 'site',
+		'header'     => 'site',
+		'fields'     => 'site',
+		'events'     => 'site',
+		'darkmode'   => 'site',
+		'woo'        => 'shop',
+		'shoplists'  => 'shop',
+		'sidecart'   => 'shop',
+		'payments'   => 'shop',
+	);
+
+	/**
+	 * @param mixed $group  Group so far.
+	 * @param mixed $widget HexaBuilder widget.
+	 */
+	public static function widget_group( $group, $widget ): string {
+		$module = $widget instanceof \HexaBuilder\Widgets\Widget_Base ? Modules::by_pack( $widget->pack() ) : null;
+		return null === $module ? (string) $group : ( self::GROUPS[ $module->slug() ] ?? 'content' );
 	}
 
 	public static function css_stamp( $stamp ): string {
