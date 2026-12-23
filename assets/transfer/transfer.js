@@ -29,7 +29,8 @@
 		el('h3', { textContent: S.pasteHead }), el('p', { textContent: S.pasteHelp }), area, insert, status
 	]);
 	dialog.setAttribute('aria-labelledby', 'hxa-tr-title');
-	document.body.appendChild(open);
+	var inMenu = (config.menu || []).some(function (m) { return m.event === 'hxa-transfer-open'; });
+	if (!inMenu) { document.body.appendChild(open); }
 	document.body.appendChild(dialog);
 
 	function key(k) { document.dispatchEvent(new KeyboardEvent('keydown', { key: k, ctrlKey: true, bubbles: true, cancelable: true })); }
@@ -39,7 +40,9 @@
 	}
 	function busy(on) { copy.disabled = insert.disabled = on; }
 
-	open.addEventListener('click', function () { status.textContent = ''; area.value = ''; dialog.showModal(); });
+	function show() { status.textContent = ''; area.value = ''; dialog.showModal(); }
+	open.addEventListener('click', show);
+	document.addEventListener('hxa-transfer-open', show);
 	close.addEventListener('click', function () { dialog.close(); });
 	// Typing in the dialog must not reach the shortcuts of the editor.
 	dialog.addEventListener('keydown', function (e) { e.stopPropagation(); });

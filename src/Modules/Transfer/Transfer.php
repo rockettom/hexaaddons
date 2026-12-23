@@ -203,6 +203,10 @@ final class Transfer {
 	/** Add the button to the editor: the editor screen prints its scripts right after this filter. */
 	public static function editor( $config ) {
 		add_action( 'wp_print_scripts', array( self::class, 'print' ) );
+		// HexaBuilder 1.10.0+: an item of the "More" menu; without it the script adds its own button.
+		if ( is_array( $config ) && is_array( $config['menu'] ?? null ) ) {
+			$config['menu'][] = array( 'label' => __( 'Copy to another site', 'hexaaddons' ), 'event' => 'hxa-transfer-open' );
+		}
 		return $config;
 	}
 

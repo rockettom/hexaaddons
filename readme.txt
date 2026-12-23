@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,6 +105,9 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.4.1 =
+* With HexaBuilder 1.10.0 or newer: our widgets are sorted into the groups of the Add panel, and "Copy to another site" is in the "More" menu of the editor, so it no longer covers the widgets.
 
 = 0.4.0 =
 * New module "Moving strip of logos and texts": logos, pictures and short texts in endless motion, with a pause button.

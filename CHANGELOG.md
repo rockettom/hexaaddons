@@ -2,6 +2,9 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.4.1
+* With HexaBuilder 1.10.0 or newer: our widgets are sorted into the groups of the Add panel, and "Copy to another site" is in the "More" menu of the editor, so it no longer covers the widgets.
+
 ## 0.4.0
 * New module "Moving strip of logos and texts": logos, pictures and short texts in endless motion, with a pause button.
 * New module "Announcement bar": messages at the top or bottom of the site, with a button, a countdown, start and end date.
