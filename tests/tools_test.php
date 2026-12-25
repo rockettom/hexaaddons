@@ -111,6 +111,7 @@ $ok( 'test message: bad address', ! Panel::send_test( 'nope' )['ok'] );
 // ---- Omnibus
 if ( class_exists( 'WC_Product_Simple' ) ) {
 	$save( 'omnibus', array( 'enabled' => 1, 'where' => 'all' ) );
+	$old  = wc_get_products( array( 'limit' => -1, 'status' => 'any', 'return' => 'ids' ) );
 	$day  = DAY_IN_SECONDS;
 	$now  = time();
 	$make = static function ( array $steps ) use ( $now, $day ): WC_Product {
@@ -207,6 +208,9 @@ if ( class_exists( 'WC_Product_Simple' ) ) {
 	$ok( 'daily look adds missing entries', 1 === count( History::entries( $ids[0] ) ) );
 	$copy = ( new WC_Admin_Duplicate_Product() )->product_duplicate( wc_get_product( $p->get_id() ) );
 	$ok( 'a copied product starts its own history', 1 === count( History::entries( $copy->get_id() ) ) );
+	foreach ( array_diff( wc_get_products( array( 'limit' => -1, 'status' => 'any', 'return' => 'ids' ) ), $old ) as $id ) {
+		wc_get_product( $id )->delete( true ); // Other tests use the newest products.
+	}
 }
 
 foreach ( $keep as $slug => $value ) {
