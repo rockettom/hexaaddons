@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.8.0
+Stable tag: 0.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,9 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.8.1 =
+* Icons and descriptions for the cart, checkout and purchase widgets of HexaAddOns PRO 0.21.0.
 
 = 0.8.0 =
 * New module "Safe SVG files": logos and icons as SVG in the media library, cleaned of scripts and links to other sites before they are saved. Only administrators may upload them until you choose otherwise.
