@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,6 +105,9 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.5.1 =
+* Fix: Forms: messages go only to the site's admin e-mail or to an address an administrator has used in a form. Addresses in forms published before the update keep working.
 
 = 0.5.0 =
 * New: HexaAddOns has its own menu in WordPress: Modules and Messages (before, they were in the HexaBuilder menu).

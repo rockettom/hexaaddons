@@ -2,6 +2,9 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.5.1
+* Fix: Forms: messages go only to the site's admin e-mail or to an address an administrator has used in a form. Addresses in forms published before the update keep working.
+
 ## 0.5.0
 * New: HexaAddOns has its own menu in WordPress: Modules and Messages (before, they were in the HexaBuilder menu).
 * New: the Modules screen is sorted into groups, with icons, search and filters.

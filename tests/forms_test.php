@@ -4,6 +4,7 @@
  *   wp eval-file tests/forms_test.php
  */
 use HexaAddOns\Modules\Forms\Entries;
+use HexaAddOns\Modules\Forms\Recipients;
 use HexaAddOns\Modules\Forms\Store;
 use HexaAddOns\Modules\Forms\Submit;
 use HexaBuilder\Builder\Storage;
@@ -93,6 +94,27 @@ $exp = Entries::export( 'jan@example.com' );
 $ok( 'privacy export finds messages', count( $exp['data'] ) >= 1 );
 $er = Entries::erase( 'jan@example.com' );
 $ok( 'privacy erase removes messages', $er['items_removed'] && 0 === count( Entries::export( 'jan@example.com' )['data'] ) );
+
+// Recipients: only the admin e-mail or an address used by an administrator.
+$form_page = static function ( string $to ): int {
+	$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'recipient' ) );
+	Storage::save( $id, array( 'version' => 1, 'root' => array( array( 'id' => 'c_1', 'type' => 'container', 'props' => array(), 'children' => array( array( 'id' => 'w_1', 'type' => 'widget', 'widget' => 'hxa/contact-form', 'data' => array( 'recipient' => $to ) ) ) ) ) ) );
+	return $id;
+};
+$uid  = wp_insert_user( array( 'user_login' => 'rcpt' . wp_rand(), 'user_pass' => wp_generate_password(), 'role' => 'editor' ) );
+$bad  = 'victim' . wp_rand() . '@example.org';
+$good = 'Office' . wp_rand() . '@example.org';
+wp_set_current_user( $uid );
+$p1 = $form_page( $bad );
+wp_set_current_user( 1 );
+$p2 = $form_page( $good );
+$ok( 'recipient: address set by a non-administrator is not used', get_option( 'admin_email' ) === Recipients::resolve( $bad ) );
+$ok( 'recipient: address set by an administrator is used', $good === Recipients::resolve( $good ) );
+$ok( 'recipient: empty means the admin e-mail', get_option( 'admin_email' ) === Recipients::resolve( '' ) );
+wp_delete_post( $p1, true );
+wp_delete_post( $p2, true );
+require_once ABSPATH . 'wp-admin/includes/user.php';
+wp_delete_user( $uid );
 
 // Module switched off: widget disappears from the editor, the page keeps its HTML.
 $states = array();

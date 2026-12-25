@@ -12,6 +12,7 @@ final class Uninstall {
 	public static function run(): void {
 		delete_option( 'hexa_addons_modules' );
 		delete_option( 'hexa_addons_forms' );
+		delete_option( 'hexa_addons_form_recipients' );
 		foreach ( array_keys( Modules::all() ) as $slug ) {
 			delete_option( 'hexa_addons_set_' . $slug );
 		}

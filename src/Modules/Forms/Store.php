@@ -45,6 +45,11 @@ final class Store {
 		return is_array( $c ) ? $c : null;
 	}
 
+	/** @return string[] Recipient addresses of the remembered forms. */
+	public static function recipients(): array {
+		return array_values( array_filter( array_map( static fn( $f ): string => (string) ( $f['c']['recipient'] ?? '' ), self::all() ) ) );
+	}
+
 	/** @return array<string,array{c:array<string,mixed>,t:int}> */
 	private static function all(): array {
 		$all = get_option( self::OPTION, array() );
