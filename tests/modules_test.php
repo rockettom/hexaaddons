@@ -20,6 +20,30 @@ $save  = static function ( string $slug, array $input ): array {
 };
 $evil  = '"><script>alert(1)</script>';
 
+// First start: a new site gets the basic set, a site with our data keeps everything on.
+$was = get_option( Modules::OPTION );
+delete_option( Modules::OPTION );
+update_option( Modules::OPTION, array( '_basic' => true ) );
+$on = array_keys( Modules::enabled_modules() );
+$ok( 'new site: only basic modules', $on && ! array_diff( $on, Modules::BASIC ) );
+Modules::save( array_fill_keys( array_keys( Modules::all() ), true ) );
+$ok( 'every module can be switched on', count( Modules::enabled_modules() ) === count( array_filter( Modules::all(), static fn( $m ) => Modules::enabled( $m->slug() ) ) ) && count( Modules::enabled_modules() ) > count( $on ) );
+false === $was ? delete_option( Modules::OPTION ) : update_option( Modules::OPTION, $was );
+
+// Visitor behind a proxy.
+$forms  = get_option( Options::name( 'forms' ) );
+$server = $_SERVER;
+$_SERVER['REMOTE_ADDR'] = '10.0.0.1'; $_SERVER['HTTP_CF_CONNECTING_IP'] = '203.0.113.9'; $_SERVER['HTTP_X_FORWARDED_FOR'] = '1.1.1.1, 198.51.100.7';
+$ok( 'headers are ignored by default', '10.0.0.1' === \HexaAddOns\Visitor::ip() );
+update_option( Options::name( 'forms' ), array( 'proxy' => 'cloudflare' ) );
+$ok( 'Cloudflare header', '203.0.113.9' === \HexaAddOns\Visitor::ip() );
+update_option( Options::name( 'forms' ), array( 'proxy' => 'forwarded' ) );
+$ok( 'last X-Forwarded-For entry', '198.51.100.7' === \HexaAddOns\Visitor::ip() );
+$_SERVER['HTTP_X_FORWARDED_FOR'] = 'nonsense';
+$ok( 'broken header: direct address', '10.0.0.1' === \HexaAddOns\Visitor::ip() );
+$_SERVER = $server;
+false === $forms ? delete_option( Options::name( 'forms' ) ) : update_option( Options::name( 'forms' ), $forms );
+
 // Settings.
 $s = $save( 'cookies', array( 'enabled' => '1', 'title' => $evil, 'color_bg' => 'red;}', 'days' => '9999', 'layout' => 'x', 'google_id' => 'g-abcd1234', 'cat_a' => '1', 'cat_m' => '1', 'consent_mode' => '1', 'unknown' => 'x' ) );
 $ok( 'settings are cleaned', true === $s['enabled'] && ! str_contains( $s['title'], '<script' ) && '#ffffff' === $s['color_bg'] && '390' === $s['days'] && 'left' === $s['layout'] && ! isset( $s['unknown'] ) );

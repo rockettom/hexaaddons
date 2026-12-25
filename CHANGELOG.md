@@ -2,6 +2,12 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.6.0
+* New: on a new site only the basic set of modules is switched on; the rest can be switched on when needed. Sites that already use HexaAddOns keep their modules.
+* New: button "Only the basic set" on the Modules screen.
+* New: Forms: setting for sites behind a proxy (e.g. Cloudflare), so that the limit of messages counts real visitors.
+* Fix: Maintenance mode also blocks the public list of events.
+
 ## 0.5.1
 * Fix: Forms: messages go only to the site's admin e-mail or to an address an administrator has used in a form. Addresses in forms published before the update keep working.
 

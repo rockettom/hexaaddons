@@ -48,6 +48,15 @@
 		} );
 	} );
 	search.addEventListener( 'input', refresh );
+	bar.querySelector( '[data-hxa-basic]' ).addEventListener( 'click', function () {
+		cards.forEach( function ( c ) {
+			var on = c.dataset.basic === '1';
+			c.querySelector( '.hxa-adm__switch' ).checked = on;
+			c.classList.toggle( 'is-off', ! on );
+		} );
+		count();
+		refresh();
+	} );
 	document.addEventListener( 'change', function ( e ) {
 		var card = e.target.classList.contains( 'hxa-adm__switch' ) && e.target.closest( '.hxa-adm__card' );
 		if ( ! card ) return;
