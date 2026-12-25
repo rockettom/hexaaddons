@@ -3,7 +3,7 @@
  * Plugin Name:       HexaAddOns
  * Plugin URI:        https://hexaapp.org/
  * Description:       Add-on modules for the HexaBuilder page builder: contact form, cookie banner, WhatsApp and Messenger button, price list, animated headline, announcement bar, PDF viewer, audio player, share buttons, maintenance mode, copying sections between sites; more modules in the PRO version. Switch on only the modules you need.
- * Version:           0.5.0
+ * Version:           0.5.1
  * Requires at least: 7.0
  * Requires PHP:      8.3
  * Author:            HexaApp
@@ -45,7 +45,7 @@ if ( defined( 'HEXAADDONS_VERSION' ) ) {
 	return;
 }
 
-define( 'HEXAADDONS_VERSION', '0.5.0' );
+define( 'HEXAADDONS_VERSION', '0.5.1' );
 define( 'HEXAADDONS_FILE', __FILE__ );
 define( 'HEXAADDONS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'HEXAADDONS_URL', plugin_dir_url( __FILE__ ) );

@@ -193,7 +193,7 @@ final class Submit {
 	 * @param string[]                                    $files Attachments (paths).
 	 */
 	private static function mail( array $config, array $values, string $email, string $name, string $page, array $files ): bool {
-		$to      = '' !== (string) $config['recipient'] ? (string) $config['recipient'] : (string) get_option( 'admin_email' );
+		$to      = Recipients::resolve( (string) ( $config['recipient'] ?? '' ) );
 		$site    = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
 		$subject = '' !== (string) $config['subject'] ? (string) $config['subject'] : __( 'New message from the website', 'hexaaddons' );
 		$subject = str_replace( array( "\r", "\n" ), ' ', '[' . $site . '] ' . $subject );

@@ -26,6 +26,7 @@ final class Module extends \HexaAddOns\Module {
 
 	public function init(): void {
 		Submit::init();
+		Recipients::init();
 		Entries::init();
 	}
 

@@ -215,8 +215,8 @@ msgstr "Szukaj wiadomości"
 msgid "Send message"
 msgstr "Wyślij wiadomość"
 
-msgid "Send to e-mail (empty: site admin e-mail)"
-msgstr "Wysyłaj na e-mail (puste: e-mail administratora strony)"
+msgid "Send to e-mail (empty: site admin e-mail). A new address works once an administrator has saved the page"
+msgstr "Wyślij na e-mail (puste: e-mail administratora witryny). Nowy adres działa, gdy administrator zapisze stronę"
 
 msgid "Status"
 msgstr "Stan"

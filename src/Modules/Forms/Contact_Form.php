@@ -94,7 +94,7 @@ final class Contact_Form extends Widget_Base {
 			'consent_text' => array( 'type' => 'text', 'label' => __( 'Consent text', 'hexaaddons' ), 'default' => __( 'I agree to the processing of my data to answer my message.', 'hexaaddons' ), 'translatable' => true ),
 			'submit_label' => array( 'type' => 'text', 'label' => __( 'Button text', 'hexaaddons' ), 'default' => __( 'Send message', 'hexaaddons' ), 'translatable' => true ),
 			'success'      => array( 'type' => 'textarea', 'label' => __( 'Message after sending', 'hexaaddons' ), 'default' => __( 'Thank you! Your message has been sent.', 'hexaaddons' ), 'translatable' => true ),
-			'recipient'    => array( 'type' => 'text', 'label' => __( 'Send to e-mail (empty: site admin e-mail)', 'hexaaddons' ), 'default' => '' ),
+			'recipient'    => array( 'type' => 'text', 'label' => __( 'Send to e-mail (empty: site admin e-mail). A new address works once an administrator has saved the page', 'hexaaddons' ), 'default' => '' ),
 			'subject'      => array( 'type' => 'text', 'label' => __( 'E-mail subject', 'hexaaddons' ), 'default' => __( 'New message from the website', 'hexaaddons' ) ),
 			'redirect'     => array( 'type' => 'url', 'label' => __( 'After sending go to (optional)', 'hexaaddons' ), 'default' => '' ),
 			'save_entries' => array( 'type' => 'checkbox', 'label' => __( 'Save messages in the admin', 'hexaaddons' ), 'default' => true ),
