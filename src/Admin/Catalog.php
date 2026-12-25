@@ -13,17 +13,18 @@ final class Catalog {
 
 	/** Groups of the Modules screen; a module that is not listed goes to the last one. */
 	private const GROUPS = array(
-		'forms'   => array( 'forms', 'formspro', 'newsletter', 'chat', 'payments' ),
+		'forms'   => array( 'forms', 'formspro', 'formlinks', 'newsletter', 'chat', 'payments' ),
 		'look'    => array( 'headline', 'marquee', 'backgrounds', 'flip', 'lottie', 'darkmode', 'carousel' ),
 		'content' => array( 'gallery', 'map', 'reviews', 'pricelist', 'pdf', 'audio', 'events' ),
-		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'transfer' ),
-		'shop'    => array( 'woo', 'shoplists', 'sidecart' ),
-		'tools'   => array( 'cookies', 'blocker', 'maintenance', 'notice', 'scroll', 'share' ),
+		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'transfer', 'duplicate' ),
+		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'omnibus' ),
+		'tools'   => array( 'cookies', 'blocker', 'code', 'smtp', 'maintenance', 'notice', 'scroll', 'share' ),
 	);
 
 	private const MODULE_ICONS = array(
 		'forms'       => 'mail',
 		'formspro'    => 'clipboard-list',
+		'formlinks'   => 'webhook',
 		'newsletter'  => 'send',
 		'chat'        => 'message-circle',
 		'payments'    => 'credit-card',
@@ -48,11 +49,15 @@ final class Catalog {
 		'search'      => 'text-search',
 		'fields'      => 'braces',
 		'transfer'    => 'copy',
+		'duplicate'   => 'copy-plus',
 		'woo'         => 'shopping-bag',
 		'shoplists'   => 'heart',
 		'sidecart'    => 'shopping-cart',
+		'omnibus'     => 'badge-percent',
 		'cookies'     => 'cookie',
 		'blocker'     => 'shield',
+		'code'        => 'code-xml',
+		'smtp'        => 'mail-check',
 		'maintenance' => 'construction',
 		'notice'      => 'megaphone',
 		'scroll'      => 'arrow-up',

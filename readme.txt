@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.6.0
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,23 @@ HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Ev
 = Copy sections between pages and sites =
 
 * "Copy to another site" in the HexaBuilder editor: copy a section, paste it on another page or another WordPress site. Pictures are added to the media library of the other site.
+
+= E-mail through SMTP =
+
+* All messages of the site (forms, shop, WordPress) go through your own mailbox, so they do not end up in spam. Test message with a plain explanation of errors.
+* Optional log: date, recipient, subject and result. The text of messages is never saved.
+
+= Duplicate pages and templates =
+
+* A "Duplicate" link in the lists: the copy has the whole HexaBuilder layout, picture, categories and settings, and waits as a draft.
+
+= Code in the header and footer =
+
+* Analytics, pixels, verification tags, chat scripts and own CSS. Statistics and marketing code can wait for the consent given in the cookie banner. Only people who may use unfiltered HTML can change it; PHP is never run.
+
+= Lowest price from 30 days (Omnibus) =
+
+* For WooCommerce: remembers how prices change, also in variations and planned sales, and shows the lowest price from the 30 days before the reduction. The amount can also be typed by hand.
 
 = Animated headline =
 
@@ -84,6 +101,8 @@ The plugin works without outside services. These are used only when you set them
 * WhatsApp (wa.me), Messenger (m.me), Telegram (t.me): ordinary links in the contact button. Nothing is sent until a visitor clicks one of them. [WhatsApp terms](https://www.whatsapp.com/legal/terms-of-service), [WhatsApp privacy](https://www.whatsapp.com/legal/privacy-policy), [Meta terms](https://www.facebook.com/legal/terms), [Meta privacy](https://www.facebook.com/privacy/policy/), [Telegram terms](https://telegram.org/tos), [Telegram privacy](https://telegram.org/privacy).
 * Share buttons: ordinary links to the services you choose. The address and title of the page are sent only when a visitor clicks one of them. [Facebook](https://www.facebook.com/privacy/policy/), [X](https://x.com/en/privacy), [LinkedIn](https://www.linkedin.com/legal/privacy-policy), [WhatsApp](https://www.whatsapp.com/legal/privacy-policy), [Telegram](https://telegram.org/privacy), [Pinterest](https://policy.pinterest.com/privacy-policy), [Reddit](https://www.reddit.com/policies/privacy-policy), [Bluesky](https://bsky.social/about/support/privacy-policy), [Threads](https://help.instagram.com/515230437301944), [Wykop](https://wykop.pl/polityka-prywatnosci).
 * Podcasts: if you enter the RSS address of a podcast, your server reads it once in a while, and the recordings are loaded from the server of the podcast when a visitor presses play. Pictures of the podcast are loaded from there only if you switch them on.
+* E-mail through SMTP: if you enter the details of a mail server, the e-mails of the site are sent through that server instead of the server of your hosting.
+* Code in the header and footer: nothing is loaded by itself; services in the code you paste (e.g. Google Analytics) are used as that code says.
 * Copying a section with pictures between two sites: the site where you paste downloads the pictures from the site where you copied.
 
 == Libraries and their source ==
@@ -105,6 +124,12 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.7.0 =
+* New module "E-mail through SMTP": messages of the whole site go through your own mailbox; test message and a log of what was sent and what failed.
+* New module "Duplicate pages and templates": a "Duplicate" link in the lists of pages, posts and templates, with the whole layout.
+* New module "Code in the header and footer": tags, scripts and CSS of the whole site; statistics and marketing code can wait for the cookie consent.
+* New module "Lowest price from 30 days (Omnibus)" for WooCommerce: remembers prices and shows the lowest one from the 30 days before the reduction.
 
 = 0.6.0 =
 * New: on a new site only the basic set of modules is switched on; the rest can be switched on when needed. Sites that already use HexaAddOns keep their modules.

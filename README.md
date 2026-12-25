@@ -29,3 +29,4 @@ Cookie `hxa_consent=1.<wersja>.<preferencje><statystyka><marketing>.<czas>`, `wi
 - `wp eval-file tests/forms_test.php` – test integracyjny modułu Formularze (WordPress z HexaBuilderem 1.8.0+).
 - `wp eval-file tests/modules_test.php` – test pozostałych modułów Free.
 - `wp eval-file tests/media_test.php` – test modułów Free z wersji 0.4.0.
+- `wp eval-file tests/tools_test.php` – test modułów Free z wersji 0.7.0 (część Omnibus wymaga WooCommerce).

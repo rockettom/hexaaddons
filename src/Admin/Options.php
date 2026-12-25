@@ -9,11 +9,12 @@ use HexaAddOns\Modules;
 /**
  * Settings of a module: one option per module (hexa_addons_set_<slug>), described by Module::options().
  *
- * Field: type => heading | text | textarea | checkbox | select | number | color | url | email | page | datetime | secret,
+ * Field: type => heading | text | textarea | checkbox | select | number | color | url | email | page | datetime | secret | code,
  * label, help, default, options (select), min / max (number), placeholder,
  * fallback (text used while the field is empty; shown as the placeholder, follows the site language),
  * translatable (own text can be translated with WPML / Polylang).
- * Secrets are never printed back into the page.
+ * Secrets are never printed back into the page; 'exact' => true keeps every character of them (passwords).
+ * Code is saved as it is, only by people who may use unfiltered HTML; for others the old value stays.
  */
 final class Options {
 
@@ -107,6 +108,9 @@ final class Options {
 			}
 			$value = is_scalar( $value ) ? trim( (string) $value ) : '';
 			switch ( $type ) {
+				case 'code':
+					$value = current_user_can( 'unfiltered_html' ) ? str_replace( array( "\r\n", "\r", "\0" ), array( "\n", "\n", '' ), wp_check_invalid_utf8( $value ) ) : (string) ( $old[ $key ] ?? '' );
+					break;
 				case 'textarea':
 					$value = sanitize_textarea_field( $value );
 					break;
@@ -138,7 +142,7 @@ final class Options {
 					} elseif ( '' === $value ) {
 						$value = (string) ( $old[ $key ] ?? '' );
 					} else {
-						$value = sanitize_text_field( $value );
+						$value = empty( $field['exact'] ) ? sanitize_text_field( $value ) : (string) preg_replace( '/[\x00-\x1F\x7F]/', '', $value );
 					}
 					break;
 				default:
@@ -214,6 +218,9 @@ final class Options {
 				break;
 			case 'textarea':
 				echo '<textarea class="large-text" rows="' . esc_attr( (string) ( $field['rows'] ?? 3 ) ) . '" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" placeholder="' . esc_attr( $ph ) . '">' . esc_textarea( (string) $value ) . '</textarea>';
+				break;
+			case 'code':
+				echo '<textarea class="large-text code" spellcheck="false" rows="' . esc_attr( (string) ( $field['rows'] ?? 6 ) ) . '" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" placeholder="' . esc_attr( $ph ) . '"' . disabled( ! current_user_can( 'unfiltered_html' ), true, false ) . '>' . esc_textarea( (string) $value ) . '</textarea>';
 				break;
 			case 'select':
 				echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">';

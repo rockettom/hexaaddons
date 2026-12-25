@@ -1746,3 +1746,261 @@ msgstr "Własny serwer pośredniczący z nagłówkiem X-Real-IP"
 #: src/Visitor.php:28
 msgid "Own proxy that sends X-Forwarded-For"
 msgstr "Własny serwer pośredniczący z nagłówkiem X-Forwarded-For"
+
+msgid "Code in the header and footer"
+msgstr "Kod w nagłówku i stopce"
+
+msgid "A place for Google Analytics, Meta Pixel, verification tags, chat scripts and your own CSS. Statistics and marketing code can wait for the consent given in the cookie banner. PHP is never run."
+msgstr "Miejsce na Google Analytics, Meta Pixel, znaczniki weryfikacyjne, skrypty czatu i własny CSS. Kod statystyk i marketingu może czekać na zgodę z banera cookies. PHP nigdy nie jest wykonywany."
+
+msgid "Paste the code exactly as you got it, with its <script> or <meta> tags. Only people who may use unfiltered HTML (administrators) can change it. The code runs on the whole site, so paste only code you trust."
+msgstr "Wklej kod dokładnie tak, jak go otrzymujesz, ze znacznikami <script> lub <meta>. Zmieniać go mogą tylko osoby z prawem do niefiltrowanego HTML (administratorzy). Kod działa na całej stronie, więc wklejaj tylko ten, któremu ufasz."
+
+msgid "After consent"
+msgstr "Po zgodzie"
+
+msgid "Runs only after the visitor agrees to this category in the cookie banner."
+msgstr "Działa dopiero, gdy odwiedzający zgodzi się na tę kategorię w banerze cookies."
+
+msgid "Meta Pixel, Google Ads, TikTok..."
+msgstr "Meta Pixel, Google Ads, TikTok..."
+
+msgid "Runs for every visitor. Do not put tracking code here."
+msgstr "Działa u każdego odwiedzającego. Nie wklejaj tu kodu śledzącego."
+
+msgid "In the header (before </head>)"
+msgstr "W nagłówku (przed </head>)"
+
+msgid "At the start of the page (after <body>)"
+msgstr "Na początku strony (po <body>)"
+
+msgid "In the footer (before </body>)"
+msgstr "W stopce (przed </body>)"
+
+msgid "Own CSS"
+msgstr "Własny CSS"
+
+msgid "Without <style> tags."
+msgstr "Bez znaczników <style>."
+
+msgid "For whom"
+msgstr "Dla kogo"
+
+msgid "Your own visits"
+msgstr "Twoje własne wizyty"
+
+msgid "Do not run the statistics and marketing code for logged-in people who edit the site"
+msgstr "Nie uruchamiaj kodu statystyk i marketingu u zalogowanych osób, które edytują stronę"
+
+msgid "Your account may not add code to this site, so the code fields are locked."
+msgstr "Twoje konto nie może dodawać kodu do tej strony, więc pola z kodem są zablokowane."
+
+msgid "The code that waits for consent does not run now, because the cookie banner is off or does not offer this category."
+msgstr "Kod czekający na zgodę teraz nie działa, bo baner cookies jest wyłączony albo nie ma w nim tej kategorii."
+
+msgid "Cookie banner settings"
+msgstr "Ustawienia banera cookies"
+
+msgid "Duplicate \"%s\""
+msgstr "Duplikuj „%s”"
+
+msgid "Duplicate"
+msgstr "Duplikuj"
+
+msgid "%s (copy)"
+msgstr "%s (kopia)"
+
+msgid "Copy ready as a draft: %s."
+msgstr "Kopia gotowa jako szkic: %s."
+
+msgid "Edit the copy"
+msgstr "Edytuj kopię"
+
+msgid "Edit the copy with HexaBuilder"
+msgstr "Edytuj kopię w HexaBuilderze"
+
+msgid "Duplicate pages and templates"
+msgstr "Duplikowanie stron i szablonów"
+
+msgid "A \"Duplicate\" link in the lists of pages, posts and templates: makes a copy with the whole HexaBuilder layout, picture, categories and settings. The copy is a draft, so visitors do not see it until you publish it."
+msgstr "Odnośnik „Duplikuj” na listach stron, wpisów i szablonów: tworzy kopię z całym układem HexaBuildera, obrazkiem, kategoriami i ustawieniami. Kopia jest szkicem, więc odwiedzający zobaczą ją dopiero po opublikowaniu."
+
+msgid "Lowest price from 30 days (%s)"
+msgstr "Najniższa cena z 30 dni (%s)"
+
+msgid "not known"
+msgstr "nieznana"
+
+msgid "Shown when the product is on sale. Empty: the amount in grey, counted from the price history. An amount typed here is removed when the sale ends."
+msgstr "Widoczna, gdy produkt jest w promocji. Puste: kwota podana na szaro, policzona z historii cen. Kwota wpisana tutaj znika po zakończeniu promocji."
+
+msgid "Lowest price from 30 days (Omnibus)"
+msgstr "Najniższa cena z 30 dni (Omnibus)"
+
+msgid "For WooCommerce: remembers how prices change and shows the lowest price from the 30 days before the reduction next to every product on sale, as the EU Omnibus directive requires."
+msgstr "Dla WooCommerce: zapamiętuje zmiany cen i przy każdym produkcie w promocji pokazuje najniższą cenę z 30 dni przed obniżką, czego wymaga unijna dyrektywa Omnibus."
+
+msgid "Prices are remembered from the moment this module is switched on, so in the first 30 days check the amounts yourself. For products that were already on sale, type the amount in the product: Product data > General, or in the variation. The module is a tool; you are responsible for the information shown in the shop."
+msgstr "Ceny są zapamiętywane od chwili włączenia tego modułu, więc przez pierwsze 30 dni sprawdzaj kwoty samodzielnie. Dla produktów, które już wcześniej były w promocji, wpisz kwotę w produkcie: Dane produktu > Ogólne, albo w wariancie. Moduł jest narzędziem; za informacje podane w sklepie odpowiadasz Ty."
+
+msgid "Lowest price"
+msgstr "Najniższa cena"
+
+msgid "Show it next to products on sale"
+msgstr "Pokazuj ją przy produktach w promocji"
+
+msgid "Lowest price from 30 days before the reduction: {price}"
+msgstr "Najniższa cena z 30 dni przed obniżką: {price}"
+
+msgid "{price} is replaced with the amount."
+msgstr "Zamiast {price} pojawi się kwota."
+
+msgid "Everywhere the reduced price is shown (recommended)"
+msgstr "Wszędzie, gdzie widać obniżoną cenę (zalecane)"
+
+msgid "Only on the page of the product"
+msgstr "Tylko na stronie produktu"
+
+msgid "Unknown error"
+msgstr "Nieznany błąd"
+
+msgid "Log of sent e-mails"
+msgstr "Dziennik wysłanych e-maili"
+
+msgid "Subject"
+msgstr "Temat"
+
+msgid "E-mail through SMTP"
+msgstr "Poczta przez SMTP"
+
+msgid "Messages from forms, shop and WordPress are sent through your own mailbox, so they do not end up in spam. With a test message and a log of what was sent and what failed."
+msgstr "Wiadomości z formularzy, sklepu i WordPressa są wysyłane przez Twoją skrzynkę, więc nie trafiają do spamu. Z wiadomością testową i dziennikiem tego, co wysłano, a co się nie udało."
+
+msgid "The details are in the help of your mailbox or hosting, usually under \"SMTP\" or \"outgoing mail\". Gmail needs an app password. Save the settings, then send a test message."
+msgstr "Dane znajdziesz w pomocy swojej poczty lub hostingu, zwykle pod hasłem „SMTP” albo „poczta wychodząca”. Gmail wymaga hasła do aplikacji. Zapisz ustawienia, a potem wyślij wiadomość testową."
+
+msgid "Send all messages of this site through the server below"
+msgstr "Wysyłaj wszystkie wiadomości tej strony przez poniższy serwer"
+
+msgid "Server"
+msgstr "Serwer"
+
+msgid "Encryption"
+msgstr "Szyfrowanie"
+
+msgid "STARTTLS (usually port 587)"
+msgstr "STARTTLS (zwykle port 587)"
+
+msgid "SSL/TLS (usually port 465)"
+msgstr "SSL/TLS (zwykle port 465)"
+
+msgid "None (not recommended)"
+msgstr "Brak (niezalecane)"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "User name"
+msgstr "Nazwa użytkownika"
+
+msgid "Usually the full e-mail address. Empty: the server needs no login."
+msgstr "Zwykle pełny adres e-mail. Puste: serwer nie wymaga logowania."
+
+msgid "Password"
+msgstr "Hasło"
+
+msgid "It is kept in the database of this site. To keep it out of the database, leave this empty and add HEXAADDONS_SMTP_PASS to wp-config.php."
+msgstr "Jest przechowywane w bazie danych tej strony. Aby go tam nie trzymać, zostaw to pole puste i dodaj HEXAADDONS_SMTP_PASS do pliku wp-config.php."
+
+msgid "Sender"
+msgstr "Nadawca"
+
+msgid "Sender address"
+msgstr "Adres nadawcy"
+
+msgid "Most servers accept only the address of the mailbox itself. Empty: the user name, if it is an address."
+msgstr "Większość serwerów przyjmuje tylko adres samej skrzynki. Puste: nazwa użytkownika, jeśli jest adresem."
+
+msgid "Sender name"
+msgstr "Nazwa nadawcy"
+
+msgid "Empty: the name of the site."
+msgstr "Puste: nazwa strony."
+
+msgid "Other plugins"
+msgstr "Inne wtyczki"
+
+msgid "Use this sender also when another plugin sets its own"
+msgstr "Używaj tego nadawcy także wtedy, gdy inna wtyczka ustawia własnego"
+
+msgid "Log"
+msgstr "Dziennik"
+
+msgid "Date, recipient, subject and result of the last 200 messages. The text of the messages is not saved."
+msgstr "Data, odbiorca, temat i wynik ostatnich 200 wiadomości. Treść wiadomości nie jest zapisywana."
+
+msgid "Keep a log of sent messages (works also without SMTP)"
+msgstr "Prowadź dziennik wysłanych wiadomości (działa też bez SMTP)"
+
+msgid "Delete after (days)"
+msgstr "Usuwaj po (dni)"
+
+msgid "The %s plugin also sends the e-mails of this site. Use only one of them."
+msgstr "Wtyczka %s też wysyła e-maile tej strony. Używaj tylko jednej z nich."
+
+msgid "Enter the server: until then WordPress sends messages in the usual way."
+msgstr "Wpisz serwer: do tego czasu WordPress wysyła wiadomości w zwykły sposób."
+
+msgid "The password is missing."
+msgstr "Brakuje hasła."
+
+msgid "Test message"
+msgstr "Wiadomość testowa"
+
+msgid "Send to"
+msgstr "Wyślij na adres"
+
+msgid "Send a test message"
+msgstr "Wyślij wiadomość testową"
+
+msgid "Uses the saved settings."
+msgstr "Używa zapisanych ustawień."
+
+msgid "Test message from %s"
+msgstr "Wiadomość testowa ze strony %s"
+
+msgid "If you are reading this, your site can send e-mails."
+msgstr "Jeśli to czytasz, Twoja strona może wysyłać e-maile."
+
+msgid "The message to %s was handed over. Check the mailbox, also the spam folder."
+msgstr "Wiadomość na adres %s została przekazana. Sprawdź skrzynkę, także folder ze spamem."
+
+msgid "The message was not sent. %s"
+msgstr "Wiadomość nie została wysłana. %s"
+
+msgid "Check the user name and the password."
+msgstr "Sprawdź nazwę użytkownika i hasło."
+
+msgid "Check the server, the port and the encryption. Some hostings block outgoing connections to other mail servers."
+msgstr "Sprawdź serwer, port i szyfrowanie. Niektóre hostingi blokują połączenia z obcymi serwerami poczty."
+
+msgid "Last messages"
+msgstr "Ostatnie wiadomości"
+
+msgid "Recipient"
+msgstr "Odbiorca"
+
+msgid "Result"
+msgstr "Wynik"
+
+msgid "Sent"
+msgstr "Wysłano"
+
+msgid "Failed"
+msgstr "Nie wysłano"
+
+msgid "Clear the log"
+msgstr "Wyczyść dziennik"
+
+msgid "Needs the WooCommerce plugin (active)."
+msgstr "Wymaga aktywnej wtyczki WooCommerce."
