@@ -31,3 +31,10 @@
 .hxa-adm__save{position:sticky;bottom:0;z-index:5;max-width:1240px;margin-top:24px;padding:12px 0;background:#f0f0f1;border-top:1px solid #dcdcde}
 .hxa-adm__save .submit{margin:0;padding:0}
 @media (prefers-reduced-motion:reduce){.hxa-adm input.hxa-adm__switch,.hxa-adm input.hxa-adm__switch::before{transition:none}}
+.hxa-adm__rows{display:grid;gap:10px}
+.hxa-adm__row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;padding:12px 14px;border:1px solid #c3c4c7;border-radius:6px;background:#fff}
+.hxa-adm__cell{flex:1 1 170px;min-width:0}
+.hxa-adm__cell--checkbox{flex:0 1 auto;padding-bottom:6px}
+.hxa-adm__cell--textarea{flex-basis:100%}
+.hxa-adm__cell>label:not(:has(input)){display:block;margin-bottom:4px;font-weight:600}
+.hxa-adm__cell :is(input:not([type=checkbox]),select,textarea){width:100%;max-width:none}

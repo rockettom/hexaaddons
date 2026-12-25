@@ -1727,8 +1727,14 @@ msgid "Forms accept 5 messages in 10 minutes from one address. Behind Cloudflare
 msgstr "Formularze przyjmują 5 wiadomości w 10 minut z jednego adresu. Za Cloudflare lub innym serwerem pośredniczącym wszyscy goście mogą wyglądać jak jeden adres: wybierz go tutaj. Jeśli nie masz pewności, zostaw „Bezpośrednio”."
 
 #: src/Modules/Headline/Headline_Widget.php:70
-msgid "websites\nshops\nbrands"
-msgstr "strony\nsklepy\nmarki"
+msgid ""
+"websites\n"
+"shops\n"
+"brands"
+msgstr ""
+"strony\n"
+"sklepy\n"
+"marki"
 
 #. translators: 1: modules switched on, 2: all modules
 #: src/Plugin.php:121
@@ -2004,3 +2010,27 @@ msgstr "Wyczyść dziennik"
 
 msgid "Needs the WooCommerce plugin (active)."
 msgstr "Wymaga aktywnej wtyczki WooCommerce."
+
+msgid "Add"
+msgstr "Dodaj"
+
+msgid "This SVG file could not be read or is larger than 2 MB. Save it again in your graphics program as plain SVG."
+msgstr "Nie udało się odczytać tego pliku SVG albo jest większy niż 2 MB. Zapisz go jeszcze raz w programie graficznym jako zwykły SVG."
+
+msgid "Safe SVG files"
+msgstr "Bezpieczne pliki SVG"
+
+msgid "Logos and icons as SVG in the media library: sharp at every size. Scripts, links to other sites and other unsafe parts are removed from the file before it is saved."
+msgstr "Logo i ikony w formacie SVG w bibliotece mediów: ostre w każdym rozmiarze. Skrypty, odnośniki do innych stron i inne niebezpieczne elementy są usuwane z pliku przed zapisaniem."
+
+msgid "Who may upload SVG"
+msgstr "Kto może wgrywać SVG"
+
+msgid "Administrators"
+msgstr "Administratorzy"
+
+msgid "Everybody who may upload files"
+msgstr "Każdy, kto może wgrywać pliki"
+
+msgid "Files uploaded before this module was switched on are not cleaned. Upload them again."
+msgstr "Pliki wgrane przed włączeniem tego modułu nie są wyczyszczone. Wgraj je jeszcze raz."

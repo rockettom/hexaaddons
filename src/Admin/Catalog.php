@@ -13,11 +13,11 @@ final class Catalog {
 
 	/** Groups of the Modules screen; a module that is not listed goes to the last one. */
 	private const GROUPS = array(
-		'forms'   => array( 'forms', 'formspro', 'formlinks', 'newsletter', 'chat', 'payments', 'booking' ),
-		'look'    => array( 'headline', 'marquee', 'backgrounds', 'flip', 'lottie', 'darkmode', 'carousel' ),
-		'content' => array( 'gallery', 'map', 'reviews', 'pricelist', 'pdf', 'audio', 'events' ),
-		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'popups', 'account', 'transfer', 'duplicate' ),
-		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'omnibus', 'withdrawal' ),
+		'forms'   => array( 'forms', 'formspro', 'formlinks', 'newsletter', 'chat', 'payments', 'booking', 'calculator' ),
+		'look'    => array( 'headline', 'marquee', 'backgrounds', 'flip', 'lottie', 'darkmode', 'carousel', 'motion' ),
+		'content' => array( 'gallery', 'map', 'reviews', 'pricelist', 'pdf', 'audio', 'events', 'instagram', 'tables', 'svg' ),
+		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'types', 'popups', 'account', 'protect', 'transfer', 'duplicate', 'ai' ),
+		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'omnibus', 'withdrawal', 'orderfields', 'carts' ),
 		'tools'   => array( 'cookies', 'blocker', 'code', 'smtp', 'maintenance', 'notice', 'scroll', 'share' ),
 	);
 
@@ -67,6 +67,16 @@ final class Catalog {
 		'notice'      => 'megaphone',
 		'scroll'      => 'arrow-up',
 		'share'       => 'share-2',
+		'types'       => 'database',
+		'motion'      => 'mouse-pointer-2',
+		'protect'     => 'lock',
+		'orderfields' => 'clipboard-pen',
+		'carts'       => 'shopping-cart',
+		'instagram'   => 'images',
+		'tables'      => 'table',
+		'calculator'  => 'calculator',
+		'ai'          => 'wand-sparkles',
+		'svg'         => 'shapes',
 	);
 
 	private const WIDGET_ICONS = array(
@@ -114,6 +124,9 @@ final class Catalog {
 		'hxa/account-link'       => 'user-round',
 		'hxa/withdraw'           => 'undo-2',
 		'hxa/booking'            => 'calendar-check',
+		'hxa/instagram'          => 'images',
+		'hxa/data-table'         => 'table',
+		'hxa/calculator'         => 'calculator',
 	);
 	/* end of icons */
 

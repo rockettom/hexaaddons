@@ -12,6 +12,7 @@ use HexaAddOns\Modules\Omnibus\History;
 use HexaAddOns\Modules\Smtp\Log;
 use HexaAddOns\Modules\Smtp\Mailer;
 use HexaAddOns\Modules\Smtp\Panel;
+use HexaAddOns\Modules\Svg\Cleaner;
 
 $fail = 0;
 $ok   = function ( string $name, $cond ) use ( &$fail ) {
@@ -24,7 +25,7 @@ $keep = array();
 foreach ( array( 'code', 'smtp', 'omnibus', 'cookies' ) as $slug ) {
 	$keep[ $slug ] = get_option( Options::name( $slug ) );
 }
-foreach ( array( 'duplicate', 'code', 'smtp', 'omnibus' ) as $slug ) {
+foreach ( array( 'duplicate', 'code', 'smtp', 'omnibus', 'svg' ) as $slug ) {
 	$ok( "module: $slug", Modules::get( $slug ) && 'free' === Modules::get( $slug )->tier() );
 }
 $print = static function ( callable $f ): string {
@@ -32,6 +33,29 @@ $print = static function ( callable $f ): string {
 	$f();
 	return (string) ob_get_clean();
 };
+
+// ---- Settings with rows
+$cols = array( 'l' => array( 'type' => 'rows', 'max' => 2, 'main' => 'name', 'cols' => array( 'id' => array( 'type' => 'auto' ), 'name' => array( 'type' => 'text' ), 'kind' => array( 'type' => 'select', 'default' => 'a', 'options' => array( 'a' => 'A', 'b' => 'B' ) ), 'on' => array( 'type' => 'checkbox' ) ) ) );
+$one  = Options::sanitize( $cols, array( 'l' => array( array( 'name' => '<b>First</b>', 'kind' => 'x', 'on' => '1' ), array( 'name' => ' ' ), array( 'name' => 'Second', 'kind' => 'b' ), array( 'name' => 'Third' ) ) ) )['l'];
+$ok( 'rows: cleaned, empty ones dropped, not more than the limit', array( 'First', 'Second' ) === array_column( $one, 'name' ) && array( 'a', 'b' ) === array_column( $one, 'kind' ) && $one[0]['on'] && ! $one[1]['on'] );
+$ok( 'rows: each has its own key, kept later', $one[0]['id'] !== $one[1]['id'] && $one[1]['id'] === Options::sanitize( $cols, array( 'l' => array( $one[1] ) ) )['l'][0]['id'] );
+
+// ---- SVG
+$svg = static fn( string $in ): string => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 12" onload="a()">' . $in . '</svg>';
+$out = (string) Cleaner::clean( $svg( '<script>alert(1)</script><path d="M0 0h9" onclick="x()"/><a href="javascript:1"><path d="M1 1"/></a><use href="https://example.com/x#a"/><foreignObject><p>x</p></foreignObject><style>.c{fill:red}</style><style>.d{background:url(//example.com)}</style>' ) );
+$ok( 'svg: drawing stays, scripts and foreign addresses go', str_contains( $out, 'M0 0h9' ) && str_contains( $out, 'fill:red' ) && 0 === preg_match( '/script|onload|onclick|javascript|example\.com|foreignObject/i', $out ) );
+$ok( 'svg: files with entities and other files refused', ! Cleaner::clean( '<!DOCTYPE svg [<!ENTITY a "b">]>' . $svg( '&a;' ) ) && ! Cleaner::clean( '<html></html>' ) && ! Cleaner::clean( 'x' ) );
+Modules::enabled( 'svg' ) || HexaAddOns\Modules\Svg\Files::init();
+$tmp = wp_tempnam( 'x.svg' );
+file_put_contents( $tmp, $svg( '<script>1</script><path d="M0 0h9"/>' ) );
+require_once ABSPATH . 'wp-admin/includes/file.php';
+$it = array( 'name' => 'hxa-test.svg', 'tmp_name' => $tmp, 'type' => 'image/svg+xml', 'error' => 0, 'size' => filesize( $tmp ) );
+$up = wp_handle_sideload( $it, array( 'test_form' => false ) );
+$ok( 'svg: uploaded and cleaned', isset( $up['file'] ) && ! str_contains( file_get_contents( $up['file'] ), 'script' ) );
+isset( $up['file'] ) && wp_delete_file( $up['file'] );
+wp_set_current_user( 0 );
+$ok( 'svg: not for others', ! isset( get_allowed_mime_types()['svg'] ) );
+wp_set_current_user( 1 );
 
 // ---- Duplicate
 $id   = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Back\\\\slash "page"' ) );

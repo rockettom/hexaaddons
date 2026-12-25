@@ -9,11 +9,13 @@ use HexaAddOns\Modules;
 /**
  * Settings of a module: one option per module (hexa_addons_set_<slug>), described by Module::options().
  *
- * Field: type => heading | text | textarea | checkbox | select | number | color | url | email | page | datetime | secret | code,
+ * Field: type => heading | text | textarea | checkbox | select | number | color | url | email | page | datetime | secret | code | rows,
  * label, help, default, options (select), min / max (number), placeholder,
  * fallback (text used while the field is empty; shown as the placeholder, follows the site language),
  * translatable (own text can be translated with WPML / Polylang).
  * Secrets are never printed back into the page; 'exact' => true keeps every character of them (passwords).
+ * Rows are a list: 'cols' => fields as above (text, textarea, checkbox, select, number, or 'auto': a key given once),
+ * 'max' => how many, 'main' => the column without which a row is dropped.
  * Code is saved as it is, only by people who may use unfiltered HTML; for others the old value stays.
  */
 final class Options {
@@ -83,7 +85,7 @@ final class Options {
 
 	/** @param array<string,mixed> $field */
 	private static function fallback_value( array $field ) {
-		return $field['default'] ?? ( 'checkbox' === $field['type'] ? false : '' );
+		return $field['default'] ?? ( 'checkbox' === $field['type'] ? false : ( 'rows' === $field['type'] ? array() : '' ) );
 	}
 
 	/**
@@ -104,6 +106,10 @@ final class Options {
 			$value = $input[ $key ] ?? '';
 			if ( 'checkbox' === $type ) {
 				$out[ $key ] = ! empty( $value );
+				continue;
+			}
+			if ( 'rows' === $type ) {
+				$out[ $key ] = self::sanitize_rows( $field, $value );
 				continue;
 			}
 			$value = is_scalar( $value ) ? trim( (string) $value ) : '';
@@ -153,6 +159,33 @@ final class Options {
 		return $out;
 	}
 
+	/**
+	 * @param array<string,mixed> $field Field of the type "rows".
+	 * @param mixed               $value Submitted rows.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private static function sanitize_rows( array $field, $value ): array {
+		$out  = array();
+		$used = array();
+		foreach ( array_filter( is_array( $value ) ? $value : array(), 'is_array' ) as $row ) {
+			$plain = array_filter( $field['cols'], static fn( array $c ): bool => 'auto' !== $c['type'] );
+			$new   = self::sanitize( $plain, $row );
+			if ( '' === (string) $new[ $field['main'] ] || count( $out ) >= (int) ( $field['max'] ?? 20 ) ) {
+				continue;
+			}
+			foreach ( array_diff_key( $field['cols'], $plain ) as $key => $x ) {
+				$auto = is_scalar( $row[ $key ] ?? '' ) ? (string) ( $row[ $key ] ?? '' ) : '';
+				if ( 1 !== preg_match( '/^[a-z][a-z0-9]{5}$/', $auto ) || in_array( $auto, $used, true ) ) {
+					$auto = 'k' . strtolower( wp_generate_password( 5, false ) );
+				}
+				$used[]      = $auto;
+				$new[ $key ] = $auto;
+			}
+			$out[] = $new;
+		}
+		return $out;
+	}
+
 	/** @param array<string,mixed> $input Unslashed input. */
 	public static function save( Module $module, array $input ): void {
 		$slug = $module->slug();
@@ -192,6 +225,12 @@ final class Options {
 				$open = true;
 			}
 			$id = 'hxa-o-' . $key;
+			if ( 'rows' === $field['type'] ) {
+				echo '<tr><th scope="row">' . esc_html( (string) $field['label'] ) . '</th><td>';
+				self::rows( $key, $field, is_array( $values[ $key ] ) ? $values[ $key ] : array() );
+				echo ! empty( $field['help'] ) ? '<p class="description">' . esc_html( (string) $field['help'] ) . '</p></td></tr>' : '</td></tr>';
+				continue;
+			}
 			echo '<tr><th scope="row">';
 			echo 'checkbox' === $field['type'] ? esc_html( (string) $field['label'] ) : '<label for="' . esc_attr( $id ) . '">' . esc_html( (string) $field['label'] ) . '</label>';
 			echo '</th><td>';
@@ -202,6 +241,33 @@ final class Options {
 			echo '</td></tr>';
 		}
 		echo $open ? '</tbody></table>' : '';
+	}
+
+	/** @param array<string,mixed> $field @param array<int,mixed> $rows */
+	private static function rows( string $key, array $field, array $rows ): void {
+		$print = static function ( string $i, array $row ) use ( $key, $field ): void {
+			echo '<div class="hxa-adm__row">';
+			foreach ( $field['cols'] as $k => $col ) {
+				$value = $row[ $k ] ?? self::fallback_value( $col + array( 'type' => 'text' ) );
+				$name  = $key . '][' . $i . '][' . $k;
+				if ( 'auto' === $col['type'] ) {
+					echo '<input type="hidden" name="hxa[' . esc_attr( $name ) . ']" value="' . esc_attr( (string) $value ) . '">';
+					continue;
+				}
+				$id = 'hxa-o-' . $key . '-' . $i . '-' . $k;
+				echo '<div class="hxa-adm__cell hxa-adm__cell--' . esc_attr( $col['type'] ) . '">' . ( 'checkbox' === $col['type'] ? '' : '<label for="' . esc_attr( $id ) . '">' . esc_html( (string) $col['label'] ) . '</label>' );
+				self::control( $id, $name, 'checkbox' === $col['type'] ? array( 'help' => $col['label'] ) + $col : $col, $value );
+				echo '</div>';
+			}
+			echo '<button type="button" class="button-link button-link-delete" data-hxa-row-remove>' . esc_html__( 'Remove', 'hexaaddons' ) . '</button></div>';
+		};
+		echo '<div class="hxa-adm__rows" data-max="' . esc_attr( (string) ( $field['max'] ?? 20 ) ) . '">';
+		foreach ( array_values( array_filter( $rows, 'is_array' ) ) as $i => $row ) {
+			$print( (string) $i, $row );
+		}
+		echo '</div><template>';
+		$print( '__i__', array() );
+		echo '</template><p><button type="button" class="button" data-hxa-row-add>' . esc_html( (string) ( $field['add'] ?? __( 'Add', 'hexaaddons' ) ) ) . '</button></p>';
 	}
 
 	/**
