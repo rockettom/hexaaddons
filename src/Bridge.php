@@ -10,7 +10,7 @@ final class Bridge {
 
 	public const MIN_VERSION = '1.8.0';
 	public const MIN_API     = 1;
-	public const PARENT_MENU = 'hexa-settings';
+	public const PARENT_MENU = 'hexa-addons'; // Our own top-level menu (Admin\Screen::menu()).
 
 	public static function available(): bool {
 		return defined( 'HEXA_VERSION' )

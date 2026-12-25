@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 use HexaAddOns\Bridge;
 
 /**
- * Saved messages: a private post type listed under HexaBuilder > Form messages, CSV export,
+ * Saved messages: a private post type listed under HexaAddOns > Messages, CSV export,
  * automatic deletion after a set time, personal data export and erasure (Tools > Privacy).
  */
 final class Entries {
@@ -25,7 +25,7 @@ final class Entries {
 			self::schedule();
 		}
 		if ( is_admin() ) {
-			add_action( 'admin_menu', array( self::class, 'menu' ), 21 );
+			add_action( 'admin_menu', array( self::class, 'menu' ), 25 );
 			add_filter( 'parent_file', array( self::class, 'parent_file' ) );
 			add_filter( 'manage_' . self::TYPE . '_posts_columns', array( self::class, 'columns' ) );
 			add_action( 'manage_' . self::TYPE . '_posts_custom_column', array( self::class, 'column' ), 10, 2 );
@@ -69,7 +69,7 @@ final class Entries {
 	}
 
 	public static function menu(): void {
-		add_submenu_page( Bridge::PARENT_MENU, __( 'Form messages', 'hexaaddons' ), __( 'Form messages', 'hexaaddons' ), self::CAP, 'edit.php?post_type=' . self::TYPE );
+		add_submenu_page( Bridge::PARENT_MENU, __( 'Form messages', 'hexaaddons' ), __( 'Messages', 'hexaaddons' ), self::CAP, 'edit.php?post_type=' . self::TYPE );
 	}
 
 	/** Keep the HexaBuilder menu open on the messages screens. */

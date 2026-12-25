@@ -2,6 +2,12 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.5.0
+* New: HexaAddOns has its own menu in WordPress: Modules and Messages (before, they were in the HexaBuilder menu).
+* New: the Modules screen is sorted into groups, with icons, search and filters.
+* With HexaBuilder 1.11.0 or newer: our widgets have their own icons in the editor.
+* New logo and banners.
+
 ## 0.4.1
 * With HexaBuilder 1.10.0 or newer: our widgets are sorted into the groups of the Add panel, and "Copy to another site" is in the "More" menu of the editor, so it no longer covers the widgets.
 

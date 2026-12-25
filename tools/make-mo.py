@@ -23,6 +23,8 @@ def parse(path):
         entries.append(cur)
     out = {}
     for e in entries:
+        if 'msgctxt' in e:
+            e['msgid'] = e['msgctxt'] + '\4' + e['msgid']
         if 'msgid_plural' in e:
             out[e['msgid'] + '\0' + e['msgid_plural']] = '\0'.join(e[k] for k in sorted(x for x in e if x.startswith('msgstr[')))
         elif e.get('msgstr') or e.get('msgid') == '':

@@ -9,7 +9,7 @@ use HexaAddOns\Module;
 use HexaAddOns\Modules;
 
 /**
- * HexaBuilder > HexaAddOns: the list of modules with on/off switches.
+ * The HexaAddOns menu and its first screen: the list of modules with on/off switches.
  */
 final class Screen {
 
@@ -18,12 +18,25 @@ final class Screen {
 
 	public static function init(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 20 );
+		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 		add_action( 'admin_post_hexa_addons_modules', array( self::class, 'save' ) );
 		add_action( 'admin_post_hexa_addons_options', array( self::class, 'save_options' ) );
 	}
 
 	public static function menu(): void {
-		add_submenu_page( Bridge::PARENT_MENU, __( 'HexaAddOns', 'hexaaddons' ), __( 'HexaAddOns', 'hexaaddons' ), self::CAP, self::PAGE, array( self::class, 'render' ) );
+		// Right after HexaBuilder (58) and HexaThemes.
+		add_menu_page( 'HexaAddOns', 'HexaAddOns', self::CAP, Bridge::PARENT_MENU, array( self::class, 'render' ), 'dashicons-screenoptions', 58.99999 );
+		add_submenu_page( Bridge::PARENT_MENU, __( 'HexaAddOns modules', 'hexaaddons' ), __( 'Modules', 'hexaaddons' ), self::CAP, self::PAGE, array( self::class, 'render' ) );
+	}
+
+	/** Styles and script of the Modules screen (loaded nowhere else). */
+	public static function assets(): void {
+		$page = isset( $_GET['page'] ) ? sanitize_key( (string) wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks the screen.
+		if ( self::PAGE !== $page ) {
+			return;
+		}
+		wp_enqueue_style( 'hexaaddons-admin', HEXAADDONS_URL . 'assets/admin/admin.css', array(), HEXAADDONS_VERSION );
+		wp_enqueue_script( 'hexaaddons-admin', HEXAADDONS_URL . 'assets/admin/admin.js', array(), HEXAADDONS_VERSION, true );
 	}
 
 	public static function url( array $args = array() ): string {
@@ -84,6 +97,7 @@ final class Screen {
 			<?php if ( $locked ) : ?>
 				<div class="notice notice-warning inline"><p><?php esc_html_e( 'An active HexaAddOns licence is needed to change these settings. What is already set keeps working.', 'hexaaddons' ); ?></p></div>
 			<?php endif; ?>
+			<p style="max-width:820px"><?php echo esc_html( $module->description() ); ?></p>
 			<?php if ( '' !== $module->options_help() ) : ?>
 				<p style="max-width:820px"><?php echo esc_html( $module->options_help() ); ?></p>
 			<?php endif; ?>
@@ -108,6 +122,36 @@ final class Screen {
 		<?php
 	}
 
+	/** Card of one module: icon, name, first sentence of the description (the rest behind "More"), settings and switch. */
+	private static function render_card( string $slug, Module $module, string $group ): void {
+		$on      = Modules::switched_on( $slug );
+		$problem = $module->problem();
+		$pro     = 'pro' === $module->tier();
+		$parts   = (array) preg_split( '/(?<=\.)(?<!\bnp\.|e\.g\.|\btj\.|\bitp\.)\s+(?=\p{Lu})/u', trim( $module->description() ), 2 );
+		$id      = 'hxa-m-' . $slug;
+		?>
+		<div class="hxa-adm__card<?php echo $on ? '' : ' is-off'; ?>" data-tier="<?php echo $pro ? 'pro' : 'free'; ?>" data-search="<?php echo esc_attr( $module->title() . ' ' . $module->description() . ' ' . $group . ' ' . $slug ); ?>">
+			<?php echo Catalog::module_svg( $slug ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- bundled SVG. ?>
+			<div class="hxa-adm__text">
+				<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $module->title() ); ?></label><?php echo $pro ? '<span class="hxa-adm__pro">PRO</span>' : ''; ?>
+				<p><?php echo esc_html( (string) $parts[0] ); ?></p>
+				<?php if ( ! empty( $parts[1] ) ) : ?>
+					<details><summary><?php esc_html_e( 'More', 'hexaaddons' ); ?></summary><p><?php echo esc_html( (string) $parts[1] ); ?></p></details>
+				<?php endif; ?>
+				<?php if ( '' !== $problem ) : ?>
+					<p class="hxa-adm__problem"><?php echo esc_html( $problem ); ?></p>
+				<?php elseif ( $pro && $on && ! License::active() ) : ?>
+					<p class="hxa-adm__problem"><?php esc_html_e( 'Read-only without a licence', 'hexaaddons' ); ?></p>
+				<?php endif; ?>
+				<?php if ( $module->options() ) : ?>
+					<a href="<?php echo esc_url( self::url( array( 'module' => $slug ) ) ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: module name */ __( 'Settings: %s', 'hexaaddons' ), $module->title() ) ); ?>"><?php esc_html_e( 'Settings', 'hexaaddons' ); ?></a>
+				<?php endif; ?>
+			</div>
+			<input type="checkbox" class="hxa-adm__switch" id="<?php echo esc_attr( $id ); ?>" name="modules[<?php echo esc_attr( $slug ); ?>]" value="1" <?php checked( $on ); ?>>
+		</div>
+		<?php
+	}
+
 	public static function render(): void {
 		if ( ! current_user_can( self::CAP ) ) {
 			return;
@@ -117,57 +161,53 @@ final class Screen {
 			self::render_options( $chosen );
 			return;
 		}
-		$pro_build = License::is_pro_build();
-		$licensed  = License::active();
+		$filters = array(
+			''   => __( 'All', 'hexaaddons' ),
+			'on' => __( 'Switched on', 'hexaaddons' ),
+		);
+		if ( count( array_unique( array_map( static fn( Module $m ): string => $m->tier(), Modules::all() ) ) ) > 1 ) {
+			$filters += array(
+				'free' => __( 'Free', 'hexaaddons' ),
+				'pro'  => 'PRO',
+			);
+		}
 		?>
-		<div class="wrap">
-			<h1><?php esc_html_e( 'HexaAddOns', 'hexaaddons' ); ?></h1>
+		<div class="wrap hxa-adm">
+			<h1><?php esc_html_e( 'Modules', 'hexaaddons' ); ?></h1>
 			<?php if ( isset( $_GET['hexa_saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Modules saved.', 'hexaaddons' ); ?></p></div>
 			<?php endif; ?>
 			<p><?php esc_html_e( 'Switch on only the modules you use. A switched-off module loads nothing; pages that already use its widgets keep their saved content.', 'hexaaddons' ); ?></p>
-			<?php if ( $pro_build && ! $licensed ) : ?>
+			<?php if ( License::is_pro_build() && ! License::active() ) : ?>
 				<div class="notice notice-warning inline"><p><?php esc_html_e( 'No active HexaAddOns licence: PRO widgets stay on your pages but cannot be added or changed in the editor.', 'hexaaddons' ); ?></p></div>
 			<?php endif; ?>
+
+			<div class="hxa-adm__bar" hidden>
+				<div class="hxa-adm__tabs" role="group" aria-label="<?php esc_attr_e( 'Show', 'hexaaddons' ); ?>">
+					<?php foreach ( $filters as $key => $label ) : ?>
+						<button type="button" data-filter="<?php echo esc_attr( $key ); ?>" aria-pressed="<?php echo '' === $key ? 'true' : 'false'; ?>"><?php echo esc_html( $label ); ?> <small></small></button>
+					<?php endforeach; ?>
+				</div>
+				<input type="search" placeholder="<?php esc_attr_e( 'Search modules', 'hexaaddons' ); ?>" aria-label="<?php esc_attr_e( 'Search modules', 'hexaaddons' ); ?>">
+			</div>
+
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="hexa_addons_modules">
 				<?php wp_nonce_field( 'hexa_addons_modules' ); ?>
-				<table class="widefat striped" style="max-width:820px">
-					<thead><tr>
-						<th style="width:60px"><?php esc_html_e( 'On', 'hexaaddons' ); ?></th>
-						<th><?php esc_html_e( 'Module', 'hexaaddons' ); ?></th>
-						<th style="width:90px"><?php esc_html_e( 'Edition', 'hexaaddons' ); ?></th>
-						<th><?php esc_html_e( 'Status', 'hexaaddons' ); ?></th>
-					</tr></thead>
-					<tbody>
-					<?php foreach ( Modules::all() as $slug => $module ) : ?>
-						<?php $problem = $module->problem(); ?>
-						<tr>
-							<td><input type="checkbox" id="hxa-m-<?php echo esc_attr( $slug ); ?>" name="modules[<?php echo esc_attr( $slug ); ?>]" value="1" <?php checked( Modules::switched_on( $slug ) ); ?>></td>
-							<td><label for="hxa-m-<?php echo esc_attr( $slug ); ?>"><strong><?php echo esc_html( $module->title() ); ?></strong></label><br><span class="description"><?php echo esc_html( $module->description() ); ?></span>
-							<?php if ( $module->options() ) : ?>
-								<br><a href="<?php echo esc_url( self::url( array( 'module' => $slug ) ) ); ?>"><?php esc_html_e( 'Settings', 'hexaaddons' ); ?></a>
-							<?php endif; ?>
-							</td>
-							<td><?php echo 'pro' === $module->tier() ? 'PRO' : esc_html__( 'Free', 'hexaaddons' ); ?></td>
-							<td>
+				<?php foreach ( Catalog::groups() as $group ) : ?>
+					<section class="hxa-adm__group">
+						<h2><?php echo esc_html( $group['label'] ); ?> <small><?php echo count( $group['modules'] ); ?></small></h2>
+						<div class="hxa-adm__grid">
 							<?php
-							if ( '' !== $problem ) {
-								echo '<span style="color:#b32d2e">' . esc_html( $problem ) . '</span>';
-							} elseif ( ! Modules::switched_on( $slug ) ) {
-								esc_html_e( 'Switched off', 'hexaaddons' );
-							} elseif ( 'pro' === $module->tier() && ! $licensed ) {
-								esc_html_e( 'Active - read-only without a licence', 'hexaaddons' );
-							} else {
-								esc_html_e( 'Active', 'hexaaddons' );
+							foreach ( $group['modules'] as $slug => $module ) {
+								self::render_card( $slug, $module, $group['label'] );
 							}
 							?>
-							</td>
-						</tr>
-					<?php endforeach; ?>
-					</tbody>
-				</table>
-				<?php submit_button( __( 'Save modules', 'hexaaddons' ) ); ?>
+						</div>
+					</section>
+				<?php endforeach; ?>
+				<p class="hxa-adm__none" role="status" hidden><?php esc_html_e( 'No modules found.', 'hexaaddons' ); ?></p>
+				<div class="hxa-adm__save"><?php submit_button( __( 'Save modules', 'hexaaddons' ) ); ?></div>
 			</form>
 		</div>
 		<?php

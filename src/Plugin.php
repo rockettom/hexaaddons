@@ -34,6 +34,8 @@ final class Plugin {
 			$module->init();
 		}
 		if ( is_admin() ) {
+			add_filter( 'hexa_widget_icon', array( Admin\Catalog::class, 'widget_icon' ), 10, 2 );
+			add_filter( 'hexa_widget_is_pro', array( Admin\Catalog::class, 'widget_is_pro' ), 10, 2 );
 			Admin\Screen::init();
 			Admin\Media_Field::init();
 		}
