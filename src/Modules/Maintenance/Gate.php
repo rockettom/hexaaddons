@@ -133,7 +133,7 @@ final class Gate {
 	 * @param \WP_REST_Request $request Request.
 	 */
 	public static function rest( $result, $server, $request ) {
-		if ( null !== $result || 1 !== preg_match( '#^/(wp/v2|wc/store|oembed|hexa-addons/v1/search)#', (string) $request->get_route() ) || self::allowed() ) {
+		if ( null !== $result || 1 !== preg_match( '#^/(wp/v2|wc/store|oembed|hexa-addons/v1/(search|events))#', (string) $request->get_route() ) || self::allowed() ) {
 			return $result;
 		}
 		return new \WP_Error( 'hexaaddons_closed', __( 'The site is closed for now.', 'hexaaddons' ), array( 'status' => 503 ) );

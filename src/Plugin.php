@@ -29,6 +29,7 @@ final class Plugin {
 		add_filter( 'hexa_widget_group', array( self::class, 'widget_group' ), 10, 2 );
 		// A page's stylesheet includes the CSS of our widgets: rebuild it when HexaAddOns is updated.
 		add_filter( 'hexa_css_stamp', array( self::class, 'css_stamp' ) );
+		add_filter( 'hexa_products', array( self::class, 'product' ) );
 
 		foreach ( Modules::enabled_modules() as $module ) {
 			$module->init();
@@ -106,6 +107,22 @@ final class Plugin {
 		return null === $module ? (string) $group : ( self::GROUPS[ $module->slug() ] ?? 'content' );
 	}
 
+	/** Our line on HexaBuilder > Start. */
+	public static function product( $list ): array {
+		$list = is_array( $list ) ? $list : array();
+		$pro  = License::is_pro_build();
+		$on   = count( Modules::enabled_modules() );
+		$list['hexaaddons'] = array(
+			'name'    => 'HexaAddOns' . ( $pro ? ' PRO' : '' ),
+			'version' => HEXAADDONS_VERSION,
+			'licence' => $pro ? ( License::active() ? 'active' : 'none' ) : '',
+			'url'     => $pro ? admin_url( 'admin.php?page=hexaaddons-license' ) : '',
+			/* translators: 1: modules switched on, 2: all modules */
+			'note'    => sprintf( __( 'Modules switched on: %1$d of %2$d.', 'hexaaddons' ), $on, count( Modules::all() ) ),
+		);
+		return $list;
+	}
+
 	public static function css_stamp( $stamp ): string {
 		return (string) $stamp . '-hxa' . HEXAADDONS_VERSION;
 	}
@@ -119,6 +136,7 @@ final class Plugin {
 	}
 
 	public static function activate(): void {
+		Modules::start();
 		foreach ( Modules::all() as $module ) {
 			$module->activate();
 		}

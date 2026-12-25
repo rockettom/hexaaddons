@@ -130,7 +130,7 @@ final class Screen {
 		$parts   = (array) preg_split( '/(?<=\.)(?<!\bnp\.|e\.g\.|\btj\.|\bitp\.)\s+(?=\p{Lu})/u', trim( $module->description() ), 2 );
 		$id      = 'hxa-m-' . $slug;
 		?>
-		<div class="hxa-adm__card<?php echo $on ? '' : ' is-off'; ?>" data-tier="<?php echo $pro ? 'pro' : 'free'; ?>" data-search="<?php echo esc_attr( $module->title() . ' ' . $module->description() . ' ' . $group . ' ' . $slug ); ?>">
+		<div class="hxa-adm__card<?php echo $on ? '' : ' is-off'; ?>" data-tier="<?php echo $pro ? 'pro' : 'free'; ?>" data-basic="<?php echo in_array( $slug, Modules::BASIC, true ) ? '1' : ''; ?>" data-search="<?php echo esc_attr( $module->title() . ' ' . $module->description() . ' ' . $group . ' ' . $slug ); ?>">
 			<?php echo Catalog::module_svg( $slug ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- bundled SVG. ?>
 			<div class="hxa-adm__text">
 				<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $module->title() ); ?></label><?php echo $pro ? '<span class="hxa-adm__pro">PRO</span>' : ''; ?>
@@ -189,6 +189,7 @@ final class Screen {
 					<?php endforeach; ?>
 				</div>
 				<input type="search" placeholder="<?php esc_attr_e( 'Search modules', 'hexaaddons' ); ?>" aria-label="<?php esc_attr_e( 'Search modules', 'hexaaddons' ); ?>">
+				<button type="button" class="button" data-hxa-basic><?php esc_html_e( 'Only the basic set', 'hexaaddons' ); ?></button>
 			</div>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">

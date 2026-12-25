@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.5.1
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,6 +105,12 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.6.0 =
+* New: on a new site only the basic set of modules is switched on; the rest can be switched on when needed. Sites that already use HexaAddOns keep their modules.
+* New: button "Only the basic set" on the Modules screen.
+* New: Forms: setting for sites behind a proxy (e.g. Cloudflare), so that the limit of messages counts real visitors.
+* Fix: Maintenance mode also blocks the public list of events.
 
 = 0.5.1 =
 * Fix: Forms: messages go only to the site's admin e-mail or to an address an administrator has used in a form. Addresses in forms published before the update keep working.

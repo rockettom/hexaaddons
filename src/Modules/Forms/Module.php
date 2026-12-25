@@ -24,6 +24,18 @@ final class Module extends \HexaAddOns\Module {
 		return array( new Contact_Form() );
 	}
 
+	public function options(): array {
+		return array(
+			'proxy' => array(
+				'type'    => 'select',
+				'label'   => __( 'Visitors reach the site', 'hexaaddons' ),
+				'options' => \HexaAddOns\Visitor::choices(),
+				'default' => '',
+				'help'    => __( 'Forms accept 5 messages in 10 minutes from one address. Behind Cloudflare or another proxy all visitors can look like one address: choose it here. Leave "Directly" when you are not sure.', 'hexaaddons' ),
+			),
+		);
+	}
+
 	public function init(): void {
 		Submit::init();
 		Recipients::init();

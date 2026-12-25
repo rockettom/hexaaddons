@@ -49,6 +49,15 @@ final class Modules {
 		'darkmode'    => 'HexaAddOns\\Pro\\Darkmode\\Module',
 	);
 
+	/**
+	 * Modules a new site starts with. The rest waits on the Modules screen, so the menu and the list of
+	 * widgets stay short.
+	 */
+	public const BASIC = array( 'forms', 'cookies', 'chat', 'transfer', 'formspro', 'header', 'templates', 'loop', 'woo' );
+
+	/** Key in the option: this site started with the basic set, so modules that are not listed are off. */
+	private const STARTED = '_basic';
+
 	/** @var array<string,Module>|null */
 	private static ?array $all = null;
 
@@ -72,11 +81,38 @@ final class Modules {
 		return self::all()[ $slug ] ?? null;
 	}
 
-	/** Switched on by the user (free modules are on until switched off). */
+	/**
+	 * Switched on by the user. Until the user decides: the basic set on sites that started with it,
+	 * everything on older sites (their pages may use any module).
+	 */
 	public static function switched_on( string $slug ): bool {
 		$stored = get_option( self::OPTION, array() );
 		$stored = is_array( $stored ) ? $stored : array();
-		return array_key_exists( $slug, $stored ) ? (bool) $stored[ $slug ] : true;
+		if ( array_key_exists( $slug, $stored ) ) {
+			return (bool) $stored[ $slug ];
+		}
+		return empty( $stored[ self::STARTED ] ) || in_array( $slug, self::BASIC, true );
+	}
+
+	/** First activation on a site that has never used HexaAddOns: start with the basic set. */
+	public static function start(): void {
+		if ( self::is_new_site() ) {
+			update_option( self::OPTION, array( self::STARTED => true ), true );
+		}
+	}
+
+	/** No settings of ours, no templates and no page with one of our widgets. */
+	private static function is_new_site(): bool {
+		global $wpdb;
+		if ( false !== get_option( self::OPTION ) ) {
+			return false;
+		}
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- once, on activation.
+		$used = $wpdb->get_var( $wpdb->prepare( "SELECT option_id FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 1", $wpdb->esc_like( 'hexa_addons_' ) . '%' ) )
+			?? $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'hexa_site_part', 'hexa_shop_template', 'hexa_site_template', 'hexa_card', 'hexa_form_entry', 'hexa_event', 'hexa_payment' ) LIMIT 1" )
+			?? $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key LIKE %s AND meta_value LIKE %s LIMIT 1", $wpdb->esc_like( '_hexa_' ) . '%', '%' . $wpdb->esc_like( 'hxa' ) . '%' ) );
+		// phpcs:enable
+		return null === $used;
 	}
 
 	/** Switched on and able to run here (requirements met). Licences do not matter: content must keep rendering. */
@@ -102,7 +138,8 @@ final class Modules {
 
 	/** @param array<string,bool> $states */
 	public static function save( array $states ): void {
-		$clean = array();
+		$stored = get_option( self::OPTION, array() );
+		$clean  = ! empty( $stored[ self::STARTED ] ) ? array( self::STARTED => true ) : array();
 		foreach ( self::all() as $slug => $module ) {
 			$clean[ $slug ] = ! empty( $states[ $slug ] );
 		}

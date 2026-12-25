@@ -40,8 +40,7 @@ final class Submit {
 
 	/** Anonymous id of the visitor for the rate limit (hash of the IP address, never stored as such). */
 	private static function visitor(): string {
-		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		return substr( hash_hmac( 'sha256', $ip, wp_salt( 'nonce' ) ), 0, 32 );
+		return substr( hash_hmac( 'sha256', \HexaAddOns\Visitor::ip(), wp_salt( 'nonce' ) ), 0, 32 );
 	}
 
 	/**

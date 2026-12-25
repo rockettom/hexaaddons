@@ -1693,3 +1693,56 @@ msgstr "Szukaj modułu"
 #: src/Admin/Screen.php
 msgid "No modules found."
 msgstr "Nie znaleziono modułów."
+
+#. Plugin URI of the plugin
+#: hexaaddons.php
+msgid "https://hexaapp.org/"
+msgstr "https://hexaapp.org/"
+
+#. Description of the plugin
+#: hexaaddons.php
+msgid "Add-on modules for the HexaBuilder page builder: contact form, cookie banner, WhatsApp and Messenger button, price list, animated headline, announcement bar, PDF viewer, audio player, share buttons, maintenance mode, copying sections between sites; more modules in the PRO version. Switch on only the modules you need."
+msgstr "Dodatki do kreatora stron HexaBuilder: formularz kontaktowy, baner cookies, przycisk WhatsApp i Messenger, cennik, animowany nagłówek, pasek ogłoszeń, podgląd PDF, odtwarzacz audio, przyciski udostępniania, tryb konserwacji, kopiowanie sekcji między stronami. Więcej modułów w wersji PRO. Włącz tylko te, których potrzebujesz."
+
+#. Author of the plugin
+#: hexaaddons.php
+msgid "HexaApp"
+msgstr "HexaApp"
+
+#. Author URI of the plugin
+#: hexaaddons.php
+msgid "https://hexaapp.org"
+msgstr "https://hexaapp.org"
+
+#: src/Admin/Screen.php:192
+msgid "Only the basic set"
+msgstr "Tylko podstawowy zestaw"
+
+#: src/Modules/Forms/Module.php:31
+msgid "Visitors reach the site"
+msgstr "Połączenie gości z witryną"
+
+#: src/Modules/Forms/Module.php:34
+msgid "Forms accept 5 messages in 10 minutes from one address. Behind Cloudflare or another proxy all visitors can look like one address: choose it here. Leave \"Directly\" when you are not sure."
+msgstr "Formularze przyjmują 5 wiadomości w 10 minut z jednego adresu. Za Cloudflare lub innym serwerem pośredniczącym wszyscy goście mogą wyglądać jak jeden adres: wybierz go tutaj. Jeśli nie masz pewności, zostaw „Bezpośrednio”."
+
+#: src/Modules/Headline/Headline_Widget.php:70
+msgid "websites\nshops\nbrands"
+msgstr "strony\nsklepy\nmarki"
+
+#. translators: 1: modules switched on, 2: all modules
+#: src/Plugin.php:121
+msgid "Modules switched on: %1$d of %2$d."
+msgstr "Włączone moduły: %1$d z %2$d."
+
+#: src/Visitor.php:25
+msgid "Directly (most sites)"
+msgstr "Bezpośrednio (większość witryn)"
+
+#: src/Visitor.php:27
+msgid "Own proxy that sends X-Real-IP"
+msgstr "Własny serwer pośredniczący z nagłówkiem X-Real-IP"
+
+#: src/Visitor.php:28
+msgid "Own proxy that sends X-Forwarded-For"
+msgstr "Własny serwer pośredniczący z nagłówkiem X-Forwarded-For"
