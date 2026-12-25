@@ -52,6 +52,11 @@ final class Modules {
 		'events'      => 'HexaAddOns\\Pro\\Events\\Module',
 		'payments'    => 'HexaAddOns\\Pro\\Payments\\Module',
 		'darkmode'    => 'HexaAddOns\\Pro\\Darkmode\\Module',
+		'popups'      => 'HexaAddOns\\Pro\\Popups\\Module',
+		'swatches'    => 'HexaAddOns\\Pro\\Swatches\\Module',
+		'account'     => 'HexaAddOns\\Pro\\Account\\Module',
+		'withdrawal'  => 'HexaAddOns\\Pro\\Withdrawal\\Module',
+		'booking'     => 'HexaAddOns\\Pro\\Booking\\Module',
 	);
 
 	/**
@@ -114,7 +119,7 @@ final class Modules {
 		}
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- once, on activation.
 		$used = $wpdb->get_var( $wpdb->prepare( "SELECT option_id FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 1", $wpdb->esc_like( 'hexa_addons_' ) . '%' ) )
-			?? $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'hexa_site_part', 'hexa_shop_template', 'hexa_site_template', 'hexa_card', 'hexa_form_entry', 'hexa_event', 'hexa_payment' ) LIMIT 1" )
+			?? $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'hexa_site_part', 'hexa_shop_template', 'hexa_site_template', 'hexa_card', 'hexa_form_entry', 'hexa_event', 'hexa_payment', 'hexa_popup', 'hexa_withdrawal', 'hexa_booking', 'hexa_service', 'hexa_staff' ) LIMIT 1" )
 			?? $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key LIKE %s AND meta_value LIKE %s LIMIT 1", $wpdb->esc_like( '_hexa_' ) . '%', '%' . $wpdb->esc_like( 'hxa' ) . '%' ) );
 		// phpcs:enable
 		return null === $used;

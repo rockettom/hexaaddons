@@ -48,7 +48,10 @@ $ok( 'repeated and nested fields copied', get_post_meta( $id, 'multi' ) === get_
 $ok( 'lock and stylesheet data not copied', ! metadata_exists( 'post', $new, '_edit_lock' ) && ! metadata_exists( 'post', $new, '_hexa_css_hash' ) );
 $post = wp_insert_post( array( 'post_title' => 'With terms', 'post_status' => 'publish' ) );
 wp_set_object_terms( $post, array( 'news-x' ), 'post_tag' );
-$ok( 'terms copied', array( 'news-x' ) === wp_get_object_terms( Copier::copy( get_post( $post ) ), 'post_tag', array( 'fields' => 'names' ) ) );
+$twin = Copier::copy( get_post( $post ) );
+$ok( 'terms copied', array( 'news-x' ) === wp_get_object_terms( $twin, 'post_tag', array( 'fields' => 'names' ) ) );
+wp_delete_post( $twin, true );
+wp_delete_post( $post, true );
 $ok( 'link in the list', isset( Copier::row_action( array(), get_post( $id ) )['hxa_copy'] ) );
 $ok( 'no link for saved messages', array() === Copier::row_action( array(), new WP_Post( (object) array( 'ID' => 0, 'post_type' => 'hexa_form_entry', 'post_status' => 'private' ) ) ) );
 $sub = get_user_by( 'login', 'hxa_sub' )->ID ?? wp_insert_user( array( 'user_login' => 'hxa_sub', 'user_pass' => 'x', 'user_email' => 'sub@example.com', 'role' => 'subscriber' ) );

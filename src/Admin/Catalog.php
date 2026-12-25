@@ -13,11 +13,11 @@ final class Catalog {
 
 	/** Groups of the Modules screen; a module that is not listed goes to the last one. */
 	private const GROUPS = array(
-		'forms'   => array( 'forms', 'formspro', 'formlinks', 'newsletter', 'chat', 'payments' ),
+		'forms'   => array( 'forms', 'formspro', 'formlinks', 'newsletter', 'chat', 'payments', 'booking' ),
 		'look'    => array( 'headline', 'marquee', 'backgrounds', 'flip', 'lottie', 'darkmode', 'carousel' ),
 		'content' => array( 'gallery', 'map', 'reviews', 'pricelist', 'pdf', 'audio', 'events' ),
-		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'transfer', 'duplicate' ),
-		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'omnibus' ),
+		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'popups', 'account', 'transfer', 'duplicate' ),
+		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'omnibus', 'withdrawal' ),
 		'tools'   => array( 'cookies', 'blocker', 'code', 'smtp', 'maintenance', 'notice', 'scroll', 'share' ),
 	);
 
@@ -28,6 +28,7 @@ final class Catalog {
 		'newsletter'  => 'send',
 		'chat'        => 'message-circle',
 		'payments'    => 'credit-card',
+		'booking'     => 'calendar-check',
 		'headline'    => 'sparkles',
 		'marquee'     => 'move-horizontal',
 		'backgrounds' => 'paintbrush',
@@ -48,12 +49,16 @@ final class Catalog {
 		'filters'     => 'list-filter',
 		'search'      => 'text-search',
 		'fields'      => 'braces',
+		'popups'      => 'app-window',
+		'account'     => 'circle-user',
 		'transfer'    => 'copy',
 		'duplicate'   => 'copy-plus',
 		'woo'         => 'shopping-bag',
 		'shoplists'   => 'heart',
 		'sidecart'    => 'shopping-cart',
+		'swatches'    => 'palette',
 		'omnibus'     => 'badge-percent',
+		'withdrawal'  => 'undo-2',
 		'cookies'     => 'cookie',
 		'blocker'     => 'shield',
 		'code'        => 'code-xml',
@@ -104,6 +109,11 @@ final class Catalog {
 		'hxa/event-details'      => 'ticket',
 		'hxa/pay'                => 'credit-card',
 		'hxa/dark-switch'        => 'moon',
+		'hxa/login'              => 'log-in',
+		'hxa/account'            => 'circle-user',
+		'hxa/account-link'       => 'user-round',
+		'hxa/withdraw'           => 'undo-2',
+		'hxa/booking'            => 'calendar-check',
 	);
 	/* end of icons */
 
@@ -165,7 +175,8 @@ final class Catalog {
 	 */
 	public static function widget_icon( $shapes, $widget ): string {
 		$own = $widget instanceof \HexaBuilder\Widgets\Widget_Base ? ( self::WIDGET_ICONS[ $widget->id() ] ?? '' ) : '';
-		return '' !== $own ? self::markup( $own ) : (string) $shapes;
+		// HexaBuilder cleans the icon with wp_kses(), which drops the slash of "<path/>"; closing tags stay.
+		return '' !== $own ? (string) preg_replace( '~<(\w+)([^<>]*?)\s*/>~', '<$1$2></$1>', self::markup( $own ) ) : (string) $shapes;
 	}
 
 	/**

@@ -2,6 +2,10 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.7.1
+* The list of modules is ready for the new modules of HexaAddOns PRO 0.19.0.
+* Fix: icons of our widgets in the editor are drawn whole.
+
 ## 0.7.0
 * New module "E-mail through SMTP": messages of the whole site go through your own mailbox; test message and a log of what was sent and what failed.
 * New module "Duplicate pages and templates": a "Duplicate" link in the lists of pages, posts and templates, with the whole layout.

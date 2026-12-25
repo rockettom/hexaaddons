@@ -9,7 +9,7 @@ final class Copier {
 	private const ACTION = 'hexa_addons_duplicate';
 
 	/** Records that must stay single, and types with a "Duplicate" of their own (WooCommerce products). */
-	private const SKIP_TYPES = array( 'attachment', 'product', 'product_variation', 'shop_order', 'shop_order_refund', 'shop_coupon', 'hexa_form_entry', 'hexa_payment' );
+	private const SKIP_TYPES = array( 'attachment', 'product', 'product_variation', 'shop_order', 'shop_order_refund', 'shop_coupon', 'hexa_form_entry', 'hexa_payment', 'hexa_withdrawal', 'hexa_booking' );
 
 	/** Data about the original post only. HexaBuilder makes the stylesheet of the copy when it is first viewed. */
 	private const SKIP_META = array( '_edit_lock', '_edit_last', '_wp_old_slug', '_wp_old_date', '_wp_desired_post_slug', '_wp_trash_meta_status', '_wp_trash_meta_time', '_hexa_css_hash', '_hexa_css_mode', '_hexa_css_inline', '_hexa_css_stamp', '_pingme', '_encloseme' );
