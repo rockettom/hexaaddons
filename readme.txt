@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.6.0
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,23 @@ HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Ev
 = Copy sections between pages and sites =
 
 * "Copy to another site" in the HexaBuilder editor: copy a section, paste it on another page or another WordPress site. Pictures are added to the media library of the other site.
+
+= E-mail through SMTP =
+
+* All messages of the site (forms, shop, WordPress) go through your own mailbox, so they do not end up in spam. Test message with a plain explanation of errors.
+* Optional log: date, recipient, subject and result. The text of messages is never saved.
+
+= Duplicate pages and templates =
+
+* A "Duplicate" link in the lists: the copy has the whole HexaBuilder layout, picture, categories and settings, and waits as a draft.
+
+= Code in the header and footer =
+
+* Analytics, pixels, verification tags, chat scripts and own CSS. Statistics and marketing code can wait for the consent given in the cookie banner. Only people who may use unfiltered HTML can change it; PHP is never run.
+
+= Lowest price from 30 days (Omnibus) =
+
+* For WooCommerce: remembers how prices change, also in variations and planned sales, and shows the lowest price from the 30 days before the reduction. The amount can also be typed by hand.
 
 = Animated headline =
 
@@ -105,6 +122,12 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.7.0 =
+* New module "E-mail through SMTP": messages of the whole site go through your own mailbox; test message and a log of what was sent and what failed.
+* New module "Duplicate pages and templates": a "Duplicate" link in the lists of pages, posts and templates, with the whole layout.
+* New module "Code in the header and footer": tags, scripts and CSS of the whole site; statistics and marketing code can wait for the cookie consent.
+* New module "Lowest price from 30 days (Omnibus)" for WooCommerce: remembers prices and shows the lowest one from the 30 days before the reduction.
 
 = 0.6.0 =
 * New: on a new site only the basic set of modules is switched on; the rest can be switched on when needed. Sites that already use HexaAddOns keep their modules.

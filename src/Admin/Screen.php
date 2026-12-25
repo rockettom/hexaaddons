@@ -118,6 +118,14 @@ final class Screen {
 					<?php submit_button(); ?>
 				</fieldset>
 			</form>
+			<?php
+			/**
+			 * Below the settings form of a module (e.g. a log).
+			 *
+			 * @param string $slug Module.
+			 */
+			do_action( 'hexa_addons_options_bottom', $module->slug() );
+			?>
 		</div>
 		<?php
 	}

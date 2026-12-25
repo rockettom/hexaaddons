@@ -2,6 +2,12 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.7.0
+* New module "E-mail through SMTP": messages of the whole site go through your own mailbox; test message and a log of what was sent and what failed.
+* New module "Duplicate pages and templates": a "Duplicate" link in the lists of pages, posts and templates, with the whole layout.
+* New module "Code in the header and footer": tags, scripts and CSS of the whole site; statistics and marketing code can wait for the cookie consent.
+* New module "Lowest price from 30 days (Omnibus)" for WooCommerce: remembers prices and shows the lowest one from the 30 days before the reduction.
+
 ## 0.6.0
 * New: on a new site only the basic set of modules is switched on; the rest can be switched on when needed. Sites that already use HexaAddOns keep their modules.
 * New: button "Only the basic set" on the Modules screen.
