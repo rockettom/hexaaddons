@@ -2034,3 +2034,11 @@ msgstr "Każdy, kto może wgrywać pliki"
 
 msgid "Files uploaded before this module was switched on are not cleaned. Upload them again."
 msgstr "Pliki wgrane przed włączeniem tego modułu nie są wyczyszczone. Wgraj je jeszcze raz."
+
+#: src/Net.php:18
+msgid "This address is not allowed."
+msgstr "Ten adres nie jest dozwolony."
+
+#: src/Net.php:28
+msgid "Too many redirects."
+msgstr "Zbyt wiele przekierowań."

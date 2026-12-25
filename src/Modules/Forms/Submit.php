@@ -3,6 +3,8 @@ namespace HexaAddOns\Modules\Forms;
 
 defined( 'ABSPATH' ) || exit;
 
+use HexaAddOns\Limit;
+
 /**
  * Receives a form: checks spam signals and fields, sends the e-mail, saves the message.
  * One endpoint (admin-post.php) for both cases: with JavaScript it answers JSON, without it redirects back.
@@ -60,10 +62,10 @@ final class Submit {
 		if ( '' !== trim( (string) ( $post['hxa_website'] ?? '' ) ) || $elapsed < self::MIN_MS ) {
 			return $fail( 'spam', __( 'The message could not be sent. Please try again.', 'hexaaddons' ) );
 		}
-		$rate_key = 'hxa_rl_' . $visitor;
-		$count    = (int) get_transient( $rate_key );
-		if ( $count >= self::RATE_MAX ) {
-			return $fail( 'rate', __( 'Too many messages in a short time. Please try again in a few minutes.', 'hexaaddons' ) );
+		$rate = 'form|' . $visitor;
+		$many = static fn(): array => $fail( 'rate', __( 'Too many messages in a short time. Please try again in a few minutes.', 'hexaaddons' ) );
+		if ( Limit::count( $rate ) >= self::RATE_MAX ) {
+			return $many();
 		}
 
 		$raw    = is_array( $post['hxa_f'] ?? null ) ? $post['hxa_f'] : array();
@@ -132,7 +134,9 @@ final class Submit {
 		if ( $errors ) {
 			return $fail( 'invalid', __( 'Please check the marked fields.', 'hexaaddons' ), $errors );
 		}
-		set_transient( $rate_key, $count + 1, self::RATE_SPAN );
+		if ( Limit::hit( $rate, self::RATE_MAX, self::RATE_SPAN ) ) { // Only messages without mistakes count.
+			return $many();
+		}
 
 		$page = esc_url_raw( (string) ( wp_get_referer() ?: '' ) );
 		/**

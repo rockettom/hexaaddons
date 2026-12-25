@@ -61,8 +61,8 @@ $good = array(
 	'hxa_f'       => array( 'f1' => 'Jan', 'f2' => 'jan@example.com', 'f3' => 'Oferta', 'f4' => "Dzień dobry\nPytanie" ),
 );
 $before = count( get_posts( array( 'post_type' => Entries::TYPE, 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ) );
-delete_transient( 'hxa_rl_v1' );
-delete_transient( 'hxa_rl_v-rate' );
+HexaAddOns\Limit::clear( 'form|v1' );
+HexaAddOns\Limit::clear( 'form|v-rate' );
 $r = Submit::process( $good, 'v1' );
 $ok( 'valid message accepted', $r['ok'] );
 $ok( 'mail sent to the stored recipient', 1 === count( $mails ) && 'owner@example.com' === $mails[0]['to'] );

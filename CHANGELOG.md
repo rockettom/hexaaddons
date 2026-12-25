@@ -2,6 +2,10 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.8.2
+* Fix: addresses given to the importer are checked again after every redirect, and addresses inside a private network or a hosting provider's own services are refused.
+* Fix: the limits of forms count every attempt, also when many arrive at the same moment, and treat one IPv6 connection as one visitor.
+
 ## 0.8.1
 * Icons and descriptions for the cart, checkout and purchase widgets of HexaAddOns PRO 0.21.0.
 
