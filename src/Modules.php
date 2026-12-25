@@ -29,6 +29,7 @@ final class Modules {
 		'code'        => Modules\Code\Module::class,
 		'smtp'        => Modules\Smtp\Module::class,
 		'omnibus'     => Modules\Omnibus\Module::class,
+		'svg'         => Modules\Svg\Module::class,
 		'formspro'    => 'HexaAddOns\\Pro\\Formspro\\Module',
 		'formlinks'   => 'HexaAddOns\\Pro\\Formlinks\\Module',
 		'newsletter'  => 'HexaAddOns\\Pro\\Newsletter\\Module',
@@ -57,6 +58,15 @@ final class Modules {
 		'account'     => 'HexaAddOns\\Pro\\Account\\Module',
 		'withdrawal'  => 'HexaAddOns\\Pro\\Withdrawal\\Module',
 		'booking'     => 'HexaAddOns\\Pro\\Booking\\Module',
+		'types'       => 'HexaAddOns\\Pro\\Types\\Module',
+		'motion'      => 'HexaAddOns\\Pro\\Motion\\Module',
+		'protect'     => 'HexaAddOns\\Pro\\Protect\\Module',
+		'orderfields' => 'HexaAddOns\\Pro\\Orderfields\\Module',
+		'carts'       => 'HexaAddOns\\Pro\\Carts\\Module',
+		'instagram'   => 'HexaAddOns\\Pro\\Instagram\\Module',
+		'tables'      => 'HexaAddOns\\Pro\\Tables\\Module',
+		'calculator'  => 'HexaAddOns\\Pro\\Calculator\\Module',
+		'ai'          => 'HexaAddOns\\Pro\\Ai\\Module',
 	);
 
 	/**
@@ -119,7 +129,7 @@ final class Modules {
 		}
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- once, on activation.
 		$used = $wpdb->get_var( $wpdb->prepare( "SELECT option_id FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 1", $wpdb->esc_like( 'hexa_addons_' ) . '%' ) )
-			?? $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'hexa_site_part', 'hexa_shop_template', 'hexa_site_template', 'hexa_card', 'hexa_form_entry', 'hexa_event', 'hexa_payment', 'hexa_popup', 'hexa_withdrawal', 'hexa_booking', 'hexa_service', 'hexa_staff' ) LIMIT 1" )
+			?? $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'hexa_site_part', 'hexa_shop_template', 'hexa_site_template', 'hexa_card', 'hexa_form_entry', 'hexa_event', 'hexa_payment', 'hexa_popup', 'hexa_withdrawal', 'hexa_booking', 'hexa_service', 'hexa_staff', 'hexa_type', 'hexa_cart' ) LIMIT 1" )
 			?? $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key LIKE %s AND meta_value LIKE %s LIMIT 1", $wpdb->esc_like( '_hexa_' ) . '%', '%' . $wpdb->esc_like( 'hxa' ) . '%' ) );
 		// phpcs:enable
 		return null === $used;

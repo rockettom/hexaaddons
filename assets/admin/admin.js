@@ -1,6 +1,21 @@
-/* HexaAddOns > Modules: filters and search. Without JavaScript the whole list is shown. No dependencies. */
+/* HexaAddOns > Modules: filters, search and lists in the settings. Without JavaScript the whole list is shown. No dependencies. */
 ( function () {
 	'use strict';
+	// Settings of a module: lists of rows.
+	document.addEventListener( 'click', function ( e ) {
+		var add = e.target.closest( '[data-hxa-row-add]' );
+		var drop = e.target.closest( '[data-hxa-row-remove]' );
+		if ( drop ) {
+			drop.closest( '.hxa-adm__row' ).remove();
+		} else if ( add ) {
+			var template = add.parentNode.previousElementSibling;
+			var rows = template.previousElementSibling;
+			if ( rows.children.length >= Number( rows.dataset.max ) ) return;
+			rows.insertAdjacentHTML( 'beforeend', template.innerHTML.replace( /__i__/g, 'n' + Date.now() ) );
+			rows.lastElementChild.querySelector( 'input:not([type="hidden"]),select,textarea' ).focus();
+		}
+	} );
+
 	var bar = document.querySelector( '.hxa-adm__bar' );
 	if ( ! bar ) return;
 	var all = function ( sel, root ) {

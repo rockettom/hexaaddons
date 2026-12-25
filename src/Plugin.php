@@ -96,6 +96,8 @@ final class Plugin {
 		'shoplists'  => 'shop',
 		'sidecart'   => 'shop',
 		'payments'   => 'shop',
+		'calculator' => 'forms',
+		'instagram'  => 'media',
 	);
 
 	/**

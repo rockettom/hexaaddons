@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.7.1
+Stable tag: 0.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,10 @@ HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Ev
 = Lowest price from 30 days (Omnibus) =
 
 * For WooCommerce: remembers how prices change, also in variations and planned sales, and shows the lowest price from the 30 days before the reduction. The amount can also be typed by hand.
+
+= Safe SVG files =
+
+* Logos and icons as SVG in the media library. Scripts, links to other sites and other unsafe parts are removed before the file is saved.
 
 = Animated headline =
 
@@ -124,6 +128,10 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.8.0 =
+* New module "Safe SVG files": logos and icons as SVG in the media library, cleaned of scripts and links to other sites before they are saved. Only administrators may upload them until you choose otherwise.
+* The list of modules is ready for the new modules of HexaAddOns PRO 0.20.0.
 
 = 0.7.1 =
 * The list of modules is ready for the new modules of HexaAddOns PRO 0.19.0.

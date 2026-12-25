@@ -2,6 +2,10 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.8.0
+* New module "Safe SVG files": logos and icons as SVG in the media library, cleaned of scripts and links to other sites before they are saved. Only administrators may upload them until you choose otherwise.
+* The list of modules is ready for the new modules of HexaAddOns PRO 0.20.0.
+
 ## 0.7.1
 * The list of modules is ready for the new modules of HexaAddOns PRO 0.19.0.
 * Fix: icons of our widgets in the editor are drawn whole.
