@@ -19,6 +19,7 @@ final class Uninstall {
 		foreach ( Modules::all() as $module ) {
 			$module->uninstall();
 		}
+		Limit::clean( true );
 		wp_clear_scheduled_hook( 'hexa_addons_forms_cleanup' );
 		do {
 			$ids = get_posts( array( 'post_type' => 'hexa_form_entry', 'post_status' => 'any', 'numberposts' => 200, 'fields' => 'ids' ) );

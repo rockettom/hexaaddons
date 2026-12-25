@@ -26,6 +26,7 @@ Cookie `hxa_consent=1.<wersja>.<preferencje><statystyka><marketing>.<czas>`, `wi
 ## Narzędzia
 - `python3 tools/build-zip.py <folder>` – paczka ZIP ze sprawdzeniem zawartości (Free bez plików PRO i bez languages/).
 - `python3 tools/make-mo.py` – kompiluje `languages/*.po` do `.mo`.
+- `wp eval-file tests/limits_test.php` – test liczników prób i pobierania z cudzych adresów (0.8.2).
 - `wp eval-file tests/forms_test.php` – test integracyjny modułu Formularze (WordPress z HexaBuilderem 1.8.0+).
 - `wp eval-file tests/modules_test.php` – test pozostałych modułów Free.
 - `wp eval-file tests/media_test.php` – test modułów Free z wersji 0.4.0.

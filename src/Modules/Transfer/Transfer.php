@@ -180,7 +180,7 @@ final class Transfer {
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		$tmp = wp_tempnam( 'hxa' );
 		// Refuses addresses inside the server's own network.
-		$got = wp_safe_remote_get( $url, array( 'timeout' => 30, 'stream' => true, 'filename' => $tmp, 'limit_response_size' => self::MAX_BYTES + 1 ) );
+		$got = \HexaAddOns\Net::get( $url, array( 'timeout' => 30, 'stream' => true, 'filename' => $tmp, 'limit_response_size' => self::MAX_BYTES + 1 ) );
 		if ( is_wp_error( $got ) || 200 !== wp_remote_retrieve_response_code( $got ) || filesize( $tmp ) > self::MAX_BYTES || ! wp_getimagesize( $tmp ) ) {
 			wp_delete_file( $tmp );
 			return new WP_Error( 'hexaaddons_media_failed', __( 'The picture could not be downloaded from the other site.', 'hexaaddons' ), array( 'status' => 502 ) );
