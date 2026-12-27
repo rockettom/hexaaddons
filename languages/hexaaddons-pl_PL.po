@@ -2295,3 +2295,214 @@ msgstr "Pliki"
 
 msgid "Look"
 msgstr "Wygląd"
+
+
+msgid "Check accessibility"
+msgstr "Sprawdź dostępność"
+
+msgid "here|click here|more|read more|see more|learn more|link"
+msgstr "tutaj|tu|kliknij tutaj|kliknij|więcej|czytaj więcej|zobacz więcej|dowiedz się więcej|link"
+
+msgid "Accessibility check"
+msgstr "Kontrola dostępności"
+
+msgid "Check again"
+msgstr "Sprawdź ponownie"
+
+msgid "To correct"
+msgstr "Do poprawy"
+
+msgid "To look at yourself"
+msgstr "Do obejrzenia"
+
+msgid "No common mistakes were found."
+msgstr "Nie znaleziono typowych błędów."
+
+msgid "There is nothing on the page yet."
+msgstr "Na stronie nic jeszcze nie ma."
+
+msgid "and %s more"
+msgstr "i jeszcze %s"
+
+msgid "Only the content of this page is checked here, at the chosen screen size. The menu and the footer are checked on the site. The check does not find every mistake and does not prove that the page meets the law."
+msgstr "Tutaj sprawdzana jest tylko treść tej strony, w wybranym rozmiarze ekranu. Menu i stopkę sprawdzisz na witrynie. Kontrola nie wykrywa wszystkich błędów i nie dowodzi, że strona spełnia wymagania prawa."
+
+msgid "The check does not find every mistake and does not prove that the site meets the law. Also go through the page with the Tab key and enlarge it to 200%."
+msgstr "Kontrola nie wykrywa wszystkich błędów i nie dowodzi, że witryna spełnia wymagania prawa. Przejdź też stronę klawiszem Tab i powiększ ją do 200%."
+
+msgid "Weak contrast of text and background: %1$s, at least %2$s is needed."
+msgstr "Słaby kontrast tekstu i tła: %1$s, potrzeba co najmniej %2$s."
+
+msgid "Text over a picture or gradient: check that it can be read everywhere."
+msgstr "Tekst na zdjęciu lub gradiencie: sprawdź, czy wszędzie da się go przeczytać."
+
+msgid "The picture has no description (alternative text)."
+msgstr "Obrazek nie ma opisu (tekstu alternatywnego)."
+
+msgid "The picture has an empty description. That is right only when it is a decoration."
+msgstr "Obrazek ma pusty opis. To dobrze tylko wtedy, gdy jest ozdobą."
+
+msgid "The description of the picture looks like the name of a file."
+msgstr "Opis obrazka wygląda jak nazwa pliku."
+
+msgid "Wrong order of headings: H%1$s is followed by H%2$s."
+msgstr "Zła kolejność nagłówków: po H%1$s jest H%2$s."
+
+msgid "The heading has no text."
+msgstr "Nagłówek nie ma tekstu."
+
+msgid "The page has no main heading (H1)."
+msgstr "Strona nie ma nagłówka głównego (H1)."
+
+msgid "The page has more than one main heading (H1)."
+msgstr "Strona ma więcej niż jeden nagłówek główny (H1)."
+
+msgid "The link has no name. A screen reader cannot say where it leads."
+msgstr "Link nie ma nazwy. Czytnik ekranu nie powie, dokąd prowadzi."
+
+msgid "The button has no name."
+msgstr "Przycisk nie ma nazwy."
+
+msgid "The text of the link does not say where it leads."
+msgstr "Tekst linku nie mówi, dokąd prowadzi."
+
+msgid "The form field has no label."
+msgstr "Pole formularza nie ma etykiety."
+
+msgid "The embedded content (frame) has no title."
+msgstr "Osadzona treść (ramka) nie ma tytułu."
+
+msgid "The film has sound but no captions."
+msgstr "Film ma dźwięk, ale nie ma napisów."
+
+msgid "The table has no header cells."
+msgstr "Tabela nie ma komórek nagłówkowych."
+
+msgid "The order of moving with the Tab key was changed by hand."
+msgstr "Ktoś ręcznie zmienił kolejność przechodzenia klawiszem Tab."
+
+msgid "The page does not say what language it is in."
+msgstr "Strona nie mówi, w jakim jest języku."
+
+msgid "The page does not let people enlarge it on a phone."
+msgstr "Strony nie da się powiększyć na telefonie."
+
+msgid "Shows what makes a page hard to use for people with disabilities: weak contrast, pictures without a description, wrong order of headings, links and fields without a name. Works in the HexaBuilder editor and on the site. It also prepares an accessibility statement to fill in."
+msgstr "Pokazuje, co utrudnia korzystanie ze strony osobom z niepełnosprawnościami: słaby kontrast, obrazki bez opisu, złą kolejność nagłówków, linki i pola bez nazwy. Działa w edytorze HexaBuilder i na witrynie. Przygotowuje też deklarację dostępności do uzupełnienia."
+
+msgid "In the HexaBuilder editor choose \"Check accessibility\" in the \"More\" menu. On the site use the same item in the bar at the top; it also checks the menu and the footer. The check finds common mistakes. It does not find all of them and is not a proof that the site meets the law or the WCAG standard."
+msgstr "W edytorze HexaBuilder wybierz „Sprawdź dostępność” w menu „Więcej”. Na witrynie użyj tej samej pozycji na pasku u góry; sprawdza ona także menu i stopkę. Kontrola znajduje typowe błędy. Nie znajduje wszystkich i nie jest dowodem, że witryna spełnia wymagania prawa lub standardu WCAG."
+
+msgid "Check on the site"
+msgstr "Kontrola na witrynie"
+
+msgid "Show \"Check accessibility\" in the bar at the top of the site, for people who can edit pages"
+msgstr "Pokazuj „Sprawdź dostępność” na pasku u góry witryny osobom, które mogą edytować strony"
+
+msgid "Accessibility statement"
+msgstr "Deklaracja dostępności"
+
+msgid "Fill in the fields, save, then use the button above to create the page as a draft. Read it, correct it and publish it yourself. Public institutions usually have to use the official form of their country instead."
+msgstr "Wypełnij pola, zapisz, a potem użyj przycisku powyżej, aby utworzyć stronę jako szkic. Przeczytaj ją, popraw i opublikuj samodzielnie. Instytucje publiczne zwykle muszą użyć urzędowego wzoru swojego kraju."
+
+msgid "Name of the company or institution"
+msgstr "Nazwa firmy lub instytucji"
+
+msgid "State of the site"
+msgstr "Stan witryny"
+
+msgid "Meets WCAG 2.2 at level AA"
+msgstr "Spełnia WCAG 2.2 na poziomie AA"
+
+msgid "Partly meets WCAG 2.2 at level AA"
+msgstr "Częściowo spełnia WCAG 2.2 na poziomie AA"
+
+msgid "Does not meet WCAG 2.2 at level AA"
+msgstr "Nie spełnia WCAG 2.2 na poziomie AA"
+
+msgid "Choose the first one only after a full examination of the site."
+msgstr "Pierwszą odpowiedź wybierz tylko po pełnym badaniu witryny."
+
+msgid "What is not accessible yet"
+msgstr "Co nie jest jeszcze dostępne"
+
+msgid "One item per line, for example: the films have no captions."
+msgstr "Jedna pozycja w wierszu, na przykład: filmy nie mają napisów."
+
+msgid "What helps on the site"
+msgstr "Ułatwienia na witrynie"
+
+msgid "One item per line, for example: the whole site can be used with the keyboard."
+msgstr "Jedna pozycja w wierszu, na przykład: całą witrynę można obsłużyć klawiaturą."
+
+msgid "How it was assessed"
+msgstr "Sposób oceny"
+
+msgid "Own assessment"
+msgstr "Własna ocena"
+
+msgid "Examination by another company"
+msgstr "Badanie wykonane przez inną firmę"
+
+msgid "E-mail for reports"
+msgstr "E-mail do zgłoszeń"
+
+msgid "Where a complaint can be made"
+msgstr "Gdzie można złożyć skargę"
+
+msgid "Name and address of the authority that supervises accessibility in your country. Check it on an official website."
+msgstr "Nazwa i adres urzędu, który nadzoruje dostępność w Twoim kraju. Sprawdź je na oficjalnej stronie."
+
+msgid "Create the accessibility statement (draft)"
+msgstr "Utwórz deklarację dostępności (szkic)"
+
+msgid "Edit the last one"
+msgstr "Edytuj ostatnią"
+
+msgid "name of the company"
+msgstr "nazwa firmy"
+
+msgid "The site meets the requirements of WCAG 2.2 at level AA."
+msgstr "Witryna spełnia wymagania WCAG 2.2 na poziomie AA."
+
+msgid "The site partly meets the requirements of WCAG 2.2 at level AA. The parts that do not are listed below."
+msgstr "Witryna częściowo spełnia wymagania WCAG 2.2 na poziomie AA. Części, które ich nie spełniają, są wymienione poniżej."
+
+msgid "The site does not meet the requirements of WCAG 2.2 at level AA yet."
+msgstr "Witryna nie spełnia jeszcze wymagań WCAG 2.2 na poziomie AA."
+
+msgid "%1$s wants everybody to be able to use the site %2$s, also people with disabilities."
+msgstr "%1$s chce, aby z witryny %2$s mogli korzystać wszyscy, także osoby z niepełnosprawnościami."
+
+msgid "list of the parts that are not accessible, the reason and what can be used instead"
+msgstr "lista części, które nie są dostępne, z przyczyną i tym, z czego można skorzystać zamiast nich"
+
+msgid "How this statement was made"
+msgstr "Jak powstała ta deklaracja"
+
+msgid "The statement is based on an examination made by another company."
+msgstr "Deklaracja opiera się na badaniu wykonanym przez inną firmę."
+
+msgid "The statement is based on our own assessment."
+msgstr "Deklaracja opiera się na naszej własnej ocenie."
+
+msgid "Date of the statement: %s."
+msgstr "Data deklaracji: %s."
+
+msgid "Report a problem"
+msgstr "Zgłoś problem"
+
+msgid "If something on the site is hard to use, write to us or call. Say which page it is about and what the problem is. If you need the information in another form, tell us which one."
+msgstr "Jeśli z czegoś na witrynie trudno skorzystać, napisz do nas lub zadzwoń. Podaj, której strony to dotyczy i na czym polega problem. Jeśli potrzebujesz informacji w innej formie, napisz, w jakiej."
+
+msgid "e-mail address"
+msgstr "adres e-mail"
+
+msgid "Complaints"
+msgstr "Skargi"
+
+msgid "If our answer does not solve the problem, you can turn to:"
+msgstr "Jeśli nasza odpowiedź nie rozwiąże problemu, możesz się zwrócić do:"
+
+msgid "name and address of the authority that supervises accessibility"
+msgstr "nazwa i adres urzędu, który nadzoruje dostępność"

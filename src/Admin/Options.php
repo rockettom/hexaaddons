@@ -248,8 +248,13 @@ final class Options {
 		echo $open ? '</tbody></table>' : '';
 	}
 
-	/** @param array<string,mixed> $field @param array<int,mixed> $rows */
-	private static function rows( string $key, array $field, array $rows ): void {
+	/**
+	 * A list of rows; also used outside of the settings, on the edit screens of modules.
+	 *
+	 * @param array<string,mixed> $field Field of the type "rows".
+	 * @param array<int,mixed>    $rows  Saved rows.
+	 */
+	public static function rows( string $key, array $field, array $rows ): void {
 		$print = static function ( string $i, array $row ) use ( $key, $field ): void {
 			echo '<div class="hxa-adm__row">';
 			foreach ( $field['cols'] as $k => $col ) {

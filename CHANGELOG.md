@@ -2,6 +2,10 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.10.0
+* New module "Accessibility check": shows weak contrast, pictures without a description, wrong order of headings, links and fields without a name, in the editor and on the site. It also prepares an accessibility statement to fill in. It finds common mistakes and is not a proof that a site meets the law.
+* The list of modules is ready for the new modules of HexaAddOns PRO 0.23.0.
+
 ## 0.9.0
 * New module "Order, files and comments": posts and pages in your own order by dragging, a new file under the address of the old one, comments switched off on the whole site.
 * New module "Product information required in the EU" for WooCommerce: producer, responsible person, warnings and documents (GPSR), the EU notice about the legal guarantee and the label of a producer's durability guarantee (GARAN), with a widget for product templates.
