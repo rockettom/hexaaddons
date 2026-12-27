@@ -2,6 +2,9 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.13.0
+* The list of modules is ready for the new modules of HexaAddOns PRO 0.26.0.
+
 ## 0.12.0
 * New module "Product labels" for WooCommerce: your own labels on product pictures ("New", "Last pieces", "Bestseller", the size of the reduction in per cent), shown by themselves when a product meets the condition.
 * The list of modules is ready for the new modules of HexaAddOns PRO 0.25.0.

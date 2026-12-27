@@ -105,6 +105,10 @@ final class Plugin {
 		'signup'     => 'site',
 		'donations'  => 'shop',
 		'locator'    => 'media',
+		'youtube'    => 'media',
+		'members'    => 'shop',
+		'quote'      => 'shop',
+		'jobs'       => 'site',
 	);
 
 	/**
