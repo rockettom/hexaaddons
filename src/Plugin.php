@@ -81,6 +81,7 @@ final class Plugin {
 		'newsletter' => 'forms',
 		'audio'      => 'media',
 		'pdf'        => 'media',
+		'flipbook'   => 'media',
 		'gallery'    => 'media',
 		'map'        => 'media',
 		'lottie'     => 'media',

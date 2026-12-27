@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.9.0
+Stable tag: 0.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,11 @@ HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Ev
 * For WooCommerce: producer, responsible person, product identifier, warnings and documents (GPSR) as a tab, below the "Add to cart" button or as a widget. Producers are typed in once and matched by the brand.
 * The official notice about the legal guarantee and the GARAN label of a producer's durability guarantee, in the product and at the checkout. You choose the official files; the module never changes them. It is a tool, not legal advice.
 
+= Accessibility check =
+
+* Shows in the HexaBuilder editor and on the site what makes a page hard to use for people with disabilities: weak contrast, pictures without a description, wrong order of headings, links and fields without a name.
+* Prepares an accessibility statement as a draft to fill in. The check finds common mistakes, not all of them, and is not a proof that a site meets the law or the WCAG standard.
+
 = Animated headline =
 
 * A headline with words that change - typed letter by letter, faded, slid or flipped - or with one marked word: underline, circle, highlighter and more. Still for visitors who prefer reduced motion.
@@ -139,6 +144,10 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.10.0 =
+* New module "Accessibility check": shows weak contrast, pictures without a description, wrong order of headings, links and fields without a name, in the editor and on the site. It also prepares an accessibility statement to fill in. It finds common mistakes and is not a proof that a site meets the law.
+* The list of modules is ready for the new modules of HexaAddOns PRO 0.23.0.
 
 = 0.9.0 =
 * New module "Order, files and comments": posts and pages in your own order by dragging, a new file under the address of the old one, comments switched off on the whole site.

@@ -31,4 +31,5 @@ Cookie `hxa_consent=1.<wersja>.<preferencje><statystyka><marketing>.<czas>`, `wi
 - `wp eval-file tests/modules_test.php` – test pozostałych modułów Free.
 - `wp eval-file tests/media_test.php` – test modułów Free z wersji 0.4.0.
 - `wp eval-file tests/p6free_test.php` – kolejność wpisów, podmiana pliku, wyłączone komentarze i informacje o produkcie wymagane w UE (te ostatnie wymagają WooCommerce).
+- `wp eval-file tests/p7free_test.php` – kontrola dostępności i deklaracja.
 - `wp eval-file tests/tools_test.php` – test modułów Free z wersji 0.7.0 i 0.8.0 (część Omnibus wymaga WooCommerce).
