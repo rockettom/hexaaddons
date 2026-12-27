@@ -2506,3 +2506,274 @@ msgstr "Jeśli nasza odpowiedź nie rozwiąże problemu, możesz się zwrócić 
 
 msgid "name and address of the authority that supervises accessibility"
 msgstr "nazwa i adres urzędu, który nadzoruje dostępność"
+
+
+msgid "This page does not exist. If you work on this site, log in at the address you were given."
+msgstr "Tej strony nie ma. Jeśli pracujesz w tej witrynie, zaloguj się pod adresem, który masz podany."
+
+msgid "Page not found"
+msgstr "Nie znaleziono strony"
+
+msgid "Go to the home page"
+msgstr "Przejdź na stronę główną"
+
+msgid "The own login address does not work in a network of sites."
+msgstr "Własny adres logowania nie działa w sieci witryn."
+
+msgid "This login address is too easy to guess or is used by WordPress. Choose another one."
+msgstr "Ten adres logowania jest zbyt łatwy do odgadnięcia albo używa go WordPress. Wybierz inny."
+
+msgid "A page with this address already exists. Choose another login address."
+msgstr "Strona o tym adresie już istnieje. Wybierz inny adres logowania."
+
+msgid "Use letters, digits and dashes in the login address."
+msgstr "W adresie logowania użyj liter, cyfr i myślników."
+
+msgid "New login address - %s"
+msgstr "Nowy adres logowania - %s"
+
+msgid "From now on you log in to your site here:"
+msgstr "Od teraz logujesz się do swojej witryny tutaj:"
+
+msgid "If this address ever stops working, add this line to wp-config.php and use wp-login.php again:"
+msgstr "Jeśli ten adres kiedyś przestanie działać, dodaj tę linijkę do wp-config.php i znów używaj wp-login.php:"
+
+msgid "Too many attempts to log in. Please try again later or set a new password."
+msgstr "Za dużo prób logowania. Spróbuj później albo ustaw nowe hasło."
+
+msgid "The user name, e-mail address or password is wrong."
+msgstr "Nazwa użytkownika, adres e-mail lub hasło są błędne."
+
+msgid "Lost your password?"
+msgstr "Nie pamiętasz hasła?"
+
+msgid "This account needs a code from an app. Log in on the login screen of WordPress; programs can use an application password."
+msgstr "To konto wymaga kodu z aplikacji. Zaloguj się na ekranie logowania WordPressa; programy mogą używać hasła aplikacji."
+
+msgid "Too many wrong codes. Please wait 15 minutes."
+msgstr "Za dużo błędnych kodów. Poczekaj 15 minut."
+
+msgid "This code is wrong or has already been used. Wait for the next one and check the clock of the phone."
+msgstr "Ten kod jest błędny albo był już użyty. Poczekaj na następny i sprawdź zegar w telefonie."
+
+msgid "Code from the app"
+msgstr "Kod z aplikacji"
+
+msgid "Code from the app on your phone"
+msgstr "Kod z aplikacji w telefonie"
+
+msgid "No phone at hand? Type one of your recovery codes."
+msgstr "Nie masz telefonu pod ręką? Wpisz jeden z kodów zapasowych."
+
+msgid "You have logged in."
+msgstr "Zalogowano."
+
+msgid "Two-step login"
+msgstr "Logowanie dwuetapowe"
+
+msgid "Your account is protected with a code from an app."
+msgstr "Twoje konto jest chronione kodem z aplikacji."
+
+msgid "Unused recovery codes: %d"
+msgstr "Niewykorzystane kody zapasowe: %d"
+
+msgid "Leave as it is"
+msgstr "Zostaw bez zmian"
+
+msgid "Make new recovery codes"
+msgstr "Zrób nowe kody zapasowe"
+
+msgid "Switch the codes off"
+msgstr "Wyłącz kody"
+
+msgid "Current code"
+msgstr "Aktualny kod"
+
+msgid "Needed for both changes. Then save the profile."
+msgstr "Potrzebny przy obu zmianach. Potem zapisz profil."
+
+msgid "After the password you will also type a code from an app on your phone. A stolen password is then not enough to get in."
+msgstr "Po haśle podasz jeszcze kod z aplikacji w telefonie. Samo skradzione hasło nie wystarczy wtedy, żeby wejść."
+
+msgid "Set it up"
+msgstr "Ustaw"
+
+msgid "Install an app such as Google Authenticator, Microsoft Authenticator or 1Password."
+msgstr "Zainstaluj aplikację, na przykład Google Authenticator, Microsoft Authenticator lub 1Password."
+
+msgid "Scan this picture in the app, or type the key by hand."
+msgstr "Zeskanuj ten obrazek w aplikacji albo wpisz klucz ręcznie."
+
+msgid "Type the six digits the app shows and save the profile."
+msgstr "Wpisz sześć cyfr z aplikacji i zapisz profil."
+
+msgid "QR code for the app"
+msgstr "Kod QR do aplikacji"
+
+msgid "Key:"
+msgstr "Klucz:"
+
+msgid "Open in the app on this device"
+msgstr "Otwórz w aplikacji na tym urządzeniu"
+
+msgid "Leave empty when you do not want to change anything."
+msgstr "Zostaw puste, jeśli nie chcesz nic zmieniać."
+
+msgid "The code from the app is wrong. Check the clock of the phone and type the code shown now."
+msgstr "Kod z aplikacji jest błędny. Sprawdź zegar w telefonie i wpisz kod, który widać teraz."
+
+msgid "Two-step login was switched on for your account."
+msgstr "Na Twoim koncie włączono logowanie dwuetapowe."
+
+msgid "Two-step login was switched off for your account."
+msgstr "Na Twoim koncie wyłączono logowanie dwuetapowe."
+
+msgid "Change of your login - %s"
+msgstr "Zmiana logowania - %s"
+
+msgid "If it was not you, change your password and tell the administrator of the site."
+msgstr "Jeśli to nie Ty, zmień hasło i zawiadom administratora witryny."
+
+msgid "This person does not use codes from an app. Everybody sets them up in their own profile."
+msgstr "Ta osoba nie używa kodów z aplikacji. Każdy ustawia je w swoim profilu."
+
+msgid "This account is protected with a code from an app."
+msgstr "To konto jest chronione kodem z aplikacji."
+
+msgid "Switch the codes off (the phone and the recovery codes are lost)"
+msgstr "Wyłącz kody (telefon i kody zapasowe zginęły)"
+
+msgid "Your recovery codes. Write them down now, they will not be shown again."
+msgstr "Twoje kody zapasowe. Zapisz je teraz, nie pokażemy ich ponownie."
+
+msgid "Each works once, when you do not have the phone."
+msgstr "Każdy działa raz, gdy nie masz telefonu."
+
+msgid "Your account needs a code from an app. Set it up below to use the dashboard."
+msgstr "Twoje konto wymaga kodu z aplikacji. Ustaw go poniżej, żeby korzystać z kokpitu."
+
+msgid "Login protection"
+msgstr "Ochrona logowania"
+
+msgid "Stops guessing of passwords, hides the login screen under your own address and adds a second step: a code from an app on the phone."
+msgstr "Zatrzymuje zgadywanie haseł, chowa ekran logowania pod własnym adresem i dodaje drugi krok: kod z aplikacji w telefonie."
+
+msgid "Nothing is protected until these settings are saved for the first time. If you ever lock yourself out, add this line to wp-config.php and log in at the usual address: define( 'HEXA_ADDONS_LOGIN_OFF', true );"
+msgstr "Ochrona zaczyna działać dopiero po pierwszym zapisaniu tych ustawień. Jeśli kiedyś nie możesz wejść do witryny, dodaj tę linijkę do wp-config.php i zaloguj się pod zwykłym adresem: define( 'HEXA_ADDONS_LOGIN_OFF', true );"
+
+msgid "Limit of attempts"
+msgstr "Limit prób"
+
+msgid "Counts wrong passwords from one internet address, also in the login form of WooCommerce and other plugins. After four blocks in a day the next one lasts 24 hours."
+msgstr "Liczy błędne hasła z jednego adresu internetowego, także w formularzu logowania WooCommerce i innych wtyczek. Po czterech blokadach w ciągu dnia następna trwa 24 godziny."
+
+msgid "Limit"
+msgstr "Limit"
+
+msgid "Block an address after too many wrong passwords"
+msgstr "Blokuj adres po zbyt wielu błędnych hasłach"
+
+msgid "Wrong passwords allowed"
+msgstr "Dozwolona liczba błędnych haseł"
+
+msgid "Block for (minutes)"
+msgstr "Blokada na (minuty)"
+
+msgid "Addresses never blocked"
+msgstr "Adresy nigdy nieblokowane"
+
+msgid "IP addresses, one per line, e.g. of your office."
+msgstr "Adresy IP, po jednym w wierszu, na przykład Twojego biura."
+
+msgid "Own login address"
+msgstr "Własny adres logowania"
+
+msgid "The usual wp-login.php and wp-admin stop answering people who are not logged in. This cuts down automatic attempts; it does not replace a good password. The address stays visible in e-mails about a new password."
+msgstr "Zwykłe wp-login.php i wp-admin przestają odpowiadać osobom niezalogowanym. To ogranicza automatyczne próby, ale nie zastępuje dobrego hasła. Adres nadal widać w e-mailach o nowym haśle."
+
+msgid "Login address"
+msgstr "Adres logowania"
+
+msgid "e.g. my-entrance"
+msgstr "np. moje-wejscie"
+
+msgid "The part after the address of the site. Empty: the usual wp-login.php. The new address is also sent to you by e-mail."
+msgstr "Część po adresie witryny. Puste: zwykłe wp-login.php. Nowy adres wyślemy Ci też e-mailem."
+
+msgid "Code from an app"
+msgstr "Kod z aplikacji"
+
+msgid "Every person sets it up in Users > Profile, with Google Authenticator, Microsoft Authenticator, 1Password or another app that shows such codes."
+msgstr "Każdy ustawia go w Użytkownicy > Profil, w aplikacji Google Authenticator, Microsoft Authenticator, 1Password lub innej, która pokazuje takie kody."
+
+msgid "Let people protect their accounts with a code"
+msgstr "Pozwól chronić konta kodem"
+
+msgid "Required for"
+msgstr "Wymagane dla"
+
+msgid "nobody, everyone decides"
+msgstr "nikogo, każdy decyduje sam"
+
+msgid "administrators"
+msgstr "administratorów"
+
+msgid "administrators, editors and shop managers"
+msgstr "administratorów, redaktorów i kierowników sklepu"
+
+msgid "After logging in they see only their profile until they set it up."
+msgstr "Po zalogowaniu widzą tylko swój profil, dopóki tego nie ustawią."
+
+msgid "Other"
+msgstr "Inne"
+
+msgid "Do not say whether the user name or the password was wrong"
+msgstr "Nie mów, czy błędna była nazwa użytkownika, czy hasło"
+
+msgid "Switch off logging in through XML-RPC, an old way used by few programs (Jetpack and the WordPress phone app may need it)"
+msgstr "Wyłącz logowanie przez XML-RPC, stary sposób używany przez nieliczne programy (może go potrzebować Jetpack i aplikacja WordPress w telefonie)"
+
+msgid "The protection is off, because HEXA_ADDONS_LOGIN_OFF is set in wp-config.php. Remove that line to switch it on again."
+msgstr "Ochrona jest wyłączona, bo w wp-config.php ustawiono HEXA_ADDONS_LOGIN_OFF. Usuń tę linijkę, żeby ją włączyć."
+
+msgid "The protection is not working yet. Check the settings and save them to switch it on."
+msgstr "Ochrona jeszcze nie działa. Sprawdź ustawienia i zapisz je, żeby ją włączyć."
+
+msgid "You log in here (save this address):"
+msgstr "Adres logowania (zapisz go):"
+
+msgid "This site is behind Cloudflare, so all visitors look like one address and one stranger could block everybody. Choose Cloudflare in Forms > Settings > Visitors reach the site."
+msgstr "Witryna działa za Cloudflare, więc wszyscy odwiedzający wyglądają jak jeden adres i jedna obca osoba mogłaby zablokować wszystkich. Wybierz Cloudflare w Formularze > Ustawienia > Odwiedzający trafiają na witrynę."
+
+msgid "Your own account does not use codes from an app yet."
+msgstr "Twoje konto nie używa jeszcze kodów z aplikacji."
+
+msgid "Set it up in your profile"
+msgstr "Ustaw to w swoim profilu"
+
+msgid "Blocked addresses"
+msgstr "Zablokowane adresy"
+
+msgid "Nobody was blocked in the last 30 days."
+msgstr "W ostatnich 30 dniach nikt nie został zablokowany."
+
+msgid "User name tried"
+msgstr "Użyta nazwa"
+
+msgid "Blocked until %s"
+msgstr "Blokada do %s"
+
+msgid "Finished"
+msgstr "Zakończona"
+
+msgid "Unblock"
+msgstr "Odblokuj"
+
+msgid "To stop guessing of passwords we count failed attempts to log in. When there are too many, we save the IP address and the user name that was tried for 30 days."
+msgstr "Żeby zatrzymać zgadywanie haseł, liczymy nieudane próby logowania. Gdy jest ich za dużo, zapisujemy na 30 dni adres IP i nazwę użytkownika, której użyto."
+
+msgid "Log in"
+msgstr "Zaloguj się"
+
+msgid "Address"
+msgstr "Adres"

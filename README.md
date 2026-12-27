@@ -31,5 +31,6 @@ Cookie `hxa_consent=1.<version>.<preferences><statistics><marketing>.<time>`, `w
 - `wp eval-file tests/modules_test.php` – test of the other Free modules.
 - `wp eval-file tests/media_test.php` – test of the Free modules added in 0.4.0.
 - `wp eval-file tests/p6free_test.php` – post order, file replacement, disabled comments and the product information required in the EU (the last one needs WooCommerce).
+- `wp eval-file tests/p8free_test.php` – login protection (the site has to answer over HTTP).
 - `wp eval-file tests/p7free_test.php` – accessibility check and statement.
 - `wp eval-file tests/tools_test.php` – test of the Free modules added in 0.7.0 and 0.8.0 (the Omnibus part needs WooCommerce).

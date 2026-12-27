@@ -33,6 +33,7 @@ final class Modules {
 		'tidy'        => Modules\Tidy\Module::class,
 		'euinfo'      => Modules\Euinfo\Module::class,
 		'access'      => Modules\Access\Module::class,
+		'login'       => Modules\Login\Module::class,
 		'formspro'    => 'HexaAddOns\\Pro\\Formspro\\Module',
 		'formlinks'   => 'HexaAddOns\\Pro\\Formlinks\\Module',
 		'newsletter'  => 'HexaAddOns\\Pro\\Newsletter\\Module',
@@ -77,6 +78,10 @@ final class Modules {
 		'extras'      => 'HexaAddOns\\Pro\\Extras\\Module',
 		'feeds'       => 'HexaAddOns\\Pro\\Feeds\\Module',
 		'agent'       => 'HexaAddOns\\Pro\\Agent\\Module',
+		'discounts'   => 'HexaAddOns\\Pro\\Discounts\\Module',
+		'bundles'     => 'HexaAddOns\\Pro\\Bundles\\Module',
+		'signup'      => 'HexaAddOns\\Pro\\Signup\\Module',
+		'orderpdf'    => 'HexaAddOns\\Pro\\Orderpdf\\Module',
 	);
 
 	/**
@@ -139,7 +144,7 @@ final class Modules {
 		}
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- once, on activation.
 		$used = $wpdb->get_var( $wpdb->prepare( "SELECT option_id FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 1", $wpdb->esc_like( 'hexa_addons_' ) . '%' ) )
-			?? $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'hexa_site_part', 'hexa_shop_template', 'hexa_site_template', 'hexa_card', 'hexa_form_entry', 'hexa_event', 'hexa_payment', 'hexa_popup', 'hexa_withdrawal', 'hexa_booking', 'hexa_service', 'hexa_staff', 'hexa_type', 'hexa_cart', 'hexa_backstock', 'hexa_opinion', 'hexa_extras' ) LIMIT 1" )
+			?? $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'hexa_site_part', 'hexa_shop_template', 'hexa_site_template', 'hexa_card', 'hexa_form_entry', 'hexa_event', 'hexa_payment', 'hexa_popup', 'hexa_withdrawal', 'hexa_booking', 'hexa_service', 'hexa_staff', 'hexa_type', 'hexa_cart', 'hexa_backstock', 'hexa_opinion', 'hexa_extras', 'hexa_discount', 'hexa_bundle', 'hexa_signup' ) LIMIT 1" )
 			?? $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key LIKE %s AND meta_value LIKE %s LIMIT 1", $wpdb->esc_like( '_hexa_' ) . '%', '%' . $wpdb->esc_like( 'hxa' ) . '%' ) );
 		// phpcs:enable
 		return null === $used;

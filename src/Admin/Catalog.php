@@ -15,10 +15,10 @@ final class Catalog {
 	private const GROUPS = array(
 		'forms'   => array( 'forms', 'formspro', 'formlinks', 'newsletter', 'chat', 'payments', 'booking', 'calculator' ),
 		'look'    => array( 'headline', 'marquee', 'backgrounds', 'flip', 'lottie', 'darkmode', 'carousel', 'motion' ),
-		'content' => array( 'gallery', 'map', 'reviews', 'pricelist', 'pdf', 'flipbook', 'audio', 'events', 'instagram', 'tables', 'svg', 'opinions' ),
+		'content' => array( 'gallery', 'map', 'reviews', 'pricelist', 'pdf', 'flipbook', 'audio', 'events', 'signup', 'instagram', 'tables', 'svg', 'opinions' ),
 		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'types', 'popups', 'account', 'protect', 'transfer', 'duplicate', 'tidy', 'brand', 'ai', 'agent' ),
-		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'omnibus', 'withdrawal', 'orderfields', 'extras', 'carts', 'backstock', 'feeds', 'euinfo' ),
-		'tools'   => array( 'access', 'cookies', 'blocker', 'code', 'smtp', 'maintenance', 'notice', 'scroll', 'share' ),
+		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'omnibus', 'discounts', 'bundles', 'withdrawal', 'orderfields', 'orderpdf', 'extras', 'carts', 'backstock', 'feeds', 'euinfo' ),
+		'tools'   => array( 'access', 'login', 'cookies', 'blocker', 'code', 'smtp', 'maintenance', 'notice', 'scroll', 'share' ),
 	);
 
 	private const MODULE_ICONS = array(
@@ -87,6 +87,11 @@ final class Catalog {
 		'extras'      => 'list-plus',
 		'feeds'       => 'rss',
 		'agent'       => 'bot',
+		'login'       => 'key-round',
+		'discounts'   => 'percent',
+		'bundles'     => 'package-plus',
+		'signup'      => 'ticket',
+		'orderpdf'    => 'printer',
 	);
 
 	private const WIDGET_ICONS = array(
@@ -146,6 +151,8 @@ final class Catalog {
 		'hxa/opinions'           => 'star',
 		'hxa/opinion-form'       => 'message-square-plus',
 		'hxa/flipbook'           => 'book-open',
+		'hxa/bundle'             => 'package-plus',
+		'hxa/event-signup'       => 'ticket-check',
 	);
 	/* end of icons */
 

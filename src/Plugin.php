@@ -101,6 +101,8 @@ final class Plugin {
 		'instagram'  => 'media',
 		'euinfo'     => 'shop',
 		'backstock'  => 'shop',
+		'bundles'    => 'shop',
+		'signup'     => 'site',
 	);
 
 	/**
