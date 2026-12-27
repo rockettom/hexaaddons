@@ -103,7 +103,7 @@ foreach ( array( '', '/%postname%/' ) as $links ) {
 	$r    = $ask( $door );
 	$ok( 'address, ' . ( $links ? 'names' : 'numbers' ) . ': the login screen is there', 200 === $r['code'] && str_contains( $r['html'], 'id="loginform"' ) && str_contains( $r['html'], 'action="' . esc_url( $door ) . '"' ) && ! str_contains( $r['html'], 'wp-login.php' ) );
 	$closed = true;
-	foreach ( array( '/wp-login.php', '/wp-login.php?action=lostpassword', '/wp-admin/', '/wp-admin/index.php', '/wp-admin/options.php', '/wp-register.php', '/wp-signup.php' ) as $path ) {
+	foreach ( array( '/wp-login.php', '/wp-login.php?action=lostpassword', '/wp-admin/', '/wp-admin/index.php', '/wp-admin/options.php', '/wp-register.php', '/wp-register.php/', '/x/wp-register.php/', '/wp%2Dregister.php/', '/wp-signup.php' ) as $path ) {
 		$r      = $ask( $path );
 		$closed = $closed && in_array( $r['code'], array( 404 ), true ) && ! str_contains( $r['html'] . $r['to'], 'my-entrance' );
 	}

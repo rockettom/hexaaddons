@@ -31,7 +31,7 @@ final class Address {
 		add_action( 'init', array( self::class, 'guard' ), 1 );
 		add_filter( 'site_url', array( self::class, 'link' ), 99, 3 );
 		add_filter( 'network_site_url', array( self::class, 'link' ), 99, 3 );
-		add_filter( 'wp_redirect', array( self::class, 'redirect' ), 99 );
+		add_filter( 'wp_redirect', array( self::class, 'redirect' ), 99, 2 );
 		add_filter( 'retrieve_password_message', array( self::class, 'plain' ), 5 );
 	}
 
@@ -45,9 +45,14 @@ final class Address {
 		return '' === get_option( 'permalink_structure' ) ? home_url( '/?' . self::slug() ) : home_url( user_trailingslashit( '/' . self::slug() ) );
 	}
 
+	/** Path of the request without slashes at the ends. */
+	private static function path(): string {
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		return trim( rawurldecode( (string) wp_parse_url( 'http://x' . $uri, PHP_URL_PATH ) ), '/' );
+	}
+
 	private static function asked(): bool {
-		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-		$path = trim( rawurldecode( (string) wp_parse_url( 'http://x' . $uri, PHP_URL_PATH ) ), '/' );
+		$path = self::path();
 		$home = trim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
 		$path = '' !== $home && str_starts_with( $path . '/', $home . '/' ) ? ltrim( substr( $path, strlen( $home ) ), '/' ) : $path;
 		if ( '' === get_option( 'permalink_structure' ) ) {
@@ -67,9 +72,13 @@ final class Address {
 		return $new . ( '' !== $query ? ( str_contains( $new, '?' ) ? '&' : '?' ) . $query : '' );
 	}
 
-	/** WordPress sometimes writes "wp-login.php?checkemail=confirm" itself. @param mixed $url */
-	public static function redirect( $url ): string {
+	/** WordPress sometimes writes "wp-login.php?checkemail=confirm" itself. @param mixed $url @param mixed $status */
+	public static function redirect( $url, $status = 302 ): string {
 		$url = (string) $url;
+		// redirect_canonical() takes old addresses such as /wp-register.php to the login screen, which would show where it is.
+		if ( 301 === (int) $status && ! self::$here && ! is_user_logged_in() && doing_action( 'template_redirect' ) && str_starts_with( $url, self::url() ) ) {
+			self::missing();
+		}
 		if ( 1 === preg_match( '~^/?(wp-login\.php.*)$~', $url, $m ) ) {
 			return self::link( $url, $m[1] );
 		}
@@ -86,11 +95,16 @@ final class Address {
 		if ( self::$here || is_user_logged_in() || wp_doing_ajax() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 			return;
 		}
-		$file   = (string) ( $GLOBALS['pagenow'] ?? '' );
+		// This file is no longer in WordPress, so most servers give the request to index.php.
+		$file   = 'wp-register.php' === basename( self::path() ) ? 'wp-register.php' : (string) ( $GLOBALS['pagenow'] ?? '' );
 		$action = isset( $_REQUEST['action'] ) && is_string( $_REQUEST['action'] ) ? sanitize_key( $_REQUEST['action'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which page is asked for.
 		if ( 'wp-login.php' === $file ? in_array( $action, self::PUBLIC, true ) : ( ! in_array( $file, array( 'wp-register.php', 'wp-signup.php', 'wp-activate.php' ), true ) && ( ! is_admin() || 'admin-post.php' === $file ) ) ) {
 			return;
 		}
+		self::missing();
+	}
+
+	private static function missing(): never {
 		nocache_headers();
 		wp_die( esc_html__( 'This page does not exist. If you work on this site, log in at the address you were given.', 'hexaaddons' ), esc_html__( 'Page not found', 'hexaaddons' ), array( 'response' => 404, 'link_url' => esc_url( home_url( '/' ) ), 'link_text' => esc_html__( 'Go to the home page', 'hexaaddons' ) ) );
 	}
