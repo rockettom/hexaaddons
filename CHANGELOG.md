@@ -2,6 +2,10 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.12.0
+* New module "Product labels" for WooCommerce: your own labels on product pictures ("New", "Last pieces", "Bestseller", the size of the reduction in per cent), shown by themselves when a product meets the condition.
+* The list of modules is ready for the new modules of HexaAddOns PRO 0.25.0.
+
 ## 0.11.0
 * New module "Login protection": a limit of wrong passwords, your own login address instead of wp-login.php and a second step with a code from an app on the phone. It does nothing until its settings are saved for the first time.
 * The list of modules is ready for the new modules of HexaAddOns PRO 0.24.0.

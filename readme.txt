@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.11.0
+Stable tag: 0.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,12 @@ HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Ev
 * Shows in the HexaBuilder editor and on the site what makes a page hard to use for people with disabilities: weak contrast, pictures without a description, wrong order of headings, links and fields without a name.
 * Prepares an accessibility statement as a draft to fill in. The check finds common mistakes, not all of them, and is not a proof that a site meets the law or the WCAG standard.
 
+= Product labels =
+
+* For WooCommerce: labels on product pictures, such as "New", "-20%", "Last pieces" or "Bestseller", with your own text and colour.
+* Conditions: added lately, on sale, few pieces left, sold well, featured, from a category or with a tag, on backorder. One product can also have a label of its own.
+* When the lowest price of the last 30 days is shown, the reduction is counted from that price.
+
 = Login protection =
 
 * Blocks an internet address after too many wrong passwords, also in the login form of WooCommerce and other plugins.
@@ -151,6 +157,10 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.12.0 =
+* New module "Product labels" for WooCommerce: your own labels on product pictures ("New", "Last pieces", "Bestseller", the size of the reduction in per cent), shown by themselves when a product meets the condition.
+* The list of modules is ready for the new modules of HexaAddOns PRO 0.25.0.
 
 = 0.11.0 =
 * New module "Login protection": a limit of wrong passwords, your own login address instead of wp-login.php and a second step with a code from an app on the phone. It does nothing until its settings are saved for the first time.
