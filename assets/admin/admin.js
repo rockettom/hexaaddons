@@ -16,6 +16,30 @@
 		}
 	} );
 
+	// Settings of a module: a picture from the media library.
+	document.addEventListener( 'click', function ( e ) {
+		var box = e.target.closest( '[data-hxa-image]' );
+		if ( ! box || ! e.target.closest( '[data-choose],[data-remove]' ) ) return;
+		var set = function ( id, src ) {
+			box.querySelector( 'input' ).value = id;
+			box.querySelector( 'img' ).src = src;
+			box.querySelector( 'img' ).style.display = src ? 'block' : 'none';
+			box.querySelector( '[data-remove]' ).hidden = ! id;
+		};
+		if ( e.target.closest( '[data-remove]' ) ) {
+			set( '', '' );
+			box.querySelector( '[data-choose]' ).focus();
+			return;
+		}
+		if ( ! window.wp || ! window.wp.media ) return;
+		var frame = window.wp.media( { title: box.dataset.title, library: { type: 'image' }, multiple: false } );
+		frame.on( 'select', function () {
+			var a = frame.state().get( 'selection' ).first().toJSON();
+			set( a.id, ( a.sizes && a.sizes.medium || a ).url );
+		} );
+		frame.open();
+	} );
+
 	var bar = document.querySelector( '.hxa-adm__bar' );
 	if ( ! bar ) return;
 	var all = function ( sel, root ) {

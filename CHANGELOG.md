@@ -2,6 +2,10 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.9.0
+* New module "Order, files and comments": posts and pages in your own order by dragging, a new file under the address of the old one, comments switched off on the whole site.
+* New module "Product information required in the EU" for WooCommerce: producer, responsible person, warnings and documents (GPSR), the EU notice about the legal guarantee and the label of a producer's durability guarantee (GARAN), with a widget for product templates.
+
 ## 0.8.2
 * Fix: addresses given to the importer are checked again after every redirect, and addresses inside a private network or a hosting provider's own services are refused.
 * Fix: the limits of forms count every attempt, also when many arrive at the same moment, and treat one IPv6 connection as one visitor.

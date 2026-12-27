@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.8.2
+Stable tag: 0.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,6 +64,17 @@ HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Ev
 = Safe SVG files =
 
 * Logos and icons as SVG in the media library. Scripts, links to other sites and other unsafe parts are removed before the file is saved.
+
+= Order, files and comments =
+
+* Posts, pages and other types in your own order: drag the rows of the list or use the arrow keys. The blog, categories and archives follow it.
+* "Replace the file" in the media library: a new picture or document gets the address of the old one, so pages do not have to be changed.
+* One switch turns comments off on the whole site and hides the old ones. Product reviews in WooCommerce keep working.
+
+= Product information required in the EU =
+
+* For WooCommerce: producer, responsible person, product identifier, warnings and documents (GPSR) as a tab, below the "Add to cart" button or as a widget. Producers are typed in once and matched by the brand.
+* The official notice about the legal guarantee and the GARAN label of a producer's durability guarantee, in the product and at the checkout. You choose the official files; the module never changes them. It is a tool, not legal advice.
 
 = Animated headline =
 
@@ -128,6 +139,10 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.9.0 =
+* New module "Order, files and comments": posts and pages in your own order by dragging, a new file under the address of the old one, comments switched off on the whole site.
+* New module "Product information required in the EU" for WooCommerce: producer, responsible person, warnings and documents (GPSR), the EU notice about the legal guarantee and the label of a producer's durability guarantee (GARAN), with a widget for product templates.
 
 = 0.8.2 =
 * Fix: addresses given to the importer are checked again after every redirect, and addresses inside a private network or a hosting provider's own services are refused.

@@ -1,0 +1,17 @@
+/* HexaAddOns: product information required in the EU. */
+.hxa-eu { display: grid; gap: 14px; justify-items: start; }
+.hxa-eu--product, .hxa-eu--checkout { clear: both; margin: 18px 0; }
+.hxa-eu__list { display: grid; grid-template-columns: minmax( 120px, 220px ) 1fr; gap: 10px 20px; width: 100%; margin: 0; }
+.hxa-eu .hxa-eu__list :is( dt, dd ) { float: none; width: auto; margin: 0; padding: 0; overflow-wrap: anywhere; }
+.hxa-eu .hxa-eu__list dt { font-weight: 600; }
+.hxa-eu__more { width: 100%; }
+.hxa-eu__more summary { padding: 8px 0; font-weight: 600; cursor: pointer; }
+.hxa-eu__more[open] summary { margin-bottom: 8px; }
+.hxa-eu :is( summary, a ):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.hxa-eu :is( .hxa-eu__notice, .hxa-eu__label ) { display: block; max-width: 100%; box-shadow: none; }
+.hxa-eu .hxa-eu__notice { width: 420px; }
+.hxa-eu .hxa-eu__label { width: 200px; }
+.hxa-eu :is( .hxa-eu__notice, .hxa-eu__label ) img { display: block; float: none; width: 100%; max-width: none; height: auto; margin: 0; border-radius: 0; }
+.hxa-eu__labels { display: flex; flex-wrap: wrap; gap: 16px; }
+.hxa-eu__item { display: grid; gap: 6px; align-content: start; width: 200px; max-width: 100%; font-size: 14px; }
+@media ( max-width: 600px ) { .hxa-eu__list { grid-template-columns: 1fr; gap: 2px; } .hxa-eu .hxa-eu__list dd { margin-bottom: 12px; } }

@@ -30,6 +30,8 @@ final class Modules {
 		'smtp'        => Modules\Smtp\Module::class,
 		'omnibus'     => Modules\Omnibus\Module::class,
 		'svg'         => Modules\Svg\Module::class,
+		'tidy'        => Modules\Tidy\Module::class,
+		'euinfo'      => Modules\Euinfo\Module::class,
 		'formspro'    => 'HexaAddOns\\Pro\\Formspro\\Module',
 		'formlinks'   => 'HexaAddOns\\Pro\\Formlinks\\Module',
 		'newsletter'  => 'HexaAddOns\\Pro\\Newsletter\\Module',
@@ -67,6 +69,9 @@ final class Modules {
 		'tables'      => 'HexaAddOns\\Pro\\Tables\\Module',
 		'calculator'  => 'HexaAddOns\\Pro\\Calculator\\Module',
 		'ai'          => 'HexaAddOns\\Pro\\Ai\\Module',
+		'brand'       => 'HexaAddOns\\Pro\\Brand\\Module',
+		'backstock'   => 'HexaAddOns\\Pro\\Backstock\\Module',
+		'opinions'    => 'HexaAddOns\\Pro\\Opinions\\Module',
 	);
 
 	/**
@@ -129,7 +134,7 @@ final class Modules {
 		}
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- once, on activation.
 		$used = $wpdb->get_var( $wpdb->prepare( "SELECT option_id FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 1", $wpdb->esc_like( 'hexa_addons_' ) . '%' ) )
-			?? $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'hexa_site_part', 'hexa_shop_template', 'hexa_site_template', 'hexa_card', 'hexa_form_entry', 'hexa_event', 'hexa_payment', 'hexa_popup', 'hexa_withdrawal', 'hexa_booking', 'hexa_service', 'hexa_staff', 'hexa_type', 'hexa_cart' ) LIMIT 1" )
+			?? $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'hexa_site_part', 'hexa_shop_template', 'hexa_site_template', 'hexa_card', 'hexa_form_entry', 'hexa_event', 'hexa_payment', 'hexa_popup', 'hexa_withdrawal', 'hexa_booking', 'hexa_service', 'hexa_staff', 'hexa_type', 'hexa_cart', 'hexa_backstock', 'hexa_opinion' ) LIMIT 1" )
 			?? $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key LIKE %s AND meta_value LIKE %s LIMIT 1", $wpdb->esc_like( '_hexa_' ) . '%', '%' . $wpdb->esc_like( 'hxa' ) . '%' ) );
 		// phpcs:enable
 		return null === $used;
