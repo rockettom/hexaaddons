@@ -13,11 +13,11 @@ final class Catalog {
 
 	/** Groups of the Modules screen; a module that is not listed goes to the last one. */
 	private const GROUPS = array(
-		'forms'   => array( 'forms', 'formspro', 'formlinks', 'newsletter', 'chat', 'payments', 'booking', 'calculator' ),
+		'forms'   => array( 'forms', 'formspro', 'formlinks', 'newsletter', 'chat', 'payments', 'donations', 'booking', 'calculator' ),
 		'look'    => array( 'headline', 'marquee', 'backgrounds', 'flip', 'lottie', 'darkmode', 'carousel', 'motion' ),
-		'content' => array( 'gallery', 'map', 'reviews', 'pricelist', 'pdf', 'flipbook', 'audio', 'events', 'signup', 'instagram', 'tables', 'svg', 'opinions' ),
-		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'types', 'popups', 'account', 'protect', 'transfer', 'duplicate', 'tidy', 'brand', 'ai', 'agent' ),
-		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'omnibus', 'discounts', 'bundles', 'withdrawal', 'orderfields', 'orderpdf', 'extras', 'carts', 'backstock', 'feeds', 'euinfo' ),
+		'content' => array( 'gallery', 'map', 'locator', 'reviews', 'pricelist', 'pdf', 'flipbook', 'audio', 'events', 'signup', 'instagram', 'tables', 'svg', 'opinions' ),
+		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'types', 'popups', 'account', 'protect', 'transfer', 'duplicate', 'tidy', 'folders', 'brand', 'ai', 'agent' ),
+		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'labels', 'omnibus', 'discounts', 'bundles', 'withdrawal', 'orderfields', 'orderpdf', 'tracking', 'extras', 'carts', 'backstock', 'feeds', 'euinfo' ),
 		'tools'   => array( 'access', 'login', 'cookies', 'blocker', 'code', 'smtp', 'maintenance', 'notice', 'scroll', 'share' ),
 	);
 
@@ -92,6 +92,11 @@ final class Catalog {
 		'bundles'     => 'package-plus',
 		'signup'      => 'ticket',
 		'orderpdf'    => 'printer',
+		'labels'      => 'tag',
+		'tracking'    => 'package-search',
+		'donations'   => 'hand-heart',
+		'folders'     => 'folder-tree',
+		'locator'     => 'map-pinned',
 	);
 
 	private const WIDGET_ICONS = array(
@@ -153,6 +158,8 @@ final class Catalog {
 		'hxa/flipbook'           => 'book-open',
 		'hxa/bundle'             => 'package-plus',
 		'hxa/event-signup'       => 'ticket-check',
+		'hxa/fundraiser'         => 'hand-heart',
+		'hxa/locator'            => 'map-pinned',
 	);
 	/* end of icons */
 

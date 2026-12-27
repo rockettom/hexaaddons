@@ -103,6 +103,8 @@ final class Plugin {
 		'backstock'  => 'shop',
 		'bundles'    => 'shop',
 		'signup'     => 'site',
+		'donations'  => 'shop',
+		'locator'    => 'media',
 	);
 
 	/**

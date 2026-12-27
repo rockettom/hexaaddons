@@ -2777,3 +2777,88 @@ msgstr "Zaloguj się"
 
 msgid "Address"
 msgstr "Adres"
+
+
+msgid "up to %s"
+msgstr "do %s"
+
+msgid "Product labels"
+msgstr "Etykiety produktów"
+
+msgid "For WooCommerce: your own labels on product pictures, for example \"New\", \"Last pieces\", \"Bestseller\" or the size of the reduction in per cent. They appear by themselves when a product meets the condition."
+msgstr "Do WooCommerce: własne etykiety na zdjęciach produktów, na przykład „Nowość”, „Ostatnie sztuki”, „Bestseller” albo wielkość obniżki w procentach. Pojawiają się same, gdy produkt spełnia warunek."
+
+msgid "Labels are shown in the order of this list. One product can also have a label of its own: Product data > General > Label on the picture. Sold out products show only \"Out of stock\"."
+msgstr "Etykiety pokazują się w kolejności z tej listy. Jeden produkt może mieć też własną etykietę: Dane produktu > Ogólne > Etykieta na zdjęciu. Wyprzedane produkty mają tylko napis „Brak w magazynie”."
+
+msgid "Labels"
+msgstr "Etykiety"
+
+msgid "Add a label"
+msgstr "Dodaj etykietę"
+
+msgid "In the text {percent} is the size of the reduction and {left} the number of pieces in stock. When the module \"Lowest price from 30 days\" shows its line, the reduction is counted from that lowest price, as EU law requires."
+msgstr "W tekście {percent} to wielkość obniżki, a {left} liczba sztuk w magazynie. Gdy moduł „Najniższa cena z 30 dni” pokazuje swoją linijkę, obniżka liczona jest od tej najniższej ceny, jak wymaga prawo UE."
+
+msgid "Number, or addresses (slugs) of categories or tags"
+msgstr "Liczba albo adresy (slugi) kategorii lub tagów"
+
+msgid "Place on the picture"
+msgstr "Miejsce na zdjęciu"
+
+msgid "Top left"
+msgstr "Lewy górny róg"
+
+msgid "Top right"
+msgstr "Prawy górny róg"
+
+msgid "Rounded"
+msgstr "Zaokrąglone"
+
+msgid "At most on one product"
+msgstr "Najwyżej na jednym produkcie"
+
+msgid "The usual \"Sale!\""
+msgstr "Zwykły napis „Promocja!”"
+
+msgid "Hide it when a label with the condition \"On sale\" is shown"
+msgstr "Ukryj go, gdy pokazuje się etykieta z warunkiem „W promocji”"
+
+msgid "New: added in the last (days)"
+msgstr "Nowość: dodany w ciągu ostatnich (dni)"
+
+msgid "Last pieces: in stock at most (pieces)"
+msgstr "Ostatnie sztuki: w magazynie najwyżej (sztuk)"
+
+msgid "Bestseller: sold at least (pieces)"
+msgstr "Bestseller: sprzedano co najmniej (sztuk)"
+
+msgid "Featured product"
+msgstr "Polecany produkt"
+
+msgid "From a category"
+msgstr "Z kategorii"
+
+msgid "With a tag"
+msgstr "Z tagiem"
+
+msgid "Available on backorder"
+msgstr "Dostępny na zamówienie"
+
+msgid "Label on the picture"
+msgstr "Etykieta na zdjęciu"
+
+msgid "A text of this product only, e.g. \"Handmade\". Labels with conditions are set in HexaAddOns > Modules > Product labels."
+msgstr "Tekst tylko dla tego produktu, np. „Rękodzieło”. Etykiety z warunkami ustawia się w HexaAddOns > Moduły > Etykiety produktów."
+
+msgid "New"
+msgstr "Nowe"
+
+msgid "Colour"
+msgstr "Kolor"
+
+msgid "Square"
+msgstr "Kwadrat"
+
+msgid "On sale"
+msgstr "W promocji"
