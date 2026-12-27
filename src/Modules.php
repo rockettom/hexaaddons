@@ -35,6 +35,7 @@ final class Modules {
 		'access'      => Modules\Access\Module::class,
 		'login'       => Modules\Login\Module::class,
 		'labels'      => Modules\Labels\Module::class,
+		'age'         => Modules\Age\Module::class,
 		'formspro'    => 'HexaAddOns\\Pro\\Formspro\\Module',
 		'formlinks'   => 'HexaAddOns\\Pro\\Formlinks\\Module',
 		'newsletter'  => 'HexaAddOns\\Pro\\Newsletter\\Module',
@@ -92,6 +93,10 @@ final class Modules {
 		'quote'       => 'HexaAddOns\\Pro\\Quote\\Module',
 		'jobs'        => 'HexaAddOns\\Pro\\Jobs\\Module',
 		'giftcards'   => 'HexaAddOns\\Pro\\Giftcards\\Module',
+		'quiz'        => 'HexaAddOns\\Pro\\Quiz\\Module',
+		'wholesale'   => 'HexaAddOns\\Pro\\Wholesale\\Module',
+		'kb'          => 'HexaAddOns\\Pro\\Kb\\Module',
+		'courses'     => 'HexaAddOns\\Pro\\Courses\\Module',
 	);
 
 	/**
@@ -154,7 +159,7 @@ final class Modules {
 		}
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- once, on activation.
 		$used = $wpdb->get_var( $wpdb->prepare( "SELECT option_id FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 1", $wpdb->esc_like( 'hexa_addons_' ) . '%' ) )
-			?? $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'hexa_site_part', 'hexa_shop_template', 'hexa_site_template', 'hexa_card', 'hexa_form_entry', 'hexa_event', 'hexa_payment', 'hexa_popup', 'hexa_withdrawal', 'hexa_booking', 'hexa_service', 'hexa_staff', 'hexa_type', 'hexa_cart', 'hexa_backstock', 'hexa_opinion', 'hexa_extras', 'hexa_discount', 'hexa_bundle', 'hexa_signup', 'hexa_drive', 'hexa_spot', 'hexa_plan', 'hexa_quote', 'hexa_job', 'hexa_giftcard' ) LIMIT 1" )
+			?? $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'hexa_site_part', 'hexa_shop_template', 'hexa_site_template', 'hexa_card', 'hexa_form_entry', 'hexa_event', 'hexa_payment', 'hexa_popup', 'hexa_withdrawal', 'hexa_booking', 'hexa_service', 'hexa_staff', 'hexa_type', 'hexa_cart', 'hexa_backstock', 'hexa_opinion', 'hexa_extras', 'hexa_discount', 'hexa_bundle', 'hexa_signup', 'hexa_drive', 'hexa_spot', 'hexa_plan', 'hexa_quote', 'hexa_job', 'hexa_giftcard', 'hexa_quiz', 'hexa_quiz_lead', 'hexa_wholesale', 'hexa_doc', 'hexa_course', 'hexa_lesson' ) LIMIT 1" )
 			?? $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key LIKE %s AND meta_value LIKE %s LIMIT 1", $wpdb->esc_like( '_hexa_' ) . '%', '%' . $wpdb->esc_like( 'hxa' ) . '%' ) );
 		// phpcs:enable
 		return null === $used;

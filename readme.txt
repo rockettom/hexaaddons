@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.13.0
+Stable tag: 0.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -157,6 +157,9 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.14.0 =
+* New module "Question about age": a window that asks whether the visitor is old enough, on the whole site, on chosen pages and categories or on chosen products. The answer is kept in the browser, so cached pages work.
 
 = 0.13.0 =
 * The list of modules is ready for the new modules of HexaAddOns PRO 0.26.0.

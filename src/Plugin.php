@@ -109,6 +109,10 @@ final class Plugin {
 		'members'    => 'shop',
 		'quote'      => 'shop',
 		'jobs'       => 'site',
+		'quiz'       => 'forms',
+		'wholesale'  => 'shop',
+		'kb'         => 'site',
+		'courses'    => 'site',
 	);
 
 	/**

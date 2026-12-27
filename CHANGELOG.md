@@ -2,6 +2,9 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.14.0
+* New module "Question about age": a window that asks whether the visitor is old enough, on the whole site, on chosen pages and categories or on chosen products. The answer is kept in the browser, so cached pages work.
+
 ## 0.13.0
 * The list of modules is ready for the new modules of HexaAddOns PRO 0.26.0.
 

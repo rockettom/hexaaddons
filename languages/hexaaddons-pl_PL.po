@@ -2862,3 +2862,109 @@ msgstr "Kwadrat"
 
 msgid "On sale"
 msgstr "W promocji"
+
+
+msgid "Your date of birth"
+msgstr "Twoja data urodzenia"
+
+msgid "Enter the full date of your birth."
+msgstr "Wpisz pełną datę urodzenia."
+
+msgid "Continue"
+msgstr "Dalej"
+
+msgid "Age question"
+msgstr "Pytanie o wiek"
+
+msgid "Ask about the age before showing this product"
+msgstr "Zapytaj o wiek przed pokazaniem tego produktu"
+
+msgid "Asks visitors about their age before they see the whole site or chosen pages, categories and products, for example with alcohol. The answer is remembered in the browser. It does nothing until you choose where to ask."
+msgstr "Pyta odwiedzających o wiek, zanim zobaczą całą witrynę albo wybrane strony, kategorie i produkty, na przykład z alkoholem. Odpowiedź jest zapamiętywana w przeglądarce. Nic nie robi, dopóki nie wybierzesz, gdzie pytać."
+
+msgid "The window only asks: it does not check documents, and a visitor can give a wrong answer. Some goods and countries need a real check of age, for example at the delivery of a parcel. Works with cached pages."
+msgstr "Okno tylko pyta: nie sprawdza dokumentów, a odwiedzający może podać nieprawdziwą odpowiedź. Niektóre towary i kraje wymagają prawdziwej weryfikacji wieku, na przykład przy wydaniu paczki. Działa ze stronami w pamięci podręcznej."
+
+msgid "Where to ask"
+msgstr "Gdzie pytać"
+
+msgid "Nowhere (switched off)"
+msgstr "Nigdzie (wyłączone)"
+
+msgid "Only what is chosen below"
+msgstr "Tylko to, co wybrano niżej"
+
+msgid "Pages, posts or products. A product can also be marked in its data: General > Age question."
+msgstr "Strony, wpisy lub produkty. Produkt można też zaznaczyć w jego danych: Ogólne > Pytanie o wiek."
+
+msgid "Categories (slugs)"
+msgstr "Kategorie (końcówki adresów)"
+
+msgid "Categories of posts or products, with the categories below them. The question is asked on their lists and on everything inside."
+msgstr "Kategorie wpisów lub produktów razem z kategoriami pod nimi. Pytanie pojawia się na ich listach i na wszystkim, co jest w środku."
+
+msgid "Question"
+msgstr "Pytanie"
+
+msgid "Age"
+msgstr "Wiek"
+
+msgid "How to ask"
+msgstr "Jak pytać"
+
+msgid "Two buttons: yes and no"
+msgstr "Dwa przyciski: tak i nie"
+
+msgid "Date of birth"
+msgstr "Data urodzenia"
+
+msgid "The date of birth is not sent anywhere and not kept."
+msgstr "Data urodzenia nigdzie nie jest wysyłana ani zapisywana."
+
+msgid "Are you at least {age} years old?"
+msgstr "Czy masz co najmniej {age} lat?"
+
+msgid "This content is only for adults."
+msgstr "Ta treść jest tylko dla dorosłych."
+
+msgid "Button \"yes\""
+msgstr "Przycisk „tak”"
+
+msgid "Yes, let me in"
+msgstr "Tak, wpuść mnie"
+
+msgid "Button \"no\""
+msgstr "Przycisk „nie”"
+
+msgid "Text for people who are too young"
+msgstr "Tekst dla osób, które są za młode"
+
+msgid "Sorry, you are too young to see this content."
+msgstr "Przepraszamy, jesteś za młody, aby zobaczyć tę treść."
+
+msgid "Or send them to this address"
+msgstr "Albo wyślij je pod ten adres"
+
+msgid "Empty: the text above and a link to the home page, if the question is not asked there."
+msgstr "Puste: tekst wyżej i link do strony głównej, jeśli pytanie nie jest zadawane na niej."
+
+msgid "Remember the answer (days)"
+msgstr "Pamiętaj odpowiedź (dni)"
+
+msgid "0 = until the browser is closed."
+msgstr "0 = do zamknięcia przeglądarki."
+
+msgid "Page behind the window"
+msgstr "Strona za oknem"
+
+msgid "Fully covered"
+msgstr "Całkowicie zakryta"
+
+msgid "Blurred"
+msgstr "Rozmyta"
+
+msgid "Heading"
+msgstr "Nagłówek"
+
+msgid "Logo"
+msgstr "Logo"
