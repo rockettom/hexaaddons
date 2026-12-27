@@ -37,6 +37,10 @@ final class Screen {
 		}
 		wp_enqueue_style( 'hexaaddons-admin', HEXAADDONS_URL . 'assets/admin/admin.css', array(), HEXAADDONS_VERSION );
 		wp_enqueue_script( 'hexaaddons-admin', HEXAADDONS_URL . 'assets/admin/admin.js', array(), HEXAADDONS_VERSION, true );
+		$module = Modules::get( sanitize_key( wp_unslash( $_GET['module'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which settings are shown.
+		if ( $module && in_array( 'image', array_column( $module->options(), 'type' ), true ) ) {
+			wp_enqueue_media();
+		}
 	}
 
 	public static function url( array $args = array() ): string {

@@ -15,9 +15,9 @@ final class Catalog {
 	private const GROUPS = array(
 		'forms'   => array( 'forms', 'formspro', 'formlinks', 'newsletter', 'chat', 'payments', 'booking', 'calculator' ),
 		'look'    => array( 'headline', 'marquee', 'backgrounds', 'flip', 'lottie', 'darkmode', 'carousel', 'motion' ),
-		'content' => array( 'gallery', 'map', 'reviews', 'pricelist', 'pdf', 'audio', 'events', 'instagram', 'tables', 'svg' ),
-		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'types', 'popups', 'account', 'protect', 'transfer', 'duplicate', 'ai' ),
-		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'omnibus', 'withdrawal', 'orderfields', 'carts' ),
+		'content' => array( 'gallery', 'map', 'reviews', 'pricelist', 'pdf', 'audio', 'events', 'instagram', 'tables', 'svg', 'opinions' ),
+		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'types', 'popups', 'account', 'protect', 'transfer', 'duplicate', 'tidy', 'brand', 'ai' ),
+		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'omnibus', 'withdrawal', 'orderfields', 'carts', 'backstock', 'euinfo' ),
 		'tools'   => array( 'cookies', 'blocker', 'code', 'smtp', 'maintenance', 'notice', 'scroll', 'share' ),
 	);
 
@@ -77,6 +77,11 @@ final class Catalog {
 		'calculator'  => 'calculator',
 		'ai'          => 'wand-sparkles',
 		'svg'         => 'shapes',
+		'tidy'        => 'arrow-down-up',
+		'euinfo'      => 'shield-check',
+		'brand'       => 'briefcase-business',
+		'backstock'   => 'bell-ring',
+		'opinions'    => 'star',
 	);
 
 	private const WIDGET_ICONS = array(
@@ -131,6 +136,10 @@ final class Catalog {
 		'hxa/instagram'          => 'images',
 		'hxa/data-table'         => 'table',
 		'hxa/calculator'         => 'calculator',
+		'hxa/product-safety'     => 'shield-check',
+		'hxa/stock-alert'        => 'bell-ring',
+		'hxa/opinions'           => 'star',
+		'hxa/opinion-form'       => 'message-square-plus',
 	);
 	/* end of icons */
 

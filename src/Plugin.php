@@ -98,6 +98,8 @@ final class Plugin {
 		'payments'   => 'shop',
 		'calculator' => 'forms',
 		'instagram'  => 'media',
+		'euinfo'     => 'shop',
+		'backstock'  => 'shop',
 	);
 
 	/**

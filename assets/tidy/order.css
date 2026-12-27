@@ -1,0 +1,8 @@
+/* HexaAddOns: own order of posts in the dashboard. */
+.column-hxa_order { width: 36px; }
+.hxa-order__handle { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 4px; background: none; color: #50575e; cursor: grab; touch-action: none; }
+.hxa-order__handle:hover { color: #1d2327; }
+.hxa-order__handle:focus-visible { outline: 2px solid #2271b1; }
+.ui-sortable-helper { display: table; background: #fff; box-shadow: 0 2px 10px rgba( 0, 0, 0, .2 ); }
+.hxa-order__place { height: 48px; background: #f0f6fc; outline: 1px dashed #2271b1; }
+@media ( max-width: 782px ) { .wp-list-table .column-hxa_order { display: table-cell !important; width: 40px; padding: 8px 0 !important; } .wp-list-table .column-hxa_order::before { content: none !important; } }

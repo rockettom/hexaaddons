@@ -9,10 +9,11 @@ use HexaAddOns\Modules;
 /**
  * Settings of a module: one option per module (hexa_addons_set_<slug>), described by Module::options().
  *
- * Field: type => heading | text | textarea | checkbox | select | number | color | url | email | page | datetime | secret | code | rows,
+ * Field: type => heading | text | textarea | checkbox | select | number | color | url | email | page | datetime | image | secret | code | rows,
  * label, help, default, options (select), min / max (number), placeholder,
  * fallback (text used while the field is empty; shown as the placeholder, follows the site language),
  * translatable (own text can be translated with WPML / Polylang).
+ * An image is the ID of a picture (or, with 'mime', of another file) in the media library.
  * Secrets are never printed back into the page; 'exact' => true keeps every character of them (passwords).
  * Rows are a list: 'cols' => fields as above (text, textarea, checkbox, select, number, or 'auto': a key given once),
  * 'max' => how many, 'main' => the column without which a row is dropped.
@@ -138,6 +139,10 @@ final class Options {
 				case 'page':
 					$value = (string) absint( $value );
 					$value = '0' !== $value && 'page' === get_post_type( (int) $value ) ? $value : '';
+					break;
+				case 'image':
+					$value = (string) absint( $value );
+					$value = 'attachment' === get_post_type( (int) $value ) ? $value : '';
 					break;
 				case 'datetime':
 					$value = 1 === preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $value ) && false !== strtotime( $value ) ? $value : '';
@@ -305,6 +310,10 @@ final class Options {
 						'option_none_value' => '',
 					)
 				);
+				break;
+			case 'image':
+				$src = (string) wp_get_attachment_image_url( absint( $value ), 'medium' );
+				echo '<span data-hxa-image data-title="' . esc_attr( (string) ( $field['label'] ?? '' ) ) . '"><input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( (string) $value ) . '"><img alt="" src="' . esc_url( $src ) . '" style="display:' . ( '' === $src ? 'none' : 'block' ) . ';max-width:180px;max-height:180px;margin-bottom:8px"><button type="button" class="button" id="' . esc_attr( $id ) . '" data-choose>' . esc_html__( 'Choose a picture', 'hexaaddons' ) . '</button> <button type="button" class="button-link button-link-delete" data-remove' . ( '' === (string) $value ? ' hidden' : '' ) . '>' . esc_html__( 'Remove', 'hexaaddons' ) . '</button></span>';
 				break;
 			case 'secret':
 				$saved = '' !== (string) $value;
