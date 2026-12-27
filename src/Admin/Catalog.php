@@ -15,9 +15,9 @@ final class Catalog {
 	private const GROUPS = array(
 		'forms'   => array( 'forms', 'formspro', 'formlinks', 'newsletter', 'chat', 'payments', 'donations', 'booking', 'calculator' ),
 		'look'    => array( 'headline', 'marquee', 'backgrounds', 'flip', 'lottie', 'darkmode', 'carousel', 'motion' ),
-		'content' => array( 'gallery', 'map', 'locator', 'reviews', 'pricelist', 'pdf', 'flipbook', 'audio', 'events', 'signup', 'instagram', 'tables', 'svg', 'opinions' ),
-		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'types', 'popups', 'account', 'protect', 'transfer', 'duplicate', 'tidy', 'folders', 'brand', 'ai', 'agent' ),
-		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'labels', 'omnibus', 'discounts', 'bundles', 'withdrawal', 'orderfields', 'orderpdf', 'tracking', 'extras', 'carts', 'backstock', 'feeds', 'euinfo' ),
+		'content' => array( 'gallery', 'map', 'locator', 'reviews', 'pricelist', 'pdf', 'flipbook', 'audio', 'events', 'signup', 'instagram', 'youtube', 'jobs', 'tables', 'svg', 'opinions' ),
+		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'types', 'popups', 'account', 'protect', 'members', 'transfer', 'duplicate', 'tidy', 'folders', 'brand', 'ai', 'agent' ),
+		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'labels', 'omnibus', 'discounts', 'bundles', 'withdrawal', 'orderfields', 'orderpdf', 'tracking', 'extras', 'quote', 'giftcards', 'carts', 'backstock', 'feeds', 'euinfo' ),
 		'tools'   => array( 'access', 'login', 'cookies', 'blocker', 'code', 'smtp', 'maintenance', 'notice', 'scroll', 'share' ),
 	);
 
@@ -97,6 +97,11 @@ final class Catalog {
 		'donations'   => 'hand-heart',
 		'folders'     => 'folder-tree',
 		'locator'     => 'map-pinned',
+		'members'     => 'id-card',
+		'youtube'     => 'circle-play',
+		'quote'       => 'file-pen-line',
+		'jobs'        => 'briefcase-business',
+		'giftcards'   => 'gift',
 	);
 
 	private const WIDGET_ICONS = array(
@@ -160,6 +165,11 @@ final class Catalog {
 		'hxa/event-signup'       => 'ticket-check',
 		'hxa/fundraiser'         => 'hand-heart',
 		'hxa/locator'            => 'map-pinned',
+		'hxa/membership'         => 'id-card',
+		'hxa/youtube'            => 'circle-play',
+		'hxa/quote'              => 'file-pen-line',
+		'hxa/jobs'               => 'briefcase-business',
+		'hxa/job-form'           => 'briefcase-business',
 	);
 	/* end of icons */
 
