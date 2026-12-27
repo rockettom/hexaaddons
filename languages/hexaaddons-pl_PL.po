@@ -2042,3 +2042,256 @@ msgstr "Ten adres nie jest dozwolony."
 #: src/Net.php:28
 msgid "Too many redirects."
 msgstr "Zbyt wiele przekierowań."
+
+
+msgid "Comments"
+msgstr "Komentarze"
+
+msgid "EU information"
+msgstr "Informacje UE"
+
+msgid "Producer"
+msgstr "Producent"
+
+msgid "By the brand, or the default one"
+msgstr "Według marki albo domyślny"
+
+msgid "Show no producer"
+msgstr "Nie pokazuj producenta"
+
+msgid "The list is in HexaAddOns > Modules > Product information required in the EU."
+msgstr "Lista jest w HexaAddOns > Moduły > Informacje o produkcie wymagane w UE."
+
+msgid "Product identifier"
+msgstr "Identyfikator produktu"
+
+msgid "Type, model, batch or serial number. Empty: the SKU."
+msgstr "Typ, model, numer partii lub seryjny. Puste: SKU."
+
+msgid "Warnings"
+msgstr "Ostrzeżenia"
+
+msgid "Warnings and safety information from the packaging or the manual, in the language of the customer."
+msgstr "Ostrzeżenia i informacje o bezpieczeństwie z opakowania lub instrukcji, w języku klienta."
+
+msgid "Address of a file"
+msgstr "Adres pliku"
+
+msgid "For example a PDF with the manual or the safety information."
+msgstr "Na przykład PDF z instrukcją lub informacjami o bezpieczeństwie."
+
+msgid "GARAN label"
+msgstr "Etykieta GARAN"
+
+msgid "Years of the guarantee"
+msgstr "Lata gwarancji"
+
+msgid "The number on the label, read aloud to people who do not see the picture."
+msgstr "Liczba z etykiety, odczytywana osobom, które nie widzą obrazka."
+
+msgid "Responsible person in the EU"
+msgstr "Osoba odpowiedzialna w UE"
+
+msgid "Warnings and safety information"
+msgstr "Ostrzeżenia i informacje o bezpieczeństwie"
+
+msgid "Documents"
+msgstr "Dokumenty"
+
+msgid "Safety information (file)"
+msgstr "Informacje o bezpieczeństwie (plik)"
+
+msgid "EU notice about the legal guarantee of conformity. Opens in full size."
+msgstr "Unijna informacja o prawnej gwarancji zgodności. Otwiera się w pełnym rozmiarze."
+
+msgid "Producer's durability guarantee. %s. Opens in full size."
+msgstr "Gwarancja trwałości producenta. %s. Otwiera się w pełnym rozmiarze."
+
+msgid "Producer's durability guarantee: %1$d year. %2$s. Opens in full size."
+msgid_plural "Producer's durability guarantee: %1$d years. %2$s. Opens in full size."
+msgstr[0] "Gwarancja trwałości producenta: %1$d rok. %2$s. Otwiera się w pełnym rozmiarze."
+msgstr[1] "Gwarancja trwałości producenta: %1$d lata. %2$s. Otwiera się w pełnym rozmiarze."
+msgstr[2] "Gwarancja trwałości producenta: %1$d lat. %2$s. Otwiera się w pełnym rozmiarze."
+
+msgid "Product information required in the EU"
+msgstr "Informacje o produkcie wymagane w UE"
+
+msgid "For WooCommerce: the producer, the responsible person and warnings next to every product (GPSR), the EU notice about the legal guarantee and the label of a producer's durability guarantee (GARAN)."
+msgstr "Dla WooCommerce: producent, osoba odpowiedzialna i ostrzeżenia przy każdym produkcie (GPSR), unijna informacja o prawnej gwarancji oraz etykieta gwarancji trwałości producenta (GARAN)."
+
+msgid "The details of a single product are in Product data > EU information. The notice and the label have an official pattern that must not be changed, so download the files in your language from the website of the European Commission and choose them here. The module is a tool, not legal advice; you are responsible for the information shown in the shop."
+msgstr "Dane pojedynczego produktu są w Dane produktu > Informacje UE. Informacja i etykieta mają urzędowy wzór, którego nie wolno zmieniać, dlatego pobierz pliki w swoim języku ze strony Komisji Europejskiej i wybierz je tutaj. Moduł to narzędzie, a nie porada prawna; za informacje w sklepie odpowiadasz Ty."
+
+msgid "Product safety (GPSR)"
+msgstr "Bezpieczeństwo produktu (GPSR)"
+
+msgid "An online offer has to show who made the product, with a postal and an electronic address, and the warnings. When the producer is outside the European Union, also the responsible person in the Union."
+msgstr "Oferta w internecie musi pokazywać, kto wyprodukował produkt, z adresem pocztowym i elektronicznym, oraz ostrzeżenia. Gdy producent jest spoza Unii Europejskiej, także osobę odpowiedzialną w Unii."
+
+msgid "Show in the product"
+msgstr "Pokaż w produkcie"
+
+msgid "As a tab next to the description"
+msgstr "Jako zakładkę obok opisu"
+
+msgid "Below the \"Add to cart\" button"
+msgstr "Pod przyciskiem „Dodaj do koszyka”"
+
+msgid "Only where I place the \"Product safety\" widget"
+msgstr "Tylko tam, gdzie umieszczę widget „Bezpieczeństwo produktu”"
+
+msgid "Product safety"
+msgstr "Bezpieczeństwo produktu"
+
+msgid "Producers"
+msgstr "Producenci"
+
+msgid "Add a producer"
+msgstr "Dodaj producenta"
+
+msgid "A product gets the producer whose name is the same as its brand in WooCommerce. You can also choose the producer in the product."
+msgstr "Produkt dostaje producenta o tej samej nazwie co jego marka w WooCommerce. Producenta można też wybrać w produkcie."
+
+msgid "Name or trade mark"
+msgstr "Nazwa lub znak towarowy"
+
+msgid "E-mail or website"
+msgstr "E-mail lub strona internetowa"
+
+msgid "Postal address"
+msgstr "Adres pocztowy"
+
+msgid "Responsible person in the EU: name, postal address, e-mail (only for a producer from outside the Union)"
+msgstr "Osoba odpowiedzialna w UE: nazwa, adres pocztowy, e-mail (tylko dla producenta spoza Unii)"
+
+msgid "Products without a producer"
+msgstr "Produkty bez producenta"
+
+msgid "After adding producers save the settings, then choose the one used for all other products."
+msgstr "Po dodaniu producentów zapisz ustawienia, a potem wybierz tego, który ma być przy wszystkich pozostałych produktach."
+
+msgid "EU notice about the legal guarantee"
+msgstr "Unijna informacja o prawnej gwarancji"
+
+msgid "The official picture about the seller's liability for faulty goods. In most of the Union it is required from 27 September 2026; check the date in your country."
+msgstr "Urzędowa grafika o odpowiedzialności sprzedawcy za wadliwy towar. W większości krajów Unii wymagana od 27 września 2026; sprawdź datę w swoim kraju."
+
+msgid "Official notice (in colour)"
+msgstr "Urzędowa informacja (w kolorze)"
+
+msgid "A text that opens the whole notice"
+msgstr "Tekst, który otwiera całą informację"
+
+msgid "The whole notice at once"
+msgstr "Od razu cała informacja"
+
+msgid "Text that opens the notice"
+msgstr "Tekst otwierający informację"
+
+msgid "Your legal guarantee"
+msgstr "Twoja prawna gwarancja"
+
+msgid "In the product"
+msgstr "W produkcie"
+
+msgid "At the checkout"
+msgstr "W kasie"
+
+msgid "Before the order button; in the block checkout above the form"
+msgstr "Przed przyciskiem zamówienia; w kasie blokowej nad formularzem"
+
+msgid "Durability guarantee label (GARAN)"
+msgstr "Etykieta gwarancji trwałości (GARAN)"
+
+msgid "Only for products whose producer gives a free guarantee of durability for the whole product for more than two years. The producer supplies the label; choose it in the product. It is shown below the \"Add to cart\" button and at the checkout."
+msgstr "Tylko dla produktów, których producent daje bezpłatną gwarancję trwałości na cały produkt na ponad dwa lata. Etykietę dostarcza producent; wybierz ją w produkcie. Pokazuje się pod przyciskiem „Dodaj do koszyka” i w kasie."
+
+msgid "Product safety and guarantee"
+msgstr "Bezpieczeństwo i gwarancja produktu"
+
+msgid "Producer, warnings and documents (GPSR)"
+msgstr "Producent, ostrzeżenia i dokumenty (GPSR)"
+
+msgid "ID of a product (empty: the product being viewed)"
+msgstr "ID produktu (puste: oglądany produkt)"
+
+msgid "The information appears here on the page of a product. Fill it in under HexaAddOns > Modules > Product information required in the EU and in the product."
+msgstr "Informacje pojawią się tu na stronie produktu. Wypełnij je w HexaAddOns > Moduły > Informacje o produkcie wymagane w UE oraz w produkcie."
+
+msgid "Order, files and comments"
+msgstr "Kolejność, pliki i komentarze"
+
+msgid "Three everyday tools: put posts and pages in your own order by dragging them in the list, replace a picture or document without changing its address, and switch comments off on the whole site."
+msgstr "Trzy codzienne narzędzia: ustawianie wpisów i stron we własnej kolejności przez przeciąganie na liście, podmiana zdjęcia lub dokumentu bez zmiany adresu oraz wyłączenie komentarzy w całej witrynie."
+
+msgid "The order is set in the list itself, for example under Pages: drag a row by the handle at its side, or focus the handle and use the up and down arrow keys. \"Replace the file\" is in the media library, in the details of a file."
+msgstr "Kolejność ustawia się na samej liście, na przykład w Stronach: przeciągnij wiersz za uchwyt z boku albo ustaw się na uchwycie i użyj strzałek w górę i w dół. „Podmień plik” jest w mediach, w szczegółach pliku."
+
+msgid "Own order"
+msgstr "Własna kolejność"
+
+msgid "The site shows posts in this order in the blog, categories and archives, unless a widget has its own sorting. New ones are added at the top. The links to the previous and next post still follow the dates."
+msgstr "Witryna pokazuje wpisy w tej kolejności na blogu, w kategoriach i archiwach, chyba że widget ma własne sortowanie. Nowe trafiają na górę. Linki do poprzedniego i następnego wpisu nadal idą według dat."
+
+msgid "Set the order by dragging"
+msgstr "Ustawiaj kolejność przeciąganiem"
+
+msgid "Media and comments"
+msgstr "Media i komentarze"
+
+msgid "Show \"Replace the file\" in the media library"
+msgstr "Pokaż „Podmień plik” w mediach"
+
+msgid "Switch comments off on the whole site and hide the existing ones. Nothing is deleted; product reviews in WooCommerce keep working."
+msgstr "Wyłącz komentarze w całej witrynie i ukryj istniejące. Nic nie jest usuwane; opinie o produktach w WooCommerce działają dalej."
+
+msgid "The new order is saved."
+msgstr "Nowa kolejność jest zapisana."
+
+msgid "The order was not saved. Reload the page and try again."
+msgstr "Kolejność nie została zapisana. Odśwież stronę i spróbuj ponownie."
+
+msgid "Move \"%s\": drag, or use the up and down arrow keys"
+msgstr "Przesuń „%s”: przeciągnij albo użyj strzałek w górę i w dół"
+
+msgid "Replace the file"
+msgstr "Podmień plik"
+
+msgid "The address stays the same."
+msgstr "Adres zostaje ten sam."
+
+msgid "Open a file in the media library and choose \"Replace the file\" there."
+msgstr "Otwórz plik w mediach i wybierz tam „Podmień plik”."
+
+msgid "The file has been replaced. If you still see the old one, refresh the page without the browser cache (Ctrl + F5)."
+msgstr "Plik został podmieniony. Jeśli nadal widzisz stary, odśwież stronę z pominięciem pamięci przeglądarki (Ctrl + F5)."
+
+msgid "Choose a new file of the same kind (%s). It will appear everywhere the old one is used. The old file is deleted for good."
+msgstr "Wybierz nowy plik tego samego rodzaju (%s). Pojawi się wszędzie tam, gdzie jest używany stary. Stary plik zostanie trwale usunięty."
+
+msgid "New file"
+msgstr "Nowy plik"
+
+msgid "Details of the file"
+msgstr "Szczegóły pliku"
+
+msgid "This file is of another kind. The address can stay the same only for the same kind: %s."
+msgstr "Ten plik jest innego rodzaju. Adres może zostać ten sam tylko dla tego samego rodzaju: %s."
+
+msgid "The server does not allow writing in the folder of this file."
+msgstr "Serwer nie pozwala zapisywać w folderze tego pliku."
+
+msgid "The new file could not be saved."
+msgstr "Nie udało się zapisać nowego pliku."
+
+msgid "Order"
+msgstr "Kolejność"
+
+msgid "Choose a picture"
+msgstr "Wybierz obrazek"
+
+msgid "Files"
+msgstr "Pliki"
+
+msgid "Look"
+msgstr "Wygląd"
