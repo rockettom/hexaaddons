@@ -38,6 +38,12 @@ final class Limit {
 		return $row >= time() * self::STEP ? $row % self::STEP : 0;
 	}
 
+	/** Takes one attempt back: it was counted first and turned out to be fine. */
+	public static function back( string $what ): void {
+		global $wpdb;
+		$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = CAST( option_value AS SIGNED ) - 1 WHERE option_name = %s AND CAST( option_value AS SIGNED ) %% %d > 0", self::key( $what ), self::STEP ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- see hit().
+	}
+
 	public static function clear( string $what ): void {
 		global $wpdb;
 		$wpdb->delete( $wpdb->options, array( 'option_name' => self::key( $what ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- see hit().

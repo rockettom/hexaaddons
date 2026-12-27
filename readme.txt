@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.10.0
+Stable tag: 0.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,13 @@ HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Ev
 * Shows in the HexaBuilder editor and on the site what makes a page hard to use for people with disabilities: weak contrast, pictures without a description, wrong order of headings, links and fields without a name.
 * Prepares an accessibility statement as a draft to fill in. The check finds common mistakes, not all of them, and is not a proof that a site meets the law or the WCAG standard.
 
+= Login protection =
+
+* Blocks an internet address after too many wrong passwords, also in the login form of WooCommerce and other plugins.
+* Your own login address: wp-login.php and wp-admin stop answering people who are not logged in.
+* A second step after the password: a code from an app on the phone, with recovery codes. The QR code is made on your site, the key is not sent anywhere.
+* It starts working after you save its settings. If you ever lock yourself out, one line in wp-config.php switches it off.
+
 = Animated headline =
 
 * A headline with words that change - typed letter by letter, faded, slid or flipped - or with one marked word: underline, circle, highlighter and more. Still for visitors who prefer reduced motion.
@@ -144,6 +151,10 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.11.0 =
+* New module "Login protection": a limit of wrong passwords, your own login address instead of wp-login.php and a second step with a code from an app on the phone. It does nothing until its settings are saved for the first time.
+* The list of modules is ready for the new modules of HexaAddOns PRO 0.24.0.
 
 = 0.10.0 =
 * New module "Accessibility check": shows weak contrast, pictures without a description, wrong order of headings, links and fields without a name, in the editor and on the site. It also prepares an accessibility statement to fill in. It finds common mistakes and is not a proof that a site meets the law.

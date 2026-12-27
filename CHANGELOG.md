@@ -2,6 +2,10 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.11.0
+* New module "Login protection": a limit of wrong passwords, your own login address instead of wp-login.php and a second step with a code from an app on the phone. It does nothing until its settings are saved for the first time.
+* The list of modules is ready for the new modules of HexaAddOns PRO 0.24.0.
+
 ## 0.10.0
 * New module "Accessibility check": shows weak contrast, pictures without a description, wrong order of headings, links and fields without a name, in the editor and on the site. It also prepares an accessibility statement to fill in. It finds common mistakes and is not a proof that a site meets the law.
 * The list of modules is ready for the new modules of HexaAddOns PRO 0.23.0.
