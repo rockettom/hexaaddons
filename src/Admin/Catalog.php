@@ -13,12 +13,12 @@ final class Catalog {
 
 	/** Groups of the Modules screen; a module that is not listed goes to the last one. */
 	private const GROUPS = array(
-		'forms'   => array( 'forms', 'formspro', 'formlinks', 'newsletter', 'chat', 'payments', 'donations', 'booking', 'calculator' ),
+		'forms'   => array( 'forms', 'formspro', 'formlinks', 'newsletter', 'chat', 'payments', 'donations', 'booking', 'calculator', 'quiz' ),
 		'look'    => array( 'headline', 'marquee', 'backgrounds', 'flip', 'lottie', 'darkmode', 'carousel', 'motion' ),
-		'content' => array( 'gallery', 'map', 'locator', 'reviews', 'pricelist', 'pdf', 'flipbook', 'audio', 'events', 'signup', 'instagram', 'youtube', 'jobs', 'tables', 'svg', 'opinions' ),
+		'content' => array( 'gallery', 'map', 'locator', 'reviews', 'pricelist', 'pdf', 'flipbook', 'audio', 'events', 'signup', 'instagram', 'youtube', 'jobs', 'kb', 'courses', 'tables', 'svg', 'opinions' ),
 		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'types', 'popups', 'account', 'protect', 'members', 'transfer', 'duplicate', 'tidy', 'folders', 'brand', 'ai', 'agent' ),
-		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'labels', 'omnibus', 'discounts', 'bundles', 'withdrawal', 'orderfields', 'orderpdf', 'tracking', 'extras', 'quote', 'giftcards', 'carts', 'backstock', 'feeds', 'euinfo' ),
-		'tools'   => array( 'access', 'login', 'cookies', 'blocker', 'code', 'smtp', 'maintenance', 'notice', 'scroll', 'share' ),
+		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'labels', 'omnibus', 'wholesale', 'discounts', 'bundles', 'withdrawal', 'orderfields', 'orderpdf', 'tracking', 'extras', 'quote', 'giftcards', 'carts', 'backstock', 'feeds', 'euinfo' ),
+		'tools'   => array( 'access', 'login', 'age', 'cookies', 'blocker', 'code', 'smtp', 'maintenance', 'notice', 'scroll', 'share' ),
 	);
 
 	private const MODULE_ICONS = array(
@@ -102,6 +102,11 @@ final class Catalog {
 		'quote'       => 'file-pen-line',
 		'jobs'        => 'briefcase-business',
 		'giftcards'   => 'gift',
+		'quiz'        => 'list-checks',
+		'age'         => 'cake',
+		'wholesale'   => 'warehouse',
+		'kb'          => 'library',
+		'courses'     => 'graduation-cap',
 	);
 
 	private const WIDGET_ICONS = array(
@@ -170,6 +175,10 @@ final class Catalog {
 		'hxa/quote'              => 'file-pen-line',
 		'hxa/jobs'               => 'briefcase-business',
 		'hxa/job-form'           => 'briefcase-business',
+		'hxa/quiz'               => 'list-checks',
+		'hxa/quick-order'        => 'warehouse',
+		'hxa/kb'                 => 'library',
+		'hxa/courses'            => 'graduation-cap',
 	);
 	/* end of icons */
 
