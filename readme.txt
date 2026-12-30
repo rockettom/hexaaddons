@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.15.0
+Stable tag: 0.15.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -157,6 +157,9 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.15.1 =
+* Fix: a screen that shares an item of the HexaApp menu with other modules (for example "Orders", "Cart and checkout", "Cookie consent") shows the name of that item above its tabs, so the name in the menu and on the screen agree.
 
 = 0.15.0 =
 * Modules are in the common HexaApp menu of HexaBuilder 1.18.0 / PRO 2.12.0. Lists and settings that belong together are tabs of one screen, for example forms, messages and newsletter.

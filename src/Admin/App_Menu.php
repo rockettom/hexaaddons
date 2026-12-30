@@ -125,10 +125,18 @@ final class App_Menu {
 			return;
 		}
 		$item = self::item( $owner );
-		if ( count( $item['places'] ) < 2 || ! isset( $item['places'][ $here ] ) ) {
+		$hub  = null !== Catalog::hub( $owner );
+		if ( ! isset( $item['places'][ $here ] ) || ( count( $item['places'] ) < 2 && ! $hub ) ) {
 			return;
 		}
-		echo '<nav class="nav-tab-wrapper" style="margin:16px 20px 0 0" aria-label="' . esc_attr( $item['label'] ) . '">';
+		// The name of the item in the menu, so that the screen has the same name as the way to it.
+		if ( $hub ) {
+			echo '<p style="margin:16px 20px 0 0;font-size:13px;font-weight:600;opacity:.75">' . esc_html__( 'HexaAddOns', 'hexaaddons' ) . ' &rsaquo; ' . esc_html( $item['label'] ) . '</p>';
+		}
+		if ( count( $item['places'] ) < 2 ) {
+			return;
+		}
+		echo '<nav class="nav-tab-wrapper" style="margin:8px 20px 0 0" aria-label="' . esc_attr( $item['label'] ) . '">';
 		foreach ( $item['places'] as $key => $place ) {
 			echo '<a class="nav-tab' . ( $key === $here ? ' nav-tab-active" aria-current="page' : '' ) . '" href="' . esc_url( $place['url'] ) . '">' . esc_html( $place['label'] ) . ( $place['new'] ? ' (' . (int) $place['new'] . ')' : '' ) . '</a>';
 		}
