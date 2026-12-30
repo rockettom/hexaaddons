@@ -2,6 +2,9 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.16.0
+* New: the widgets that stay empty until the site has data (product safety information) have the option "Show an example", for a page of examples.
+
 ## 0.15.1
 * Fix: a screen that shares an item of the HexaApp menu with other modules (for example "Orders", "Cart and checkout", "Cookie consent") shows the name of that item above its tabs, so the name in the menu and on the screen agree.
 

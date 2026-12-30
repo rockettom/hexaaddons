@@ -52,6 +52,7 @@ final class Safety_Widget extends Widget_Base {
 				),
 			),
 			'product' => array( 'type' => 'text', 'label' => __( 'ID of a product (empty: the product being viewed)', 'hexaaddons' ), 'default' => '', 'show_if' => array( 'show' => array( 'safety', 'label' ) ) ),
+			'demo'    => array( 'type' => 'checkbox', 'label' => __( 'Show an example when there is nothing to show yet (made-up data, for a page of examples)', 'hexaaddons' ), 'default' => false ),
 		);
 	}
 
@@ -67,10 +68,29 @@ final class Safety_Widget extends Widget_Base {
 		return $p instanceof \WC_Product && ( 'publish' === $p->get_status() || current_user_can( 'edit_post', $id ) ) && ! apply_filters( 'hexa_hidden_post', false, $id ) ? $p : null;
 	}
 
+	/** Made-up information, for a page of examples. */
+	private static function sample( string $show ): string {
+		if ( 'notice' === $show ) {
+			return '<details class="hxa-eu__more"><summary>' . esc_html__( 'EU notice about the legal guarantee of conformity', 'hexaaddons' ) . '</summary><p>' . esc_html__( 'The official picture of the notice appears here.', 'hexaaddons' ) . '</p></details>';
+		}
+		$rows = array(
+			__( 'Producer', 'hexaaddons' )                        => 'Example Maker Ltd.<br>1 Factory Road, 00-004 Sampletown',
+			__( 'Responsible person in the EU', 'hexaaddons' )    => 'Example Representative GmbH<br>2 Sample Street, Berlin',
+			__( 'Product identifier', 'hexaaddons' )              => 'EX-1024',
+			__( 'Warnings and safety information', 'hexaaddons' ) => esc_html__( 'Keep out of reach of small children.', 'hexaaddons' ),
+		);
+		$html = '';
+		foreach ( $rows as $name => $value ) {
+			$html .= '<dt>' . esc_html( $name ) . '</dt><dd>' . $value . '</dd>';
+		}
+		return '<dl class="hxa-eu__list">' . $html . '</dl>';
+	}
+
 	public function render( array $data, string $class ): string {
 		$show = (string) ( $data['show'] ?? 'safety' );
 		$p    = 'notice' === $show ? null : self::product( (string) ( $data['product'] ?? '' ) );
 		$html = 'notice' === $show ? Info::notice_html() : ( $p ? ( 'label' === $show ? Info::label_html( $p ) : Info::safety_html( $p ) ) : '' );
+		$html = '' === $html && ! empty( $data['demo'] ) ? self::sample( $show ) : $html;
 		if ( '' === $html ) {
 			return str_contains( $class, 'hxb-preview' ) ? '<div class="' . esc_attr( $class ) . '"><p>' . esc_html__( 'The information appears here on the page of a product. Fill it in under HexaAddOns > Modules > Product information required in the EU and in the product.', 'hexaaddons' ) . '</p></div>' : '';
 		}
