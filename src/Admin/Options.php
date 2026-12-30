@@ -5,6 +5,7 @@ defined( 'ABSPATH' ) || exit;
 
 use HexaAddOns\Module;
 use HexaAddOns\Modules;
+use HexaAddOns\Site;
 
 /**
  * Settings of a module: one option per module (hexa_addons_set_<slug>), described by Module::options().
@@ -13,6 +14,8 @@ use HexaAddOns\Modules;
  * label, help, default, options (select), min / max (number), placeholder,
  * fallback (text used while the field is empty; shown as the placeholder, follows the site language),
  * translatable (own text can be translated with WPML / Polylang).
+ * shared (key of Site::get(): the field left empty takes this value of the whole site; 'shared_if' => only when that checkbox
+ * of the module is on). A picture or page that should stay empty all the same is stored as "-".
  * An image is the ID of a picture (or, with 'mime', of another file) in the media library.
  * Secrets are never printed back into the page; 'exact' => true keeps every character of them (passwords).
  * Rows are a list: 'cols' => fields as above (text, textarea, checkbox, select, number, or 'auto': a key given once),
@@ -51,7 +54,7 @@ final class Options {
 		$out    = array();
 		foreach ( $module ? $module->options() : array() as $key => $field ) {
 			if ( 'heading' !== $field['type'] ) {
-				$out[ $key ] = array_key_exists( $key, $stored ) ? $stored[ $key ] : self::fallback_value( $field );
+				$out[ $key ] = array_key_exists( $key, $stored ) ? $stored[ $key ] : ( 'color' === $field['type'] && '' !== self::shared( $field ) ? '' : self::fallback_value( $field ) );
 			}
 		}
 		return $out;
@@ -73,7 +76,12 @@ final class Options {
 			if ( ! array_key_exists( $key, $values ) ) {
 				continue;
 			}
-			if ( '' === $values[ $key ] && isset( $field['fallback'] ) ) {
+			if ( '' === $values[ $key ] && ( ! isset( $field['shared_if'] ) || ! empty( $values[ $field['shared_if'] ] ) ) ) {
+				$values[ $key ] = self::shared( $field );
+			}
+			if ( '' === $values[ $key ] && 'color' === $field['type'] ) {
+				$values[ $key ] = (string) self::fallback_value( $field );
+			} elseif ( '' === $values[ $key ] && isset( $field['fallback'] ) ) {
 				$values[ $key ] = (string) $field['fallback'];
 			} elseif ( ! empty( $field['translatable'] ) && '' !== $values[ $key ] ) {
 				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook of WPML (Polylang supports it too).
@@ -82,6 +90,37 @@ final class Options {
 		}
 		self::$memo[ $memo_key ] = $values;
 		return $values;
+	}
+
+	/** Value of the whole site for a field, or an empty string. @param array<string,mixed> $field */
+	private static function shared( array $field ): string {
+		return isset( $field['shared'] ) ? Site::get( (string) $field['shared'] ) : '';
+	}
+
+	/**
+	 * Modules drop their own logo and colours ("brand") or their own contact details ("contact") where the site has a value.
+	 *
+	 * @param mixed $part brand or contact.
+	 */
+	public static function follow_site( $part ): void {
+		\HexaBuilder\Core\Site_Data::reset();
+		foreach ( Modules::all() as $slug => $module ) {
+			$old = self::stored( $slug );
+			$new = $old;
+			foreach ( $old ? $module->options() : array() as $key => $field ) {
+				if ( '' !== self::shared( $field ) && Site::part( (string) $field['shared'] ) === $part ) {
+					$new[ $key ] = '';
+					if ( isset( $field['shared_if'] ) ) {
+						$new[ $field['shared_if'] ] = true;
+					}
+				}
+			}
+			if ( $new !== $old ) {
+				update_option( self::name( $slug ), $new, true );
+				self::reset();
+				$module->options_saved( $old, $new );
+			}
+		}
 	}
 
 	/** @param array<string,mixed> $field */
@@ -128,6 +167,10 @@ final class Options {
 					$value = '' === $value || ! is_numeric( $value ) ? (string) self::fallback_value( $field ) : (string) min( $field['max'] ?? PHP_INT_MAX, max( $field['min'] ?? 0, (int) $value ) );
 					break;
 				case 'color':
+					if ( isset( $field['shared'] ) && Site::available() && ( '' === $value || ! empty( $input[ $key . '__site' ] ) ) ) {
+						$value = '';
+						break;
+					}
 					$value = (string) ( sanitize_hex_color( $value ) ?: self::fallback_value( $field ) );
 					break;
 				case 'url':
@@ -137,10 +180,17 @@ final class Options {
 					$value = (string) ( is_email( $value ) ?: '' );
 					break;
 				case 'page':
+					if ( '-' === $value && isset( $field['shared'] ) ) {
+						break;
+					}
 					$value = (string) absint( $value );
 					$value = '0' !== $value && 'page' === get_post_type( (int) $value ) ? $value : '';
 					break;
 				case 'image':
+					if ( isset( $field['shared'] ) && ( '-' === $value || ! empty( $input[ $key . '__none' ] ) ) ) {
+						$value = '-';
+						break;
+					}
 					$value = (string) absint( $value );
 					$value = 'attachment' === get_post_type( (int) $value ) ? $value : '';
 					break;
@@ -240,8 +290,14 @@ final class Options {
 			echo 'checkbox' === $field['type'] ? esc_html( (string) $field['label'] ) : '<label for="' . esc_attr( $id ) . '">' . esc_html( (string) $field['label'] ) . '</label>';
 			echo '</th><td>';
 			self::control( $id, $key, $field, $values[ $key ] );
-			if ( ! empty( $field['help'] ) && 'checkbox' !== $field['type'] ) {
+			$site = isset( $field['shared'] ) && Site::available() && in_array( $field['type'], array( 'text', 'textarea', 'email', 'page' ), true );
+			$from = $site ? self::shared( $field ) : '';
+			if ( ! empty( $field['help'] ) && 'checkbox' !== $field['type'] && '' === $from ) {
 				echo '<p class="description">' . esc_html( (string) $field['help'] ) . '</p>';
+			}
+			if ( $site && ! isset( $field['shared_if'] ) ) {
+				$url = \HexaBuilder\Admin\Site_Screen::url( 'contact' );
+				echo '<p class="description">' . esc_html( '' !== $from ? __( 'Empty: the one for the whole site.', 'hexaaddons' ) : __( 'You can fill it in once for the whole site.', 'hexaaddons' ) ) . ' <a href="' . esc_url( $url ) . '">' . esc_html__( 'Open "Texts and contact"', 'hexaaddons' ) . '</a></p>';
 			}
 			echo '</td></tr>';
 		}
@@ -288,6 +344,9 @@ final class Options {
 		$name  = 'hxa[' . $key . ']';
 		$ph    = (string) ( $field['placeholder'] ?? $field['fallback'] ?? '' );
 		$value = is_scalar( $value ) ? $value : '';
+		$site  = isset( $field['shared'] ) && Site::available();
+		$from  = $site ? self::shared( $field ) : '';
+		$ph    = '' !== $from ? $from : $ph;
 		switch ( $field['type'] ) {
 			case 'checkbox':
 				echo '<label><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1"' . checked( (bool) $value, true, false ) . '> ' . esc_html( (string) ( $field['help'] ?? '' ) ) . '</label>';
@@ -306,19 +365,30 @@ final class Options {
 				echo '</select>';
 				break;
 			case 'page':
-				wp_dropdown_pages(
+				$none = (string) ( $field['none'] ?? __( '- none -', 'hexaaddons' ) );
+				$html = (string) wp_dropdown_pages(
 					array(
 						'name'              => esc_attr( $name ),
 						'id'                => esc_attr( $id ),
 						'selected'          => absint( $value ),
-						'show_option_none'  => esc_html( (string) ( $field['none'] ?? __( '- none -', 'hexaaddons' ) ) ),
+						/* translators: %s: title of a page */
+						'show_option_none'  => esc_html( $site ? ( absint( $from ) ? sprintf( __( '- the one for the whole site: %s -', 'hexaaddons' ), get_the_title( absint( $from ) ) ) : __( '- the one for the whole site (not chosen yet) -', 'hexaaddons' ) ) : $none ),
 						'option_none_value' => '',
+						'echo'              => 0,
 					)
 				);
+				echo $site ? (string) preg_replace( '~</option>~', '</option><option value="-"' . selected( $value, '-', false ) . '>' . esc_html( $none ) . '</option>', $html, 1 ) : $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress's own select with one more escaped option.
 				break;
 			case 'image':
 				$src = (string) wp_get_attachment_image_url( absint( $value ), 'medium' );
+				if ( $site ) {
+					$logo = '' === (string) $value ? (string) wp_get_attachment_image_url( absint( $from ), 'medium' ) : '';
+					echo '' !== $logo ? '<p><img alt="" src="' . esc_url( $logo ) . '" style="max-width:180px;max-height:80px"><br><span class="description">' . esc_html__( 'Now: the logo of the site.', 'hexaaddons' ) . '</span></p>' : '';
+				}
 				echo '<span data-hxa-image data-title="' . esc_attr( (string) ( $field['label'] ?? '' ) ) . '"><input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( (string) $value ) . '"><img alt="" src="' . esc_url( $src ) . '" style="display:' . ( '' === $src ? 'none' : 'block' ) . ';max-width:180px;max-height:180px;margin-bottom:8px"><button type="button" class="button" id="' . esc_attr( $id ) . '" data-choose>' . esc_html__( 'Choose a picture', 'hexaaddons' ) . '</button> <button type="button" class="button-link button-link-delete" data-remove' . ( '' === (string) $value ? ' hidden' : '' ) . '>' . esc_html__( 'Remove', 'hexaaddons' ) . '</button></span>';
+				if ( $site ) {
+					echo '<p><label><input type="checkbox" name="hxa[' . esc_attr( $key ) . '__none]" value="1"' . checked( $value, '-', false ) . '> ' . esc_html__( 'No picture, also not the logo of the site', 'hexaaddons' ) . '</label></p>';
+				}
 				break;
 			case 'secret':
 				$saved = '' !== (string) $value;
@@ -327,8 +397,15 @@ final class Options {
 					echo ' <label><input type="checkbox" name="hxa[' . esc_attr( $key ) . '__clear]" value="1"> ' . esc_html__( 'Remove', 'hexaaddons' ) . '</label>';
 				}
 				break;
+			case 'color':
+				$own = '' !== (string) $value ? (string) $value : ( '' !== $from ? $from : (string) self::fallback_value( $field ) );
+				echo '<input type="color" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $own ) . '"' . ( $site ? ' data-hxa-own-colour' : '' ) . '>';
+				if ( $site ) {
+					echo ' <label><input type="checkbox" name="hxa[' . esc_attr( $key ) . '__site]" value="1"' . checked( '' === (string) $value, true, false ) . '> ' . esc_html__( 'Colour of the site', 'hexaaddons' ) . '</label>';
+				}
+				break;
 			default:
-				$types = array( 'number' => 'number', 'color' => 'color', 'url' => 'url', 'email' => 'email', 'datetime' => 'datetime-local' );
+				$types = array( 'number' => 'number', 'url' => 'url', 'email' => 'email', 'datetime' => 'datetime-local' );
 				$type  = $types[ $field['type'] ] ?? 'text';
 				$attrs = '';
 				foreach ( array( 'min', 'max' ) as $a ) {

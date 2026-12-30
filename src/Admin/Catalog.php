@@ -21,6 +21,122 @@ final class Catalog {
 		'tools'   => array( 'access', 'login', 'age', 'cookies', 'blocker', 'code', 'smtp', 'maintenance', 'notice', 'scroll', 'share' ),
 	);
 
+	/** Lists a module has in the dashboard: content types, or a page. Templates have a column of their own (Pro\Tabs). */
+	public const LISTS = array(
+		'forms'      => array( 'hexa_form_entry' ),
+		'payments'   => array( 'hexa_payment' ),
+		'donations'  => array( 'hexa_drive' ),
+		'booking'    => array( 'hexa_booking', 'hexa_service', 'hexa_staff' ),
+		'quiz'       => array( 'hexa_quiz', 'hexa_quiz_lead' ),
+		'events'     => array( 'hexa_event' ),
+		'signup'     => array( 'hexa_signup' ),
+		'jobs'       => array( 'hexa_job' ),
+		'kb'         => array( 'hexa_doc' ),
+		'courses'    => array( 'hexa_course', 'hexa_lesson' ),
+		'locator'    => array( 'hexa_spot' ),
+		'opinions'   => array( 'hexa_opinion' ),
+		'types'      => array( 'hexa_type' ),
+		'members'    => array( 'hexa_plan', 'hexa-addons-members' ),
+		'extras'     => array( 'hexa_extras' ),
+		'discounts'  => array( 'hexa_discount' ),
+		'bundles'    => array( 'hexa_bundle' ),
+		'wholesale'  => array( 'hexa_wholesale' ),
+		'giftcards'  => array( 'hexa_giftcard' ),
+		'quote'      => array( 'hexa_quote' ),
+		'carts'      => array( 'hexa_cart' ),
+		'backstock'  => array( 'hexa_backstock' ),
+		'withdrawal' => array( 'hexa_withdrawal' ),
+	);
+
+	/** Lists where "pending" means that somebody waits for an answer: the menu shows how many. */
+	public const WAITING = array( 'hexa_booking', 'hexa_quote', 'hexa_withdrawal', 'hexa_opinion' );
+
+	/** Related modules that share one item of the menu; their screens are its tabs. */
+	private const HUBS = array(
+		'forms'     => array( 'forms', 'formspro', 'formlinks', 'newsletter' ),
+		'payments'  => array( 'payments', 'donations' ),
+		'prices'    => array( 'discounts', 'wholesale', 'omnibus' ),
+		'cart'      => array( 'sidecart', 'orderfields', 'carts' ),
+		'orders'    => array( 'withdrawal', 'orderpdf', 'tracking' ),
+		'events'    => array( 'events', 'signup' ),
+		'opinions'  => array( 'opinions', 'reviews' ),
+		'social'    => array( 'instagram', 'youtube' ),
+		'map'       => array( 'locator', 'map' ),
+		'types'     => array( 'types', 'fields' ),
+		'members'   => array( 'members', 'protect' ),
+		'login'     => array( 'account', 'login' ),
+		'files'     => array( 'folders', 'svg', 'tidy' ),
+		'ai'        => array( 'ai', 'agent' ),
+		'cookies'   => array( 'cookies', 'blocker' ),
+	);
+
+	/** @return array{label:string,modules:string[]}|null Group of related modules a module belongs to. */
+	public static function hub( string $slug ): ?array {
+		$labels = array(
+			'forms'    => __( 'Forms', 'hexaaddons' ),
+			'payments' => __( 'Payments and fundraisers', 'hexaaddons' ),
+			'prices'   => __( 'Prices and discounts', 'hexaaddons' ),
+			'cart'     => __( 'Cart and checkout', 'hexaaddons' ),
+			'orders'   => __( 'Orders', 'hexaaddons' ),
+			'events'   => __( 'Events', 'hexaaddons' ),
+			'opinions' => __( 'Reviews', 'hexaaddons' ),
+			'social'   => __( 'Instagram and YouTube', 'hexaaddons' ),
+			'map'      => __( 'Map and shop finder', 'hexaaddons' ),
+			'types'    => __( 'Content types and fields', 'hexaaddons' ),
+			'members'  => __( 'Access and membership', 'hexaaddons' ),
+			'login'    => __( 'Login and account', 'hexaaddons' ),
+			'files'    => __( 'Media and files', 'hexaaddons' ),
+			'ai'       => __( 'AI', 'hexaaddons' ),
+			'cookies'  => __( 'Cookie consent', 'hexaaddons' ),
+		);
+		foreach ( self::HUBS as $key => $slugs ) {
+			if ( in_array( $slug, $slugs, true ) ) {
+				$on = array_values( array_filter( $slugs, array( Modules::class, 'enabled' ) ) );
+				return array( 'label' => $labels[ $key ], 'modules' => $on ? $on : array( $slug ) );
+			}
+		}
+		return null;
+	}
+
+	/** What a widget is for, where the description of its module says too little. */
+	public static function widget_text( string $id ): string {
+		$texts = array(
+			'hxa/loop'               => __( 'A list, grid or strip of posts, products or your own content, with cards you design yourself.', 'hexaaddons' ),
+			'hxa/post-field'         => __( 'One piece of data of the entry in a card or a template: title, date, picture, excerpt, price.', 'hexaaddons' ),
+			'hxa/archive-title'      => __( 'The name of the category, tag or search in the template of a list.', 'hexaaddons' ),
+			'hxa/nav-menu'           => __( 'The menu of the site, with submenus, mega menu panels and a button on phones.', 'hexaaddons' ),
+			'hxa/site-logo'          => __( 'The logo of the site with a link to the home page.', 'hexaaddons' ),
+			'hxa/products'           => __( 'A list of products: newest, on sale, bestsellers or from chosen categories.', 'hexaaddons' ),
+			'hxa/product'            => __( 'One chosen product with its photo, price and button.', 'hexaaddons' ),
+			'hxa/product-categories' => __( 'Categories of the shop as tiles with pictures.', 'hexaaddons' ),
+			'hxa/mini-cart'          => __( 'The icon of the cart with the number of products. Good for the header.', 'hexaaddons' ),
+			'hxa/product-gallery'    => __( 'Photos of the product in the template of a product page.', 'hexaaddons' ),
+			'hxa/product-details'    => __( 'Price, description, stock, button and tabs in the template of a product page.', 'hexaaddons' ),
+			'hxa/shop-products'      => __( 'The list of products in the template of the shop and its categories.', 'hexaaddons' ),
+			'hxa/cart'               => __( 'The cart, for your own cart page.', 'hexaaddons' ),
+			'hxa/checkout'           => __( 'The checkout form, for your own checkout page.', 'hexaaddons' ),
+			'hxa/purchase'           => __( 'The summary of the order on the page after a purchase.', 'hexaaddons' ),
+			'hxa/shop-notices'       => __( 'The place where the shop shows its messages, for example "Added to the cart".', 'hexaaddons' ),
+			'hxa/field'              => __( 'One custom field from ACF, Meta Box or your own content types.', 'hexaaddons' ),
+			'hxa/field-rows'         => __( 'Rows of a repeated field, shown as a list or a table.', 'hexaaddons' ),
+			'hxa/wishlist'           => __( 'The list of products the customer has saved for later.', 'hexaaddons' ),
+			'hxa/compare'            => __( 'A table that compares the products the customer has chosen.', 'hexaaddons' ),
+			'hxa/shop-icon'          => __( 'An icon of the wish list or the comparison with a number. Good for the header.', 'hexaaddons' ),
+			'hxa/product-actions'    => __( 'Buttons "Add to the wish list", "Compare" and "Quick view" next to a product.', 'hexaaddons' ),
+			'hxa/shipping-bar'       => __( 'Shows how much is missing to free shipping.', 'hexaaddons' ),
+			'hxa/events'             => __( 'Events as a calendar, a list or cards.', 'hexaaddons' ),
+			'hxa/event-details'      => __( 'Date, place and price of the event on its page.', 'hexaaddons' ),
+			'hxa/login'              => __( 'Forms for logging in, signing up and a forgotten password.', 'hexaaddons' ),
+			'hxa/account'            => __( 'The account of a customer: details, orders, bookings and downloads.', 'hexaaddons' ),
+			'hxa/account-link'       => __( 'A "Log in" link that changes to the name of the customer. Good for the header.', 'hexaaddons' ),
+			'hxa/opinions'           => __( 'Shows the reviews you have approved.', 'hexaaddons' ),
+			'hxa/opinion-form'       => __( 'A form in which a customer leaves a review.', 'hexaaddons' ),
+			'hxa/jobs'               => __( 'The list of open job offers.', 'hexaaddons' ),
+			'hxa/job-form'           => __( 'An application form for a job offer.', 'hexaaddons' ),
+		);
+		return $texts[ $id ] ?? '';
+	}
+
 	private const MODULE_ICONS = array(
 		'forms'       => 'mail',
 		'formspro'    => 'clipboard-list',

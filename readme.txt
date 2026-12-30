@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.14.0
+Stable tag: 0.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ HexaAddOns adds modules to HexaBuilder (Free or PRO, version 1.8.0 or newer). Ev
 * Consent checkbox with a link to your privacy policy page.
 * Spam protection without outside services and without cookies: a hidden honeypot field, a minimum time to fill in the form and a limit of messages per visitor.
 * The recipient address and the fields are kept on the server: the page only carries a key, so nobody can send mail to another address by changing the page.
-* E-mail to you with Reply-To set to the sender. Messages saved under HexaAddOns > Messages, CSV export, automatic deletion after 180 days, export and erasure of personal data in Tools > Privacy. IP addresses are not saved.
+* E-mail to you with Reply-To set to the sender. Messages saved under HexaAddOns > Forms, CSV export, automatic deletion after 180 days, export and erasure of personal data in Tools > Privacy. IP addresses are not saved.
 * Light: the form's CSS and JavaScript load only on pages that use it.
 
 = Cookie banner =
@@ -157,6 +157,13 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.15.0 =
+* Modules are in the common HexaApp menu of HexaBuilder 1.18.0 / PRO 2.12.0. Lists and settings that belong together are tabs of one screen, for example forms, messages and newsletter.
+* Every module has a "?" that says what it is for, what can be set and which widgets it adds. Free and PRO modules are listed separately.
+* New switch "Show in the left menu" in every module.
+* The logo, colours, company name, contact details, address for notifications and terms come from the settings of the site. A module can still have its own.
+* Works as before with older versions of HexaBuilder, only without the common menu.
 
 = 0.14.0 =
 * New module "Question about age": a window that asks whether the visitor is old enough, on the whole site, on chosen pages and categories or on chosen products. The answer is kept in the browser, so cached pages work.

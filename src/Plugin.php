@@ -34,6 +34,7 @@ final class Plugin {
 		foreach ( Modules::enabled_modules() as $module ) {
 			$module->init();
 		}
+		Admin\App_Menu::init(); // the HexaApp menu is in the top bar of the site too.
 		if ( is_admin() ) {
 			add_filter( 'hexa_widget_icon', array( Admin\Catalog::class, 'widget_icon' ), 10, 2 );
 			add_filter( 'hexa_widget_is_pro', array( Admin\Catalog::class, 'widget_is_pro' ), 10, 2 );

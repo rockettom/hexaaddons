@@ -2,6 +2,13 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.15.0
+* Modules are in the common HexaApp menu of HexaBuilder 1.18.0 / PRO 2.12.0. Lists and settings that belong together are tabs of one screen, for example forms, messages and newsletter.
+* Every module has a "?" that says what it is for, what can be set and which widgets it adds. Free and PRO modules are listed separately.
+* New switch "Show in the left menu" in every module.
+* The logo, colours, company name, contact details, address for notifications and terms come from the settings of the site. A module can still have its own.
+* Works as before with older versions of HexaBuilder, only without the common menu.
+
 ## 0.14.0
 * New module "Question about age": a window that asks whether the visitor is old enough, on the whole site, on chosen pages and categories or on chosen products. The answer is kept in the browser, so cached pages work.
 

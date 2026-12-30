@@ -27,14 +27,14 @@ final class Module extends \HexaAddOns\Module {
 			'after'     => array( 'type' => 'number', 'label' => __( 'Appears after scrolling (px)', 'hexaaddons' ), 'default' => '600', 'min' => 50, 'max' => 5000 ),
 			'position'  => array( 'type' => 'select', 'label' => __( 'Position', 'hexaaddons' ), 'default' => 'right', 'options' => array( 'right' => __( 'Bottom right', 'hexaaddons' ), 'left' => __( 'Bottom left', 'hexaaddons' ), 'center' => __( 'Bottom centre', 'hexaaddons' ) ) ),
 			'shape'     => array( 'type' => 'select', 'label' => __( 'Shape', 'hexaaddons' ), 'default' => 'circle', 'options' => array( 'circle' => __( 'Circle', 'hexaaddons' ), 'rounded' => __( 'Rounded corners (without the ring)', 'hexaaddons' ) ) ),
-			'bg'        => array( 'type' => 'color', 'label' => __( 'Button colour', 'hexaaddons' ), 'default' => '#111827' ),
-			'color'     => array( 'type' => 'color', 'label' => __( 'Arrow colour', 'hexaaddons' ), 'default' => '#ffffff' ),
+			'bg'        => array( 'type' => 'color', 'shared' => 'secondary', 'label' => __( 'Button colour', 'hexaaddons' ), 'default' => '#111827' ),
+			'color'     => array( 'type' => 'color', 'shared' => 'on_secondary', 'label' => __( 'Arrow colour', 'hexaaddons' ), 'default' => '#ffffff' ),
 			'devices'   => array( 'type' => 'select', 'label' => __( 'Devices', 'hexaaddons' ), 'default' => 'all', 'options' => array( 'all' => __( 'All', 'hexaaddons' ), 'mobile' => __( 'Phones only', 'hexaaddons' ), 'desktop' => __( 'Computers and tablets only', 'hexaaddons' ) ) ),
 			'h_bar'     => array( 'type' => 'heading', 'label' => __( 'Reading progress', 'hexaaddons' ) ),
 			'bar'       => array( 'type' => 'select', 'label' => __( 'Progress bar', 'hexaaddons' ), 'default' => 'no', 'options' => array( 'no' => __( 'Do not show', 'hexaaddons' ), 'post' => __( 'On posts', 'hexaaddons' ), 'single' => __( 'On posts, pages and other single content', 'hexaaddons' ), 'all' => __( 'Everywhere', 'hexaaddons' ) ) ),
 			'bar_place' => array( 'type' => 'select', 'label' => __( 'Place of the bar', 'hexaaddons' ), 'default' => 'top', 'options' => array( 'top' => __( 'Top edge of the screen', 'hexaaddons' ), 'bottom' => __( 'Bottom edge of the screen', 'hexaaddons' ) ) ),
 			'bar_size'  => array( 'type' => 'number', 'label' => __( 'Thickness (px)', 'hexaaddons' ), 'default' => '4', 'min' => 1, 'max' => 20 ),
-			'bar_color' => array( 'type' => 'color', 'label' => __( 'Bar colour', 'hexaaddons' ), 'default' => '#2563eb' ),
+			'bar_color' => array( 'type' => 'color', 'shared' => 'primary', 'label' => __( 'Bar colour', 'hexaaddons' ), 'default' => '#2563eb' ),
 		);
 	}
 
