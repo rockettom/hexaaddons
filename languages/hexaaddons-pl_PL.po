@@ -3802,3 +3802,19 @@ msgstr "Z całej strony"
 
 msgid "Show the phone number and the e-mail address from \"Texts and contact\""
 msgstr "Pokaż numer telefonu i adres e-mail z „Teksty i kontakt”"
+
+
+msgid "Show an example when there is nothing to show yet (made-up data, for a page of examples)"
+msgstr "Pokaż przykład, gdy nie ma jeszcze nic do pokazania (zmyślone dane, na stronę z przykładami)"
+
+msgid "EU notice about the legal guarantee of conformity"
+msgstr "Informacja UE o ustawowej gwarancji zgodności towaru z umową"
+
+msgid "The official picture of the notice appears here."
+msgstr "Tu pojawia się oficjalny obrazek tej informacji."
+
+msgid "Keep out of reach of small children."
+msgstr "Przechowywać poza zasięgiem małych dzieci."
+
+msgid "The information appears here on the page of a product. Fill it in under HexaAddOns > Modules > Product information required in the EU and in the product."
+msgstr "Informacje pojawiają się tu na stronie produktu. Uzupełnij je w HexaAddOns > Moduły > Informacje o produkcie wymagane w UE oraz w produkcie."
