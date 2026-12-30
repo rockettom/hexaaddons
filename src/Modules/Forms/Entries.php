@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 use HexaAddOns\Bridge;
 
 /**
- * Saved messages: a private post type listed under HexaAddOns > Messages, CSV export,
+ * Saved messages: a private post type listed under HexaAddOns > Forms > Messages, CSV export,
  * automatic deletion after a set time, personal data export and erasure (Tools > Privacy).
  */
 final class Entries {

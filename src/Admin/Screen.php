@@ -58,6 +58,10 @@ final class Screen {
 			$states[ $slug ] = ! empty( $raw[ $slug ] );
 		}
 		Modules::save( $states );
+		if ( ! empty( $_POST['left_shown'] ) ) {
+			$left = isset( $_POST['left'] ) && is_array( $_POST['left'] ) ? array_map( 'sanitize_key', array_keys( wp_unslash( $_POST['left'] ) ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only the keys are used, cleaned here.
+			update_option( App_Menu::LEFT, array_values( array_intersect( array_keys( Modules::all() ), $left ) ), true );
+		}
 		wp_safe_redirect( self::url( array( 'hexa_saved' => 1 ) ) );
 		exit;
 	}
@@ -82,6 +86,9 @@ final class Screen {
 		}
 		$input = isset( $_POST['hxa'] ) && is_array( $_POST['hxa'] ) ? wp_unslash( $_POST['hxa'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized field by field in Options::sanitize().
 		Options::save( $module, $input );
+		if ( ! empty( $_POST['left_shown'] ) ) {
+			App_Menu::pin( $slug, ! empty( $_POST['left'] ) );
+		}
 		wp_safe_redirect( self::url( array( 'module' => $slug, 'hexa_saved' => 1 ) ) );
 		exit;
 	}
@@ -90,7 +97,7 @@ final class Screen {
 		$locked = ! self::can_edit( $module );
 		?>
 		<div class="wrap">
-			<h1><?php echo esc_html( $module->title() ); ?></h1>
+			<h1><?php echo esc_html( $module->title() ); ?> <?php echo App_Menu::shared() ? \HexaBuilder\Admin\Help_Page::button( App_Menu::help_url( $module->slug() ), $module->title() ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped there. ?></h1>
 			<p><a href="<?php echo esc_url( self::url() ); ?>">&larr; <?php esc_html_e( 'All modules', 'hexaaddons' ); ?></a></p>
 			<?php if ( isset( $_GET['hexa_saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'hexaaddons' ); ?></p></div>
@@ -119,6 +126,10 @@ final class Screen {
 				<?php wp_nonce_field( 'hexa_addons_options_' . $module->slug() ); ?>
 				<fieldset<?php echo $locked ? ' disabled' : ''; ?>>
 					<?php Options::render( $module ); ?>
+					<?php if ( App_Menu::shared() ) : ?>
+						<h2><?php esc_html_e( 'Menu', 'hexaaddons' ); ?></h2>
+						<p><input type="hidden" name="left_shown" value="1"><label><input type="checkbox" name="left" value="1" <?php checked( in_array( $module->slug(), App_Menu::pinned(), true ) ); ?>> <?php esc_html_e( 'Show in the left menu, below HexaAddOns', 'hexaaddons' ); ?></label></p>
+					<?php endif; ?>
 					<?php submit_button(); ?>
 				</fieldset>
 			</form>
@@ -141,13 +152,14 @@ final class Screen {
 		$pro     = 'pro' === $module->tier();
 		$parts   = (array) preg_split( '/(?<=\.)(?<!\bnp\.|e\.g\.|\btj\.|\bitp\.)\s+(?=\p{Lu})/u', trim( $module->description() ), 2 );
 		$id      = 'hxa-m-' . $slug;
+		$menu    = App_Menu::shared();
 		?>
 		<div class="hxa-adm__card<?php echo $on ? '' : ' is-off'; ?>" data-tier="<?php echo $pro ? 'pro' : 'free'; ?>" data-basic="<?php echo in_array( $slug, Modules::BASIC, true ) ? '1' : ''; ?>" data-search="<?php echo esc_attr( $module->title() . ' ' . $module->description() . ' ' . $group . ' ' . $slug ); ?>">
 			<?php echo Catalog::module_svg( $slug ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- bundled SVG. ?>
 			<div class="hxa-adm__text">
-				<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $module->title() ); ?></label><?php echo $pro ? '<span class="hxa-adm__pro">PRO</span>' : ''; ?>
+				<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $module->title() ); ?></label><?php echo $pro ? '<span class="hxa-adm__pro">PRO</span>' : '<span class="hxa-adm__pro hxa-adm__pro--free">Free</span>'; ?>
 				<p><?php echo esc_html( (string) $parts[0] ); ?></p>
-				<?php if ( ! empty( $parts[1] ) ) : ?>
+				<?php if ( ! empty( $parts[1] ) && ! $menu ) : ?>
 					<details><summary><?php esc_html_e( 'More', 'hexaaddons' ); ?></summary><p><?php echo esc_html( (string) $parts[1] ); ?></p></details>
 				<?php endif; ?>
 				<?php if ( '' !== $problem ) : ?>
@@ -158,7 +170,11 @@ final class Screen {
 				<?php if ( $module->options() ) : ?>
 					<a href="<?php echo esc_url( self::url( array( 'module' => $slug ) ) ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: module name */ __( 'Settings: %s', 'hexaaddons' ), $module->title() ) ); ?>"><?php esc_html_e( 'Settings', 'hexaaddons' ); ?></a>
 				<?php endif; ?>
+				<?php if ( $menu ) : ?>
+					<label class="hxa-adm__left"><input type="checkbox" name="left[<?php echo esc_attr( $slug ); ?>]" value="1" <?php checked( in_array( $slug, App_Menu::pinned(), true ) ); ?>> <?php esc_html_e( 'Show in the left menu', 'hexaaddons' ); ?></label>
+				<?php endif; ?>
 			</div>
+			<?php echo $menu ? \HexaBuilder\Admin\Help_Page::button( App_Menu::help_url( $slug ), $module->title() ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped there. ?>
 			<input type="checkbox" class="hxa-adm__switch" id="<?php echo esc_attr( $id ); ?>" name="modules[<?php echo esc_attr( $slug ); ?>]" value="1" <?php checked( $on ); ?>>
 		</div>
 		<?php
@@ -171,6 +187,11 @@ final class Screen {
 		$chosen = Modules::get( sanitize_key( wp_unslash( $_GET['module'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which settings to show.
 		if ( null !== $chosen && $chosen->options() ) {
 			self::render_options( $chosen );
+			return;
+		}
+		$about = Modules::get( sanitize_key( wp_unslash( $_GET['help'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which description to show.
+		if ( null !== $about && App_Menu::shared() ) {
+			App_Menu::help( $about );
 			return;
 		}
 		$filters = array(
@@ -207,17 +228,26 @@ final class Screen {
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="hexa_addons_modules">
 				<?php wp_nonce_field( 'hexa_addons_modules' ); ?>
-				<?php foreach ( Catalog::groups() as $group ) : ?>
-					<section class="hxa-adm__group">
-						<h2><?php echo esc_html( $group['label'] ); ?> <small><?php echo count( $group['modules'] ); ?></small></h2>
-						<div class="hxa-adm__grid">
-							<?php
-							foreach ( $group['modules'] as $slug => $module ) {
-								self::render_card( $slug, $module, $group['label'] );
-							}
-							?>
-						</div>
-					</section>
+				<?php echo App_Menu::shared() ? '<input type="hidden" name="left_shown" value="1">' : ''; ?>
+				<?php foreach ( array( 'free' => 'Free', 'pro' => 'PRO' ) as $tier => $name ) : ?>
+					<?php
+					foreach ( Catalog::groups() as $group ) :
+						$modules = array_filter( $group['modules'], static fn( Module $m ): bool => $tier === $m->tier() );
+						if ( ! $modules ) {
+							continue;
+						}
+						?>
+						<section class="hxa-adm__group">
+							<h2><span class="hxa-adm__pro<?php echo 'free' === $tier ? ' hxa-adm__pro--free' : ''; ?>"><?php echo esc_html( $name ); ?></span> <?php echo esc_html( $group['label'] ); ?> <small><?php echo count( $modules ); ?></small></h2>
+							<div class="hxa-adm__grid">
+								<?php
+								foreach ( $modules as $slug => $module ) {
+									self::render_card( $slug, $module, $group['label'] );
+								}
+								?>
+							</div>
+						</section>
+					<?php endforeach; ?>
 				<?php endforeach; ?>
 				<p class="hxa-adm__none" role="status" hidden><?php esc_html_e( 'No modules found.', 'hexaaddons' ); ?></p>
 				<div class="hxa-adm__save"><?php submit_button( __( 'Save modules', 'hexaaddons' ) ); ?></div>

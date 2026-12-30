@@ -68,8 +68,8 @@ final class Module extends \HexaAddOns\Module {
 			),
 			'color_bg'      => array( 'type' => 'color', 'label' => __( 'Background', 'hexaaddons' ), 'default' => '#ffffff' ),
 			'color_text'    => array( 'type' => 'color', 'label' => __( 'Text colour', 'hexaaddons' ), 'default' => '#1f2937' ),
-			'color_btn'     => array( 'type' => 'color', 'label' => __( 'Buttons', 'hexaaddons' ), 'default' => '#1d4ed8' ),
-			'color_btntext' => array( 'type' => 'color', 'label' => __( 'Button text', 'hexaaddons' ), 'default' => '#ffffff' ),
+			'color_btn'     => array( 'type' => 'color', 'shared' => 'primary', 'label' => __( 'Buttons', 'hexaaddons' ), 'default' => '#1d4ed8' ),
+			'color_btntext' => array( 'type' => 'color', 'shared' => 'on_primary', 'label' => __( 'Button text', 'hexaaddons' ), 'default' => '#ffffff' ),
 			'reopen'        => array(
 				'type'    => 'select',
 				'label'   => __( 'Button to change the choice', 'hexaaddons' ),

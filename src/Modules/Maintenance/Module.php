@@ -41,7 +41,7 @@ final class Module extends \HexaAddOns\Module {
 			'page'    => array( 'type' => 'page', 'label' => __( 'Page to show', 'hexaaddons' ), 'none' => __( '- ready-made page with the texts below -', 'hexaaddons' ), 'help' => __( 'A published page. The "Canvas" template of HexaBuilder hides the header and footer of the theme.', 'hexaaddons' ) ),
 			'title'   => array( 'type' => 'text', 'label' => __( 'Title', 'hexaaddons' ), 'fallback' => __( 'We will be right back', 'hexaaddons' ), 'translatable' => true ),
 			'text'    => array( 'type' => 'textarea', 'label' => __( 'Text', 'hexaaddons' ), 'fallback' => __( 'We are working on the site. Please come back soon.', 'hexaaddons' ), 'translatable' => true ),
-			'color'   => array( 'type' => 'color', 'label' => __( 'Background', 'hexaaddons' ), 'default' => '#0f172a' ),
+			'color'   => array( 'type' => 'color', 'shared' => 'secondary', 'label' => __( 'Background', 'hexaaddons' ), 'default' => '#0f172a' ),
 			'token'   => array(
 				'type'  => 'text',
 				'label' => __( 'Preview link password', 'hexaaddons' ),

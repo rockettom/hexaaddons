@@ -28,7 +28,7 @@ final class Module extends \HexaAddOns\Module {
 		return array(
 			'bar'       => array( 'type' => 'checkbox', 'label' => __( 'Check on the site', 'hexaaddons' ), 'default' => true, 'help' => __( 'Show "Check accessibility" in the bar at the top of the site, for people who can edit pages', 'hexaaddons' ) ),
 			'head'      => array( 'type' => 'heading', 'label' => __( 'Accessibility statement', 'hexaaddons' ), 'help' => __( 'Fill in the fields, save, then use the button above to create the page as a draft. Read it, correct it and publish it yourself. Public institutions usually have to use the official form of their country instead.', 'hexaaddons' ) ),
-			'name'      => array( 'type' => 'text', 'label' => __( 'Name of the company or institution', 'hexaaddons' ) ),
+			'name'      => array( 'type' => 'text', 'shared' => 'company', 'label' => __( 'Name of the company or institution', 'hexaaddons' ) ),
 			'state'     => array(
 				'type'    => 'select',
 				'label'   => __( 'State of the site', 'hexaaddons' ),
@@ -51,8 +51,8 @@ final class Module extends \HexaAddOns\Module {
 					'out'  => __( 'Examination by another company', 'hexaaddons' ),
 				),
 			),
-			'email'     => array( 'type' => 'email', 'label' => __( 'E-mail for reports', 'hexaaddons' ) ),
-			'phone'     => array( 'type' => 'text', 'label' => __( 'Phone', 'hexaaddons' ) ),
+			'email'     => array( 'type' => 'email', 'shared' => 'email', 'label' => __( 'E-mail for reports', 'hexaaddons' ) ),
+			'phone'     => array( 'type' => 'text', 'shared' => 'phone', 'label' => __( 'Phone', 'hexaaddons' ) ),
 			'authority' => array( 'type' => 'textarea', 'label' => __( 'Where a complaint can be made', 'hexaaddons' ), 'rows' => 3, 'help' => __( 'Name and address of the authority that supervises accessibility in your country. Check it on an official website.', 'hexaaddons' ) ),
 		);
 	}

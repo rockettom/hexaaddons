@@ -16,6 +16,11 @@
 		}
 	} );
 
+	// Settings of a module: choosing a colour of its own switches off "Colour of the site".
+	document.addEventListener( 'input', function ( e ) {
+		if ( e.target.hasAttribute( 'data-hxa-own-colour' ) ) e.target.parentNode.querySelector( 'input[type=checkbox]' ).checked = false;
+	} );
+
 	// Settings of a module: a picture from the media library.
 	document.addEventListener( 'click', function ( e ) {
 		var box = e.target.closest( '[data-hxa-image]' );

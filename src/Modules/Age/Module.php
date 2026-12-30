@@ -40,10 +40,10 @@ final class Module extends \HexaAddOns\Module {
 			'leave' => array( 'type' => 'url', 'label' => __( 'Or send them to this address', 'hexaaddons' ), 'placeholder' => 'https://', 'help' => __( 'Empty: the text above and a link to the home page, if the question is not asked there.', 'hexaaddons' ) ),
 			'days'  => array( 'type' => 'number', 'label' => __( 'Remember the answer (days)', 'hexaaddons' ), 'default' => '30', 'min' => 0, 'max' => 365, 'help' => __( '0 = until the browser is closed.', 'hexaaddons' ) ),
 			'h_look' => array( 'type' => 'heading', 'label' => __( 'Appearance', 'hexaaddons' ) ),
-			'logo'  => array( 'type' => 'image', 'label' => __( 'Logo', 'hexaaddons' ) ),
+			'logo'  => array( 'type' => 'image', 'shared' => 'logo', 'label' => __( 'Logo', 'hexaaddons' ) ),
 			'back'  => array( 'type' => 'select', 'label' => __( 'Page behind the window', 'hexaaddons' ), 'default' => 'full', 'options' => array( 'full' => __( 'Fully covered', 'hexaaddons' ), 'blur' => __( 'Blurred', 'hexaaddons' ) ) ),
-			'bg'    => array( 'type' => 'color', 'label' => __( 'Background', 'hexaaddons' ), 'default' => '#111827' ),
-			'btn'   => array( 'type' => 'color', 'label' => __( 'Button colour', 'hexaaddons' ), 'default' => '#1d4ed8' ),
+			'bg'    => array( 'type' => 'color', 'shared' => 'secondary_white', 'label' => __( 'Background', 'hexaaddons' ), 'default' => '#111827' ),
+			'btn'   => array( 'type' => 'color', 'shared' => 'primary_white', 'label' => __( 'Button colour', 'hexaaddons' ), 'default' => '#1d4ed8' ),
 		);
 	}
 

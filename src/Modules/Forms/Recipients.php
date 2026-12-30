@@ -4,7 +4,7 @@ namespace HexaAddOns\Modules\Forms;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Addresses that forms may send to: the site's admin e-mail and the addresses an administrator used in a form.
+ * Addresses that forms may send to: the site's own address for notifications (or the admin e-mail) and the addresses an administrator used in a form.
  * Without this, anyone who may edit a page (e.g. a contributor) could make the site send mail to any address.
  */
 final class Recipients {
@@ -22,12 +22,12 @@ final class Recipients {
 	 * @param string $wanted Address set in the form ('' = the site's admin e-mail).
 	 */
 	public static function resolve( string $wanted ): string {
-		return '' !== $wanted && self::allowed( $wanted ) ? $wanted : (string) get_option( 'admin_email' );
+		return '' !== $wanted && self::allowed( $wanted ) ? $wanted : \HexaAddOns\Site::notify();
 	}
 
 	public static function allowed( string $email ): bool {
 		$email = strtolower( $email );
-		$ok    = strtolower( (string) get_option( 'admin_email' ) ) === $email || in_array( $email, self::all(), true );
+		$ok    = in_array( $email, array( strtolower( (string) get_option( 'admin_email' ) ), strtolower( \HexaAddOns\Site::notify() ) ), true ) || in_array( $email, self::all(), true );
 		/**
 		 * May forms send messages to this address?
 		 *
