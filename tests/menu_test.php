@@ -99,6 +99,29 @@ Modules::save( array_fill_keys( array_keys( Modules::all() ), false ) );
 $ok( 'modules that are off are not in the menu', 1 === count( $list() ) );
 Modules::save( array_fill_keys( array_keys( Modules::all() ), true ) );
 
+// The screen of a module that shares an item of the menu shows the name of the item.
+$wrong = array();
+$hubs  = new ReflectionClassConstant( Catalog::class, 'HUBS' );
+foreach ( $hubs->getValue() as $key => $slugs ) {
+	$slug = $slugs[0];
+	$hub  = Catalog::hub( $slug );
+	foreach ( Catalog::LISTS[ $slug ] ?? array() as $type ) {
+		if ( ! post_type_exists( $type ) ) {
+			continue;
+		}
+		$GLOBALS['pagenow'] = 'edit.php';
+		$GLOBALS['typenow'] = $type;
+		$_GET['post_type']  = $type;
+		ob_start();
+		App_Menu::tabs();
+		$html = (string) ob_get_clean();
+		str_contains( $html, esc_html( $hub['label'] ) ) || ( $wrong[] = $key );
+		break;
+	}
+}
+unset( $_GET['post_type'], $GLOBALS['typenow'] );
+$ok( 'every shared screen shows the name from the menu ' . implode( ', ', $wrong ), ! $wrong );
+
 // "?": every module and widget of ours says what it is for.
 $none = array();
 foreach ( Modules::all() as $module ) {

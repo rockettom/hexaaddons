@@ -2,6 +2,9 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.15.1
+* Fix: a screen that shares an item of the HexaApp menu with other modules (for example "Orders", "Cart and checkout", "Cookie consent") shows the name of that item above its tabs, so the name in the menu and on the screen agree.
+
 ## 0.15.0
 * Modules are in the common HexaApp menu of HexaBuilder 1.18.0 / PRO 2.12.0. Lists and settings that belong together are tabs of one screen, for example forms, messages and newsletter.
 * Every module has a "?" that says what it is for, what can be set and which widgets it adds. Free and PRO modules are listed separately.
