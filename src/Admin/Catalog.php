@@ -17,7 +17,7 @@ final class Catalog {
 		'look'    => array( 'headline', 'marquee', 'backgrounds', 'flip', 'lottie', 'darkmode', 'carousel', 'motion' ),
 		'content' => array( 'gallery', 'map', 'locator', 'reviews', 'pricelist', 'pdf', 'flipbook', 'audio', 'events', 'signup', 'instagram', 'youtube', 'jobs', 'kb', 'courses', 'tables', 'svg', 'opinions' ),
 		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'types', 'popups', 'account', 'protect', 'members', 'transfer', 'duplicate', 'tidy', 'folders', 'brand', 'ai', 'agent' ),
-		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'labels', 'omnibus', 'wholesale', 'discounts', 'bundles', 'withdrawal', 'orderfields', 'orderpdf', 'tracking', 'extras', 'quote', 'giftcards', 'carts', 'backstock', 'feeds', 'euinfo' ),
+		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'labels', 'omnibus', 'wholesale', 'discounts', 'bundles', 'withdrawal', 'orderfields', 'orderpdf', 'tracking', 'extras', 'quote', 'giftcards', 'carts', 'backstock', 'feeds', 'euinfo', 'rates', 'vies', 'invoices', 'pickup', 'p24' ),
 		'tools'   => array( 'access', 'login', 'age', 'cookies', 'blocker', 'code', 'smtp', 'maintenance', 'notice', 'scroll', 'share', 'captcha', 'gsignin', 'activity', 'legal', 'toolbar' ),
 	);
 
@@ -64,10 +64,10 @@ final class Catalog {
 	/** Related modules that share one item of the menu; their screens are its tabs. */
 	private const HUBS = array(
 		'forms'     => array( 'forms', 'formspro', 'formlinks', 'newsletter' ),
-		'payments'  => array( 'payments', 'donations' ),
-		'prices'    => array( 'discounts', 'wholesale', 'omnibus' ),
-		'cart'      => array( 'sidecart', 'orderfields', 'carts' ),
-		'orders'    => array( 'withdrawal', 'orderpdf', 'tracking' ),
+		'payments'  => array( 'payments', 'donations', 'p24' ),
+		'prices'    => array( 'discounts', 'wholesale', 'omnibus', 'rates' ),
+		'cart'      => array( 'sidecart', 'orderfields', 'carts', 'vies', 'pickup' ),
+		'orders'    => array( 'withdrawal', 'orderpdf', 'tracking', 'invoices' ),
 		'events'    => array( 'events', 'signup' ),
 		'opinions'  => array( 'opinions', 'reviews' ),
 		'social'    => array( 'instagram', 'youtube' ),
@@ -112,6 +112,7 @@ final class Catalog {
 	public static function widget_text( string $id ): string {
 		$texts = array(
 			'hxa/access-toolbar'     => __( 'A panel for visitors: bigger text, high contrast, underlined links, a readable font and stopped animations.', 'hexaaddons' ),
+			'hxa/rates'              => __( 'A table of exchange rates of the National Bank of Poland for the currencies you choose.', 'hexaaddons' ),
 			'hxa/loop'               => __( 'A list, grid or strip of posts, products or your own content, with cards you design yourself.', 'hexaaddons' ),
 			'hxa/post-field'         => __( 'One piece of data of the entry in a card or a template: title, date, picture, excerpt, price.', 'hexaaddons' ),
 			'hxa/archive-title'      => __( 'The name of the category, tag or search in the template of a list.', 'hexaaddons' ),
@@ -221,6 +222,11 @@ final class Catalog {
 		'orderpdf'    => 'printer',
 		'labels'      => 'tag',
 		'tracking'    => 'package-search',
+		'rates'       => 'coins',
+		'vies'        => 'badge-check',
+		'invoices'    => 'receipt',
+		'pickup'      => 'map-pin',
+		'p24'         => 'landmark',
 		'donations'   => 'hand-heart',
 		'folders'     => 'folder-tree',
 		'locator'     => 'map-pinned',
@@ -246,6 +252,7 @@ final class Catalog {
 		'hxa/headline'           => 'sparkles',
 		'hxa/price-list'         => 'utensils',
 		'hxa/share'              => 'share-2',
+		'hxa/rates'              => 'coins',
 		'hxa/access-toolbar'     => 'a-large-small',
 		'hxa/marquee'            => 'move-horizontal',
 		'hxa/pdf'                => 'file-type',

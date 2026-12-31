@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.17.0
+Stable tag: 0.18.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -157,6 +157,9 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.18.0 =
+* The module list, the menu and the icons know the five new modules of HexaAddOns PRO (exchange rates, VIES, invoices, pickup points, Przelewy24).
 
 = 0.17.0 =
 * New module "Captcha": Cloudflare Turnstile, hCaptcha or Google reCAPTCHA (checkbox) on forms, login, registration, lost password, comments and checkout. If the service does not answer, the visitor is let through (can be changed).
