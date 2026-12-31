@@ -18,7 +18,7 @@ final class Catalog {
 		'content' => array( 'gallery', 'map', 'locator', 'reviews', 'pricelist', 'pdf', 'flipbook', 'audio', 'events', 'signup', 'instagram', 'youtube', 'jobs', 'kb', 'courses', 'tables', 'svg', 'opinions' ),
 		'site'    => array( 'header', 'templates', 'loop', 'filters', 'search', 'fields', 'types', 'popups', 'account', 'protect', 'members', 'transfer', 'duplicate', 'tidy', 'folders', 'brand', 'ai', 'agent' ),
 		'shop'    => array( 'woo', 'shoplists', 'sidecart', 'swatches', 'labels', 'omnibus', 'wholesale', 'discounts', 'bundles', 'withdrawal', 'orderfields', 'orderpdf', 'tracking', 'extras', 'quote', 'giftcards', 'carts', 'backstock', 'feeds', 'euinfo' ),
-		'tools'   => array( 'access', 'login', 'age', 'cookies', 'blocker', 'code', 'smtp', 'maintenance', 'notice', 'scroll', 'share' ),
+		'tools'   => array( 'access', 'login', 'age', 'cookies', 'blocker', 'code', 'smtp', 'maintenance', 'notice', 'scroll', 'share', 'captcha', 'gsignin', 'activity', 'legal', 'toolbar' ),
 	);
 
 	/** Lists a module has in the dashboard: content types, or a page. Templates have a column of their own (Pro\Tabs). */
@@ -46,7 +46,17 @@ final class Catalog {
 		'carts'      => array( 'hexa_cart' ),
 		'backstock'  => array( 'hexa_backstock' ),
 		'withdrawal' => array( 'hexa_withdrawal' ),
+		'activity'   => array( 'hexa-addons-activity' ),
 	);
+
+	/** Name of a screen of a module that is not a list of a content type. */
+	public static function page_label( string $page ): string {
+		$names = array(
+			'hexa-addons-members'  => __( 'Members', 'hexaaddons' ),
+			'hexa-addons-activity' => __( 'Activity log', 'hexaaddons' ),
+		);
+		return $names[ $page ] ?? $page;
+	}
 
 	/** Lists where "pending" means that somebody waits for an answer: the menu shows how many. */
 	public const WAITING = array( 'hexa_booking', 'hexa_quote', 'hexa_withdrawal', 'hexa_opinion' );
@@ -64,7 +74,7 @@ final class Catalog {
 		'map'       => array( 'locator', 'map' ),
 		'types'     => array( 'types', 'fields' ),
 		'members'   => array( 'members', 'protect' ),
-		'login'     => array( 'account', 'login' ),
+		'login'     => array( 'account', 'login', 'gsignin', 'captcha' ),
 		'files'     => array( 'folders', 'svg', 'tidy' ),
 		'ai'        => array( 'ai', 'agent' ),
 		'cookies'   => array( 'cookies', 'blocker' ),
@@ -101,6 +111,7 @@ final class Catalog {
 	/** What a widget is for, where the description of its module says too little. */
 	public static function widget_text( string $id ): string {
 		$texts = array(
+			'hxa/access-toolbar'     => __( 'A panel for visitors: bigger text, high contrast, underlined links, a readable font and stopped animations.', 'hexaaddons' ),
 			'hxa/loop'               => __( 'A list, grid or strip of posts, products or your own content, with cards you design yourself.', 'hexaaddons' ),
 			'hxa/post-field'         => __( 'One piece of data of the entry in a card or a template: title, date, picture, excerpt, price.', 'hexaaddons' ),
 			'hxa/archive-title'      => __( 'The name of the category, tag or search in the template of a list.', 'hexaaddons' ),
@@ -220,6 +231,11 @@ final class Catalog {
 		'giftcards'   => 'gift',
 		'quiz'        => 'list-checks',
 		'age'         => 'cake',
+		'captcha'     => 'shield-check',
+		'gsignin'     => 'user-round-check',
+		'activity'    => 'scroll-text',
+		'legal'       => 'scale',
+		'toolbar'     => 'a-large-small',
 		'wholesale'   => 'warehouse',
 		'kb'          => 'library',
 		'courses'     => 'graduation-cap',
@@ -230,6 +246,7 @@ final class Catalog {
 		'hxa/headline'           => 'sparkles',
 		'hxa/price-list'         => 'utensils',
 		'hxa/share'              => 'share-2',
+		'hxa/access-toolbar'     => 'a-large-small',
 		'hxa/marquee'            => 'move-horizontal',
 		'hxa/pdf'                => 'file-type',
 		'hxa/audio'              => 'headphones',

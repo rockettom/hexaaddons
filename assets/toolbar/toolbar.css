@@ -1,0 +1,22 @@
+/* HexaAddOns - accessibility toolbar */
+html.hxa-tb-text{font-size:125%}
+html.hxa-tb-text-2{font-size:150%}
+html.hxa-tb-contrast body,html.hxa-tb-contrast body *:not(img):not(svg):not(video){background-color:#000!important;color:#fff!important;border-color:#fff!important}
+html.hxa-tb-contrast a,html.hxa-tb-contrast a *{color:#ff0!important}
+html.hxa-tb-links a{text-decoration:underline!important}
+html.hxa-tb-font body,html.hxa-tb-font body *{font-family:Verdana,Arial,sans-serif!important;letter-spacing:.02em;line-height:1.7}
+html.hxa-tb-motion *,html.hxa-tb-motion *::before,html.hxa-tb-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.hxa-tb{font:16px/1.4 system-ui,sans-serif;color:#111}
+.hxa-tb--float{position:fixed;bottom:20px;z-index:99990}
+.hxa-tb--left{left:20px}.hxa-tb--right{right:20px}
+.hxa-tb .hxa-tb__open{display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:2px solid #fff;border-radius:50%;background:#1d4ed8;color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.hxa-tb__panel{margin-top:8px;padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+.hxa-tb--float .hxa-tb__panel{position:absolute;bottom:56px;min-width:220px}
+.hxa-tb--right .hxa-tb__panel{right:0}
+.hxa-tb__panel[hidden]{display:none}
+.hxa-tb__panel ul{margin:0;padding:0;list-style:none}
+.hxa-tb__panel li{margin:0 0 6px;padding:0}
+.hxa-tb .hxa-tb__opt{display:block;width:100%;min-height:40px;padding:6px 12px;border:2px solid #1d4ed8;border-radius:8px;background:#fff;color:#1d4ed8;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.hxa-tb .hxa-tb__opt[aria-pressed=true]{background:#1d4ed8;color:#fff}
+.hxa-tb .hxa-tb__opt:focus-visible,.hxa-tb .hxa-tb__open:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+html.hxa-tb-contrast .hxa-tb__panel,html.hxa-tb-contrast .hxa-tb .hxa-tb__opt{background:#000!important;color:#fff!important;border-color:#fff!important}
