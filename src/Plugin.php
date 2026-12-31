@@ -115,6 +115,7 @@ final class Plugin {
 		'kb'         => 'site',
 		'courses'    => 'site',
 		'toolbar'    => 'site',
+		'rates'      => 'shop',
 	);
 
 	/**

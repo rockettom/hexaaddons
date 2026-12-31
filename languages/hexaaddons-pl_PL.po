@@ -4443,3 +4443,7 @@ msgstr "Zresetuj"
 
 msgid "A panel for visitors: bigger text, high contrast, underlined links, a readable font and stopped animations."
 msgstr "Panel dla odwiedzających: większy tekst, wysoki kontrast, podkreślone linki, czytelna czcionka i zatrzymane animacje."
+
+
+msgid "A table of exchange rates of the National Bank of Poland for the currencies you choose."
+msgstr "Tabela kursów walut Narodowego Banku Polskiego dla wybranych walut."

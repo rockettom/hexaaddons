@@ -2,6 +2,9 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.18.0
+* The module list, the menu and the icons know the five new modules of HexaAddOns PRO (exchange rates, VIES, invoices, pickup points, Przelewy24).
+
 ## 0.17.0
 * New module "Captcha": Cloudflare Turnstile, hCaptcha or Google reCAPTCHA (checkbox) on forms, login, registration, lost password, comments and checkout. If the service does not answer, the visitor is let through (can be changed).
 * New module "Sign in with Google": a button on the login and registration forms; accounts are made or matched only for a verified e-mail.
