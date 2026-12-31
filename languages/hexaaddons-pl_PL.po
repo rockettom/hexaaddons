@@ -3818,3 +3818,628 @@ msgstr "Przechowywać poza zasięgiem małych dzieci."
 
 msgid "The information appears here on the page of a product. Fill it in under HexaAddOns > Modules > Product information required in the EU and in the product."
 msgstr "Informacje pojawiają się tu na stronie produktu. Uzupełnij je w HexaAddOns > Moduły > Informacje o produkcie wymagane w UE oraz w produkcie."
+
+
+msgid "[%s] Important change on the site"
+msgstr "[%s] Ważna zmiana na stronie"
+
+msgid "The system"
+msgstr "System"
+
+msgid "Order %d"
+msgstr "Zamówienie %d"
+
+msgid "Activity log"
+msgstr "Dziennik zmian"
+
+msgid "Time (UTC)"
+msgstr "Czas (UTC)"
+
+msgid "What"
+msgstr "Co"
+
+msgid "Internet address"
+msgstr "Adres internetowy"
+
+msgid "Writes down who published, changed or deleted pages and posts, who signed in, which plugins were switched on or updated, which important settings changed and how orders moved. Filters, export to CSV and an e-mail about the most serious events."
+msgstr "Zapisuje, kto opublikował, zmienił lub usunął strony i wpisy, kto się zalogował, które wtyczki włączono lub zaktualizowano, które ważne ustawienia się zmieniły i jak przechodziły zamówienia. Filtry, eksport do CSV i e-mail o najpoważniejszych zdarzeniach."
+
+msgid "Passwords and keys are never written down. The log keeps the name of a person and, if you wish, a shortened internet address, so mention it in your privacy policy. It is part of the export and the erasing of personal data in WordPress."
+msgstr "Hasła i klucze nigdy nie są zapisywane. Dziennik przechowuje nazwę osoby i, jeśli chcesz, skrócony adres internetowy, więc wspomnij o tym w polityce prywatności. Jest częścią eksportu i usuwania danych osobowych w WordPressie."
+
+msgid "Keep entries (days)"
+msgstr "Przechowuj wpisy (dni)"
+
+msgid "Shortened (the last part is cut off)"
+msgstr "Skrócony (ostatnia część jest obcięta)"
+
+msgid "Not written down"
+msgstr "Nie zapisywany"
+
+msgid "Whole"
+msgstr "Cały"
+
+msgid "What to write down"
+msgstr "Co zapisywać"
+
+msgid "Pages, posts and templates"
+msgstr "Strony, wpisy i szablony"
+
+msgid "People: new accounts, deleted accounts, change of a role"
+msgstr "Osoby: nowe konta, usunięte konta, zmiana roli"
+
+msgid "Logging in and wrong passwords"
+msgstr "Logowanie i błędne hasła"
+
+msgid "Plugins and themes"
+msgstr "Wtyczki i motywy"
+
+msgid "Important settings"
+msgstr "Ważne ustawienia"
+
+msgid "Orders of the shop (change of the status)"
+msgstr "Zamówienia sklepu (zmiana statusu)"
+
+msgid "Tell me at once about"
+msgstr "Powiadom mnie od razu o"
+
+msgid "A new administrator, a person who becomes an administrator, a plugin that is installed or switched on. The e-mail goes to the address for notifications of the site."
+msgstr "Nowy administrator, osoba, która zostaje administratorem, wtyczka, która jest zainstalowana lub włączona. E-mail trafia na adres do powiadomień strony."
+
+msgid "Pages and posts"
+msgstr "Strony i wpisy"
+
+msgid "People"
+msgstr "Osoby"
+
+msgid "Logging in"
+msgstr "Logowanie"
+
+msgid "Themes"
+msgstr "Motywy"
+
+msgid "WordPress"
+msgstr "WordPress"
+
+msgid "All kinds"
+msgstr "Wszystkie rodzaje"
+
+msgid "Search"
+msgstr "Szukaj"
+
+msgid "Filter"
+msgstr "Filtruj"
+
+msgid "Export to CSV"
+msgstr "Eksportuj do CSV"
+
+msgid "Time"
+msgstr "Czas"
+
+msgid "Person"
+msgstr "Osoba"
+
+msgid "Details"
+msgstr "Szczegóły"
+
+msgid "Nothing written down yet."
+msgstr "Nic jeszcze nie zapisano."
+
+msgid "Delete the whole log?"
+msgstr "Usunąć cały dziennik?"
+
+msgid "Please confirm that you are not a robot."
+msgstr "Potwierdź, że nie jesteś robotem."
+
+msgid "The check that you are not a robot failed. Please try again."
+msgstr "Sprawdzenie, że nie jesteś robotem, nie powiodło się. Spróbuj ponownie."
+
+msgid "Comment not sent"
+msgstr "Komentarz nie został wysłany"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "Stops robots in contact forms, logging in, signing up, forgotten passwords, comments and the checkout of the shop, with Cloudflare Turnstile, hCaptcha or reCAPTCHA (the checkbox version). The service you choose receives the address and browser data of the visitor, so mention it in your privacy policy."
+msgstr "Zatrzymuje roboty w formularzach kontaktowych, logowaniu, rejestracji, przypominaniu hasła, komentarzach i kasie sklepu, za pomocą Cloudflare Turnstile, hCaptcha lub reCAPTCHA (wersja z polem wyboru). Wybrana usługa dostaje adres i dane przeglądarki odwiedzającego, więc wspomnij o tym w polityce prywatności."
+
+msgid "Make a free account at the service, add this site, and paste the site key and the secret key here. Nothing is checked until both keys are saved. If you ever lock yourself out, add this line to wp-config.php: define( 'HEXA_ADDONS_CAPTCHA_OFF', true );"
+msgstr "Załóż darmowe konto w usłudze, dodaj tę stronę i wklej tu klucz strony oraz klucz tajny. Nic nie jest sprawdzane, dopóki oba klucze nie zostaną zapisane. Jeśli kiedyś się zablokujesz, dodaj do wp-config.php wiersz: define( 'HEXA_ADDONS_CAPTCHA_OFF', true );"
+
+msgid "None (switched off)"
+msgstr "Brak (wyłączone)"
+
+msgid "Site key"
+msgstr "Klucz strony"
+
+msgid "Secret key"
+msgstr "Klucz tajny"
+
+msgid "Contact forms"
+msgstr "Formularze kontaktowe"
+
+msgid "The forms made with the HexaAddOns form widget"
+msgstr "Formularze zrobione widgetem formularza HexaAddOns"
+
+msgid "The login screen of WordPress and the login form of WooCommerce"
+msgstr "Ekran logowania WordPressa i formularz logowania WooCommerce"
+
+msgid "Signing up"
+msgstr "Rejestracja"
+
+msgid "Forgotten password"
+msgstr "Zapomniane hasło"
+
+msgid "Only for people who are not logged in"
+msgstr "Tylko dla osób niezalogowanych"
+
+msgid "Checkout of the shop"
+msgstr "Kasa sklepu"
+
+msgid "The classic checkout form of WooCommerce. A checkout with blocks is not covered."
+msgstr "Klasyczny formularz kasy WooCommerce. Kasa z blokami nie jest objęta."
+
+msgid "Load the service"
+msgstr "Ładuj usługę"
+
+msgid "When the form comes into view (less loading for people who only read)"
+msgstr "Gdy formularz pojawi się w widoku (mniej ładowania dla osób, które tylko czytają)"
+
+msgid "With the page"
+msgstr "Razem ze stroną"
+
+msgid "If the service does not answer"
+msgstr "Jeśli usługa nie odpowiada"
+
+msgid "Let people in when the service is out of order, instead of blocking everybody"
+msgstr "Wpuszczaj ludzi, gdy usługa nie działa, zamiast blokować wszystkich"
+
+msgid "Sign in with Google"
+msgstr "Zaloguj się przez Google"
+
+msgid "Signing in with Google did not work. Please try again."
+msgstr "Logowanie przez Google nie powiodło się. Spróbuj ponownie."
+
+msgid "Google has not confirmed your e-mail address, so we cannot sign you in."
+msgstr "Google nie potwierdziło Twojego adresu e-mail, więc nie możemy Cię zalogować."
+
+msgid "There is no account for this e-mail address. Sign up first."
+msgstr "Nie ma konta z tym adresem e-mail. Najpierw się zarejestruj."
+
+msgid "This account cannot be opened with Google. Please log in with your password."
+msgstr "Tego konta nie można otworzyć przez Google. Zaloguj się hasłem."
+
+msgid "This account is linked to a different Google account."
+msgstr "To konto jest połączone z innym kontem Google."
+
+msgid "Signing in with Google was cancelled."
+msgstr "Logowanie przez Google zostało anulowane."
+
+msgid "Adds the button \"Sign in with Google\" to the login and sign-up forms, also of WooCommerce. A person whose e-mail address Google has confirmed gets in without another password. Accounts of editors and administrators are not opened this way unless you allow it."
+msgstr "Dodaje przycisk „Zaloguj się przez Google” do formularzy logowania i rejestracji, także WooCommerce. Osoba, której adres e-mail potwierdziło Google, wchodzi bez kolejnego hasła. Konta redaktorów i administratorów nie są tak otwierane, chyba że na to pozwolisz."
+
+msgid "In the Google Cloud console make an \"OAuth client ID\" of the type \"Web application\" and paste this address as an authorised redirect address: %s. Then copy the client ID and the secret here."
+msgstr "W konsoli Google Cloud utwórz „OAuth client ID” typu „Web application” i wklej ten adres jako dozwolony adres przekierowania: %s. Potem skopiuj tu identyfikator klienta i klucz tajny."
+
+msgid "Client ID"
+msgstr "Identyfikator klienta"
+
+msgid "Client secret"
+msgstr "Klucz tajny klienta"
+
+msgid "New people"
+msgstr "Nowe osoby"
+
+msgid "Make an account for a person who has none yet (the role below). When it is off, only people who already have an account can use the button."
+msgstr "Zakładaj konto osobie, która jeszcze go nie ma (rola poniżej). Gdy wyłączone, przycisku mogą używać tylko osoby, które już mają konto."
+
+msgid "Role of a new account"
+msgstr "Rola nowego konta"
+
+msgid "The default role of the site"
+msgstr "Domyślna rola strony"
+
+msgid "Subscriber"
+msgstr "Subskrybent"
+
+msgid "Customer (WooCommerce)"
+msgstr "Klient (WooCommerce)"
+
+msgid "Staff"
+msgstr "Zespół"
+
+msgid "Also let people who can edit the site (authors, editors, administrators, shop managers) sign in with Google"
+msgstr "Pozwól też logować się przez Google osobom, które mogą edytować stronę (autorzy, redaktorzy, administratorzy, kierownicy sklepu)"
+
+msgid "Text of the button"
+msgstr "Tekst przycisku"
+
+msgid "Legal texts"
+msgstr "Teksty prawne"
+
+msgid "Answer a few questions and get drafts of the privacy policy, the cookie policy, the terms of a shop and the information about returns, as pages in draft. The data of your company are taken from the settings of the site. The texts are a starting point, not legal advice: have them checked before you publish."
+msgstr "Odpowiedz na kilka pytań i dostań szkice polityki prywatności, polityki cookies, regulaminu sklepu i informacji o zwrotach, jako strony w wersji roboczej. Dane firmy są brane z ustawień strony. Teksty są punktem wyjścia, nie poradą prawną: zanim je opublikujesz, daj je do sprawdzenia."
+
+msgid "Fill in the fields, save, then use the buttons above to create the pages as drafts. What is missing is marked in the text. Read every page, correct it and publish it yourself. The texts follow the law of the European Union; for another country ask a lawyer there."
+msgstr "Wypełnij pola, zapisz, potem użyj przycisków powyżej, by utworzyć strony jako wersje robocze. Czego brakuje, jest zaznaczone w tekście. Przeczytaj każdą stronę, popraw ją i opublikuj samodzielnie. Teksty opierają się na prawie Unii Europejskiej; dla innego kraju zapytaj tamtejszego prawnika."
+
+msgid "Who you are"
+msgstr "Kim jesteś"
+
+msgid "Name of the company or person"
+msgstr "Nazwa firmy lub osoby"
+
+msgid "Tax number"
+msgstr "Numer podatkowy"
+
+msgid "Law of"
+msgstr "Prawo"
+
+msgid "European Union (general)"
+msgstr "Unia Europejska (ogólne)"
+
+msgid "Poland"
+msgstr "Polska"
+
+msgid "What the site does with data of people"
+msgstr "Co strona robi z danymi osób"
+
+msgid "Accounts of visitors"
+msgstr "Konta odwiedzających"
+
+msgid "Newsletter"
+msgstr "Newsletter"
+
+msgid "Shop (orders of goods)"
+msgstr "Sklep (zamówienia towarów)"
+
+msgid "Statistics of visits (for example Google Analytics)"
+msgstr "Statystyki odwiedzin (na przykład Google Analytics)"
+
+msgid "Advertising and pixels (for example Meta Pixel)"
+msgstr "Reklamy i piksele (na przykład Meta Pixel)"
+
+msgid "Companies that receive data"
+msgstr "Firmy, które dostają dane"
+
+msgid "One per line, with what they do, for example: Hosting company X: hosting of the site."
+msgstr "Po jednej w wierszu, z tym, co robią, na przykład: Firma hostingowa X: hosting strony."
+
+msgid "How long messages from forms are kept"
+msgstr "Jak długo przechowywane są wiadomości z formularzy"
+
+msgid "e.g. 12 months"
+msgstr "np. 12 miesięcy"
+
+msgid "Ways to pay"
+msgstr "Sposoby płatności"
+
+msgid "One per line, for example: card, BLIK, bank transfer."
+msgstr "Po jednym w wierszu, na przykład: karta, BLIK, przelew."
+
+msgid "Ways of delivery and time"
+msgstr "Sposoby dostawy i czas"
+
+msgid "One per line, for example: courier, 1-2 working days."
+msgstr "Po jednym w wierszu, na przykład: kurier, 1-2 dni robocze."
+
+msgid "Who pays for the return of goods"
+msgstr "Kto płaci za zwrot towaru"
+
+msgid "The buyer"
+msgstr "Kupujący"
+
+msgid "The seller"
+msgstr "Sprzedawca"
+
+msgid "Cookie policy"
+msgstr "Polityka cookies"
+
+msgid "Terms of the shop"
+msgstr "Regulamin sklepu"
+
+msgid "Information about returns"
+msgstr "Informacja o zwrotach"
+
+msgid "Create: %s (draft)"
+msgstr "Utwórz: %s (wersja robocza)"
+
+msgid "Edit the last one: %s"
+msgstr "Edytuj ostatnią: %s"
+
+msgid "Unknown document."
+msgstr "Nieznany dokument."
+
+msgid "A draft made by HexaAddOns. It is not legal advice. Fill in what is marked, have the text checked, then remove this note and publish the page."
+msgstr "Szkic przygotowany przez HexaAddOns. To nie jest porada prawna. Uzupełnij zaznaczone miejsca, daj tekst do sprawdzenia, potem usuń tę uwagę i opublikuj stronę."
+
+msgid "address"
+msgstr "adres"
+
+msgid "Date of this text: %s."
+msgstr "Data tego tekstu: %s."
+
+msgid "This policy explains what we do with the personal data of the people who use this site, and what rights they have."
+msgstr "Ta polityka wyjaśnia, co robimy z danymi osobowymi osób korzystających z tej strony i jakie mają prawa."
+
+msgid "Who is responsible for your data"
+msgstr "Kto odpowiada za Twoje dane"
+
+msgid "What we do with data, why and on what basis"
+msgstr "Co robimy z danymi, po co i na jakiej podstawie"
+
+msgid "Contact forms: your name, e-mail address and message, to answer you. Basis: our legitimate interest in answering questions (Article 6(1)(f) of the GDPR), or steps before a contract that you ask for (Article 6(1)(b))."
+msgstr "Formularze kontaktowe: Twoje imię, adres e-mail i wiadomość, aby Ci odpowiedzieć. Podstawa: nasz prawnie uzasadniony interes w odpowiadaniu na pytania (art. 6 ust. 1 lit. f RODO) lub działania przed zawarciem umowy, o które prosisz (art. 6 ust. 1 lit. b)."
+
+msgid "We keep the messages for %s."
+msgstr "Przechowujemy wiadomości przez %s."
+
+msgid "how long messages are kept"
+msgstr "jak długo przechowywane są wiadomości"
+
+msgid "Comments: the name, e-mail address and text you write, to show your comment and fight spam. Basis: your consent (Article 6(1)(a)) given by sending the comment."
+msgstr "Komentarze: imię, adres e-mail i tekst, który piszesz, aby pokazać Twój komentarz i walczyć ze spamem. Podstawa: Twoja zgoda (art. 6 ust. 1 lit. a) wyrażona przez wysłanie komentarza."
+
+msgid "Accounts: the data you give when you sign up and the history of your use of the account, to run the account. Basis: the contract about the account (Article 6(1)(b))."
+msgstr "Konta: dane, które podajesz przy rejestracji, i historia korzystania z konta, aby prowadzić konto. Podstawa: umowa o konto (art. 6 ust. 1 lit. b)."
+
+msgid "Newsletter: your e-mail address, to send you the newsletter until you sign out. Basis: your consent (Article 6(1)(a)). You can sign out in every message."
+msgstr "Newsletter: Twój adres e-mail, aby wysyłać Ci newsletter do czasu wypisania się. Podstawa: Twoja zgoda (art. 6 ust. 1 lit. a). Możesz się wypisać w każdej wiadomości."
+
+msgid "Orders: your name, address, e-mail, phone and the data of the order, to carry out the order and deliver it. Basis: the contract (Article 6(1)(b)). We keep the documents of the sale as long as the law about accounting and taxes requires (Article 6(1)(c)) and for the time in which claims can be made (Article 6(1)(f))."
+msgstr "Zamówienia: Twoje imię i nazwisko, adres, e-mail, telefon i dane zamówienia, aby zrealizować zamówienie i je dostarczyć. Podstawa: umowa (art. 6 ust. 1 lit. b). Dokumenty sprzedaży przechowujemy tak długo, jak wymaga prawo o rachunkowości i podatkach (art. 6 ust. 1 lit. c) oraz przez czas, w którym można zgłaszać roszczenia (art. 6 ust. 1 lit. f)."
+
+msgid "Statistics: data about how the site is used, to improve it. Basis: your consent (Article 6(1)(a)), given in the cookie banner."
+msgstr "Statystyki: dane o tym, jak strona jest używana, aby ją ulepszać. Podstawa: Twoja zgoda (art. 6 ust. 1 lit. a), wyrażona w banerze cookies."
+
+msgid "Advertising: data about your visit, to show our ads and to measure them. Basis: your consent (Article 6(1)(a)), given in the cookie banner."
+msgstr "Reklamy: dane o Twojej wizycie, aby pokazywać nasze reklamy i je mierzyć. Podstawa: Twoja zgoda (art. 6 ust. 1 lit. a), wyrażona w banerze cookies."
+
+msgid "Technical data of the visit (the internet address, the time and the browser), to keep the site safe and working. Basis: our legitimate interest (Article 6(1)(f))."
+msgstr "Dane techniczne wizyty (adres internetowy, czas i przeglądarka), aby strona była bezpieczna i działała. Podstawa: nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f)."
+
+msgid "Who gets the data"
+msgstr "Kto dostaje dane"
+
+msgid "We use companies that work for us and process data on our orders, for example for hosting, e-mail, payments or delivery. We give data to others only when the law requires it."
+msgstr "Korzystamy z firm, które pracują dla nas i przetwarzają dane w naszym imieniu, na przykład w zakresie hostingu, poczty, płatności lub dostawy. Innym podmiotom dajemy dane tylko wtedy, gdy wymaga tego prawo."
+
+msgid "list of the companies that receive data and what they do"
+msgstr "lista firm, które dostają dane, i co robią"
+
+msgid "If a company processes data outside the European Economic Area, it happens on the basis of a decision of the European Commission or of standard contractual clauses."
+msgstr "Jeśli firma przetwarza dane poza Europejskim Obszarem Gospodarczym, odbywa się to na podstawie decyzji Komisji Europejskiej lub standardowych klauzul umownych."
+
+msgid "check which of your services do it"
+msgstr "sprawdź, które z Twoich usług to robią"
+
+msgid "Your rights"
+msgstr "Twoje prawa"
+
+msgid "to see your data and get a copy of it,"
+msgstr "wglądu do swoich danych i otrzymania ich kopii,"
+
+msgid "to have wrong data corrected and to have data deleted,"
+msgstr "poprawiania błędnych danych i usunięcia danych,"
+
+msgid "to limit the use of your data and to object to it,"
+msgstr "ograniczenia przetwarzania danych i sprzeciwu wobec niego,"
+
+msgid "to move your data to another company,"
+msgstr "przeniesienia danych do innej firmy,"
+
+msgid "to take back a consent at any time; this does not change what was done before,"
+msgstr "wycofania zgody w każdej chwili; nie zmienia to tego, co zrobiono wcześniej,"
+
+msgid "to complain to the authority that supervises data protection."
+msgstr "złożenia skargi do organu nadzorującego ochronę danych."
+
+msgid "To use these rights write to us at the address above."
+msgstr "Aby skorzystać z tych praw, napisz do nas na adres powyżej."
+
+msgid "In Poland the authority is the President of the Personal Data Protection Office (Prezes Urzędu Ochrony Danych Osobowych), ul. Stawki 2, 00-193 Warsaw."
+msgstr "W Polsce organem jest Prezes Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa."
+
+msgid "name and address of your data protection authority"
+msgstr "nazwa i adres Twojego organu ochrony danych"
+
+msgid "We do not make decisions about you only by automated means."
+msgstr "Nie podejmujemy wobec Ciebie decyzji wyłącznie w sposób zautomatyzowany."
+
+msgid "Cookies are small files that a site saves in your browser. This page says which ones we use and how you can change your choice."
+msgstr "Pliki cookies to małe pliki, które strona zapisuje w Twojej przeglądarce. Ta strona mówi, z których korzystamy i jak możesz zmienić swój wybór."
+
+msgid "Kinds of cookies"
+msgstr "Rodzaje plików cookies"
+
+msgid "Necessary: they make the site work, for example keep you logged in or remember what is in the cart. They do not need your consent."
+msgstr "Niezbędne: sprawiają, że strona działa, na przykład utrzymują Cię zalogowanego lub pamiętają, co jest w koszyku. Nie wymagają Twojej zgody."
+
+msgid "Preferences: they remember your choices, for example the language."
+msgstr "Preferencje: pamiętają Twoje wybory, na przykład język."
+
+msgid "Statistics: they show us how the site is used. We use them only with your consent."
+msgstr "Statystyki: pokazują nam, jak strona jest używana. Używamy ich tylko za Twoją zgodą."
+
+msgid "Marketing: they are used to show ads and to measure them. We use them only with your consent."
+msgstr "Marketing: służą do pokazywania reklam i ich mierzenia. Używamy ich tylko za Twoją zgodą."
+
+msgid "How to change your choice"
+msgstr "Jak zmienić swój wybór"
+
+msgid "You can open the settings of cookies again at any time with the button on the site or with this link:"
+msgstr "Ustawienia plików cookies możesz otworzyć ponownie w każdej chwili przyciskiem na stronie lub tym linkiem:"
+
+msgid "Change the settings of cookies"
+msgstr "Zmień ustawienia plików cookies"
+
+msgid "You can also delete cookies or block them in your browser."
+msgstr "Możesz też usunąć pliki cookies lub zablokować je w przeglądarce."
+
+msgid "Cookies on this site"
+msgstr "Pliki cookies na tej stronie"
+
+msgid "woocommerce_cart_hash, woocommerce_items_in_cart, wp_woocommerce_session_*: the cart and the session of the shop. Necessary. They last until the end of the session or two days."
+msgstr "woocommerce_cart_hash, woocommerce_items_in_cart, wp_woocommerce_session_*: koszyk i sesja sklepu. Niezbędne. Trwają do końca sesji lub dwa dni."
+
+msgid "wordpress_logged_in_*, wordpress_sec_*, wp-settings-*: logging in. Necessary. They last until the end of the session or a few weeks."
+msgstr "wordpress_logged_in_*, wordpress_sec_*, wp-settings-*: logowanie. Niezbędne. Trwają do końca sesji lub kilka tygodni."
+
+msgid "the other cookies of your site: name, who sets it, what it is for, how long it lasts"
+msgstr "pozostałe pliki cookies Twojej strony: nazwa, kto je ustawia, do czego służą, jak długo trwają"
+
+msgid "1. The seller"
+msgstr "1. Sprzedawca"
+
+msgid "2. Orders"
+msgstr "2. Zamówienia"
+
+msgid "Prices in the shop are given with taxes. An order is made by choosing goods, giving the data needed for the delivery and the payment and confirming the order. The contract is made when we confirm that we accept the order."
+msgstr "Ceny w sklepie podane są z podatkami. Zamówienie składa się, wybierając towary, podając dane potrzebne do dostawy i płatności oraz potwierdzając zamówienie. Umowa zostaje zawarta, gdy potwierdzimy przyjęcie zamówienia."
+
+msgid "3. Payment"
+msgstr "3. Płatność"
+
+msgid "ways to pay"
+msgstr "sposoby płatności"
+
+msgid "4. Delivery"
+msgstr "4. Dostawa"
+
+msgid "ways of delivery, their price and time"
+msgstr "sposoby dostawy, ich cena i czas"
+
+msgid "Please check the parcel when you receive it. If it is damaged, tell the courier and us at once."
+msgstr "Sprawdź paczkę przy odbiorze. Jeśli jest uszkodzona, od razu powiedz o tym kurierowi i nam."
+
+msgid "5. Withdrawal from the contract"
+msgstr "5. Odstąpienie od umowy"
+
+msgid "A consumer can withdraw from the contract within 14 days without giving a reason. The details are in the information about returns."
+msgstr "Konsument może odstąpić od umowy w ciągu 14 dni bez podania przyczyny. Szczegóły są w informacji o zwrotach."
+
+msgid "link to the page with the information about returns"
+msgstr "link do strony z informacją o zwrotach"
+
+msgid "6. Complaints"
+msgstr "6. Reklamacje"
+
+msgid "The seller is responsible for a lack of conformity of the goods with the contract on the terms of the Polish Consumer Rights Act and the Civil Code. The seller answers for it for two years from the delivery of the goods. A complaint can be sent to the e-mail address or the postal address given above. We answer within 14 days."
+msgstr "Sprzedawca odpowiada za brak zgodności towaru z umową na zasadach polskiej ustawy o prawach konsumenta i Kodeksu cywilnego. Odpowiada za to przez dwa lata od dostarczenia towaru. Reklamację można wysłać na adres e-mail lub adres pocztowy podany powyżej. Odpowiadamy w ciągu 14 dni."
+
+msgid "The seller is responsible for a lack of conformity of the goods with the contract on the terms of the law of the consumer's country, at least for two years from the delivery of the goods. A complaint can be sent to the e-mail address or the postal address given above. We answer without delay."
+msgstr "Sprzedawca odpowiada za brak zgodności towaru z umową na zasadach prawa kraju konsumenta, co najmniej przez dwa lata od dostarczenia towaru. Reklamację można wysłać na adres e-mail lub adres pocztowy podany powyżej. Odpowiadamy bez zbędnej zwłoki."
+
+msgid "check the time in which you answer"
+msgstr "sprawdź czas, w którym odpowiadasz"
+
+msgid "7. Personal data"
+msgstr "7. Dane osobowe"
+
+msgid "We process personal data as described in the privacy policy."
+msgstr "Przetwarzamy dane osobowe tak, jak opisano w polityce prywatności."
+
+msgid "link to the privacy policy"
+msgstr "link do polityki prywatności"
+
+msgid "8. Final provisions"
+msgstr "8. Postanowienia końcowe"
+
+msgid "A consumer may use out-of-court ways of solving disputes, for example mediation or a procedure before a consumer organisation or an authority for the protection of consumers. We may change these terms; the change does not apply to orders made before it."
+msgstr "Konsument może korzystać z pozasądowych sposobów rozwiązywania sporów, na przykład mediacji lub postępowania przed organizacją konsumencką albo organem ochrony konsumentów. Możemy zmienić ten regulamin; zmiana nie dotyczy zamówień złożonych przed nią."
+
+msgid "Right to withdraw from the contract"
+msgstr "Prawo odstąpienia od umowy"
+
+msgid "You have the right to withdraw from this contract within 14 days without giving any reason. The period ends 14 days after the day on which you, or a person you name who is not the carrier, took the goods. If you ordered several goods in one order that are delivered separately, it ends 14 days after the last of them."
+msgstr "Masz prawo odstąpić od tej umowy w ciągu 14 dni bez podania jakiejkolwiek przyczyny. Termin kończy się po 14 dniach od dnia, w którym Ty lub wskazana przez Ciebie osoba trzecia, niebędąca przewoźnikiem, objęła towar w posiadanie. Jeśli zamówiłeś kilka towarów w jednym zamówieniu, dostarczanych osobno, kończy się po 14 dniach od objęcia ostatniego z nich."
+
+msgid "How to withdraw"
+msgstr "Jak odstąpić"
+
+msgid "To use the right, tell us your decision in a clear statement, for example by post or e-mail. You can use the form on our site, but you do not have to."
+msgstr "Aby skorzystać z prawa, poinformuj nas o swojej decyzji w jednoznacznym oświadczeniu, na przykład pocztą lub e-mailem. Możesz użyć formularza na naszej stronie, ale nie musisz."
+
+msgid "link to the form of withdrawal, if you have one"
+msgstr "link do formularza odstąpienia, jeśli go masz"
+
+msgid "It is enough to send your statement before the period ends."
+msgstr "Wystarczy wysłać oświadczenie przed upływem terminu."
+
+msgid "What happens next"
+msgstr "Co dalej"
+
+msgid "We return all payments we received from you, including the cost of the cheapest usual delivery, within 14 days after we learn of your decision. We may wait with the refund until we get the goods back or you show that you sent them. We refund by the same means you paid with, unless you agree to another."
+msgstr "Zwrócimy wszystkie otrzymane od Ciebie płatności, łącznie z kosztem najtańszej zwykłej dostawy, w ciągu 14 dni od dowiedzenia się o Twojej decyzji. Możemy wstrzymać zwrot do czasu odzyskania towaru lub do czasu, gdy wykażesz, że go odesłałeś. Zwracamy tym samym sposobem, którym płaciłeś, chyba że zgodzisz się na inny."
+
+msgid "Send the goods back to us without delay, and in any case within 14 days after you told us about the withdrawal."
+msgstr "Odeślij nam towar bez zbędnej zwłoki, w każdym razie w ciągu 14 dni od poinformowania nas o odstąpieniu."
+
+msgid "We pay the cost of returning the goods."
+msgstr "Koszt zwrotu towaru ponosimy my."
+
+msgid "You pay the direct cost of returning the goods."
+msgstr "Bezpośredni koszt zwrotu towaru ponosisz Ty."
+
+msgid "You are responsible only for a fall in the value of the goods that comes from handling them in a way that is not needed to find out their nature, characteristics and how they work."
+msgstr "Odpowiadasz tylko za zmniejszenie wartości towaru wynikające z korzystania z niego w sposób wykraczający poza to, co potrzebne do stwierdzenia jego charakteru, cech i działania."
+
+msgid "When the right does not apply"
+msgstr "Kiedy prawo nie przysługuje"
+
+msgid "goods made to your order or clearly personalised,"
+msgstr "towary wykonane na Twoje zamówienie lub wyraźnie spersonalizowane,"
+
+msgid "goods that spoil quickly or have a short date of use,"
+msgstr "towary, które szybko się psują lub mają krótki termin przydatności,"
+
+msgid "sealed goods that cannot be returned for reasons of health or hygiene, when the seal was broken after delivery,"
+msgstr "zapieczętowane towary, których nie można zwrócić ze względów zdrowotnych lub higienicznych, gdy opakowanie zostało otwarte po dostawie,"
+
+msgid "digital content that is not on a physical carrier, when it began with your consent and you were told that you lose the right."
+msgstr "treści cyfrowe niedostarczane na nośniku materialnym, gdy ich dostarczanie rozpoczęło się za Twoją zgodą i poinformowano Cię o utracie prawa."
+
+msgid "Accessibility toolbar"
+msgstr "Pasek dostępności"
+
+msgid "A small panel for visitors: bigger text, high contrast, underlined links, a readable font and stopped animations. The choice is remembered in the browser. It helps, but it does not make a site accessible by itself: use the Access checker too."
+msgstr "Mały panel dla odwiedzających: większy tekst, wysoki kontrast, podkreślone linki, czytelna czcionka i zatrzymane animacje. Wybór jest zapamiętywany w przeglądarce. Pomaga, ale sam nie czyni strony dostępną: skorzystaj też ze sprawdzania dostępności."
+
+msgid "Show a floating button on every page, or put the toolbar in a place of your choice with the widget. Nothing is sent anywhere: the choice stays in the browser of the visitor."
+msgstr "Pokaż pływający przycisk na każdej stronie albo umieść pasek w wybranym miejscu widgetem. Nic nie jest nigdzie wysyłane: wybór zostaje w przeglądarce odwiedzającego."
+
+msgid "Floating button on every page"
+msgstr "Pływający przycisk na każdej stronie"
+
+msgid "Side"
+msgstr "Strona"
+
+msgid "Features"
+msgstr "Funkcje"
+
+msgid "Comma separated: text, contrast, links, font, motion."
+msgstr "Po przecinku: text, contrast, links, font, motion."
+
+msgid "Bigger text"
+msgstr "Większy tekst"
+
+msgid "High contrast"
+msgstr "Wysoki kontrast"
+
+msgid "Underline links"
+msgstr "Podkreśl linki"
+
+msgid "Readable font"
+msgstr "Czytelna czcionka"
+
+msgid "Stop animations"
+msgstr "Zatrzymaj animacje"
+
+msgid "Accessibility options"
+msgstr "Opcje dostępności"
+
+msgid "Reset"
+msgstr "Zresetuj"
+
+msgid "A panel for visitors: bigger text, high contrast, underlined links, a readable font and stopped animations."
+msgstr "Panel dla odwiedzających: większy tekst, wysoki kontrast, podkreślone linki, czytelna czcionka i zatrzymane animacje."

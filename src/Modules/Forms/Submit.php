@@ -62,6 +62,16 @@ final class Submit {
 		if ( '' !== trim( (string) ( $post['hxa_website'] ?? '' ) ) || $elapsed < self::MIN_MS ) {
 			return $fail( 'spam', __( 'The message could not be sent. Please try again.', 'hexaaddons' ) );
 		}
+		/**
+		 * Another check of the sender, for example a captcha.
+		 *
+		 * @param string              $message Reason to refuse, '' when the sender is fine.
+		 * @param array<string,mixed> $post    Submitted data (unslashed).
+		 */
+		$refused = (string) apply_filters( 'hexa_addons_form_spam_check', '', $post );
+		if ( '' !== $refused ) {
+			return $fail( 'spam', $refused );
+		}
 		$rate = 'form|' . $visitor;
 		$many = static fn(): array => $fail( 'rate', __( 'Too many messages in a short time. Please try again in a few minutes.', 'hexaaddons' ) );
 		if ( Limit::count( $rate ) >= self::RATE_MAX ) {

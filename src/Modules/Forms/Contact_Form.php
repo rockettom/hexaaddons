@@ -162,6 +162,12 @@ final class Contact_Form extends Widget_Base {
 		}
 		$out .= '</div>';
 		$label = trim( (string) ( $data['submit_label'] ?? '' ) );
+		/**
+		 * Something to show above the button of every form, for example a captcha.
+		 *
+		 * @param string $html Markup, empty at first.
+		 */
+		$out  .= (string) apply_filters( 'hexa_addons_form_extra_html', '' );
 		$out  .= '<div class="hxa-form__actions"><button type="submit" class="hxa-form__submit">' . esc_html( '' !== $label ? $label : __( 'Send message', 'hexaaddons' ) ) . '</button></div>';
 		$out  .= self::close_html( $key, (string) $config['success'] );
 		return $out . '</div>';

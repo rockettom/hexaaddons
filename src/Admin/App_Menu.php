@@ -44,9 +44,9 @@ final class App_Menu {
 		}
 		$out = array();
 		foreach ( Catalog::LISTS[ $slug ] ?? array() as $type ) {
-			if ( 'hexa-addons-members' === $type ) {
+			if ( str_starts_with( $type, 'hexa-addons-' ) ) { // A screen of its own, not a list of a content type.
 				if ( current_user_can( Screen::CAP ) ) {
-					$out[ $type ] = array( 'label' => __( 'Members', 'hexaaddons' ), 'url' => admin_url( 'admin.php?page=' . $type ), 'new' => 0 );
+					$out[ $type ] = array( 'label' => Catalog::page_label( $type ), 'url' => admin_url( 'admin.php?page=' . $type ), 'new' => 0 );
 				}
 				continue;
 			}

@@ -4,7 +4,7 @@ Tags: page builder, contact form, cookie consent, maintenance mode, whatsapp
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.16.0
+Stable tag: 0.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -157,6 +157,13 @@ Sending is checked by a short script, which stops most spam bots without any out
 Yes, with the filter `hexa_addons_forms_retention_days` (0 keeps them until you delete them).
 
 == Changelog ==
+
+= 0.17.0 =
+* New module "Captcha": Cloudflare Turnstile, hCaptcha or Google reCAPTCHA (checkbox) on forms, login, registration, lost password, comments and checkout. If the service does not answer, the visitor is let through (can be changed).
+* New module "Sign in with Google": a button on the login and registration forms; accounts are made or matched only for a verified e-mail.
+* New module "Activity log": who changed what and when (pages, users, logins, plugins, settings, orders), with search, CSV export, privacy export and erase, and e-mail about a new administrator or a new plugin.
+* New module "Legal texts": drafts of a privacy policy, cookie policy, shop terms and information about returns as pages in draft. Not legal advice.
+* New module "Accessibility toolbar": bigger text, high contrast, underlined links, readable font and stopped animations for visitors, as a floating button or a widget.
 
 = 0.16.0 =
 * New: the widgets that stay empty until the site has data (product safety information) have the option "Show an example", for a page of examples.
